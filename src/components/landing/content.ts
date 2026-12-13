@@ -1,220 +1,260 @@
+// Landing copy for the ES and EN homepages. Titles, subtitles and labels go
+// without a final full stop; FAQ answers are running text and keep theirs.
 export const landing = {
   es: {
+    hero: "IA para la economía real",
+    lead: "Diseñamos, desarrollamos e implantamos software e inteligencia artificial para operaciones complejas. Un mismo equipo de estrategia, producto e ingeniería se hace cargo de cada proyecto desde la primera decisión hasta el uso diario",
+    talk: "Hablemos",
+    see: "Ver capacidades",
+    work: "Casos de uso",
+    // Image and card title. The detail of each case lives in its dialog.
     cases: [
-      [
-        "logistics",
-        "Logística",
-        "Planificación de rutas según los pedidos, la capacidad disponible y los horarios de entrega",
-      ],
-      [
-        "food",
-        "Industria alimentaria",
-        "Seguimiento de cada lote desde la recepción hasta la expedición",
-      ],
-      [
-        "legal",
-        "Legal",
-        "Revisión de los documentos de cada expediente con los datos originales a la vista",
-      ],
-      [
-        "knowledge",
-        "Conocimiento interno",
-        "Consultas a documentos internos con fuentes que cada persona tiene permiso para ver",
-      ],
+      ["logistics", "Logística"],
+      ["food", "Industria alimentaria"],
+      ["legal", "Legal"],
+      ["knowledge", "Conocimiento interno"],
     ],
+    phrase:
+      "Unimos estrategia, software e inteligencia artificial con los equipos que los desarrollan para cambiar cómo trabajan las empresas de la economía real",
+    explore: "Explorar",
     skills: [
       [
         "architecture",
         "Estrategia y arquitectura",
-        "Localizamos dónde se interrumpe el trabajo y qué sistemas necesitan compartir datos",
+        "Ayudamos a la dirección a decidir qué cambiar primero y trazamos la arquitectura y la hoja de ruta para llevarlo a cabo",
       ],
       [
         "ai",
         "Inteligencia artificial",
-        "Extraemos datos de documentos y señalamos las dudas para que el equipo las revise",
+        "Aplicamos modelos a tareas concretas de la operación para que el equipo dedique su tiempo a las decisiones que requieren criterio",
       ],
       [
         "software",
         "Producto y software",
-        "Integramos las tareas de revisión en las herramientas que el equipo ya usa",
+        "Diseñamos y desarrollamos productos digitales y software a medida que se integran con el ERP y el resto de sistemas",
       ],
     ],
+    // What the team contributes. Node, heading and footer never share a word.
+    cycle: {
+      title: "Seis capacidades conectadas",
+      intro:
+        "El equipo que ayuda a decidir qué cambiar es el mismo que diseña, construye e implanta la solución. Cada proyecto combina las capacidades que necesita",
+      nodes: [
+        [
+          "Estrategia",
+          "Prioridades con criterio de negocio",
+          "Relacionamos cada iniciativa con un objetivo de la dirección y estimamos su coste y su beneficio antes de invertir en tecnología",
+        ],
+        [
+          "Arquitectura",
+          "Sistemas que trabajan juntos",
+          "Diseñamos cómo se conectan el ERP, las bases de datos y las nuevas herramientas para que cada dato se registre una sola vez",
+        ],
+        [
+          "Inteligencia artificial",
+          "Precisión medida y revisión humana",
+          "Elegimos el modelo adecuado para cada tarea, lo evaluamos con ejemplos de la propia empresa y definimos qué decisiones revisa una persona",
+        ],
+        [
+          "Producto",
+          "Diseño con los usuarios",
+          "Definimos flujos y pantallas con las personas que usarán la herramienta y probamos cada versión con su trabajo real",
+        ],
+        [
+          "Software",
+          "Código propio e integraciones",
+          "Programamos aplicaciones a medida, las conectamos con los sistemas existentes y las documentamos para que la empresa pueda mantenerlas",
+        ],
+        [
+          "Adopción",
+          "Puesta en marcha acompañada",
+          "Formamos a cada equipo, atendemos las dudas de las primeras semanas y ajustamos la herramienta a lo que aparece en el uso diario",
+        ],
+      ],
+    },
+    how: "Cómo trabajamos",
+    method:
+      "Cada fase termina con una decisión de la dirección y un resultado que el equipo puede comprobar",
     steps: [
       [
         "diagnosis",
         "Diagnóstico",
-        "Seguimos un caso real con las personas que lo gestionan",
+        "Recorremos el proceso con quienes lo llevan y entregamos un diagnóstico con las mejoras ordenadas por impacto y esfuerzo",
       ],
       [
         "strategy",
         "Estrategia",
-        "Elegimos un paso y acordamos cómo medir el tiempo y los errores",
+        "La dirección elige qué abordar y acordamos el alcance, la arquitectura y el indicador que medirá el resultado",
       ],
       [
         "build",
         "Desarrollo",
-        "Probamos la herramienta con casos habituales y excepciones",
+        "Construimos por entregas cortas y cada una se prueba con casos reales y excepciones antes de llegar a la operación",
       ],
       [
         "adoption",
         "Adopción",
-        "Acompañamos al equipo durante el uso diario y ajustamos las reglas",
+        "El equipo usa la herramienta con nuestro apoyo y revisamos el indicador acordado para decidir el siguiente paso",
       ],
     ],
-    faq: [
-      "¿Siempre hace falta IA?",
-      "¿Podemos empezar por una sola tarea?",
-      "¿Podéis trabajar con nuestro equipo técnico?",
-      "¿Tenemos que cambiar de ERP?",
-      "¿Cómo se elige el primer proceso?",
-      "¿Quién revisa los casos dudosos?",
-    ],
-    cycle: [
-      "Prioridad",
-      "Conexiones",
-      "Lectura con IA",
-      "Revisión",
-      "Registro",
-      "Seguimiento",
-    ],
-    explanations: [
-      "El equipo identifica qué datos del albarán vuelve a teclear al recibir la mercancía",
-      "Conectamos el correo de almacén con los pedidos del sistema de compras",
-      "La IA lee la referencia y las cantidades según el formato de cada proveedor",
-      "Si una cantidad no coincide con el pedido, compras revisa el albarán original",
-      "El sistema guarda los datos validados junto al pedido correspondiente",
-      "El equipo revisa las discrepancias más frecuentes y ajusta las reglas de validación",
-    ],
-    answers: [
-      "No. A veces basta con conectar dos sistemas. Usamos IA cuando podemos comprobar qué mejora aporta.",
-      "Sí. Por ejemplo, se puede empezar por leer las referencias de los albaranes y mantener la revisión manual.",
-      "Sí. Podemos definir juntos qué datos deben intercambiar los sistemas y desarrollar la integración con vuestro equipo.",
-      "Depende del acceso a los datos. Primero revisamos las conexiones y los permisos disponibles.",
-      "Buscamos tareas frecuentes que obligan a copiar datos o esperar a otro equipo. Comparamos el impacto de cada cambio con el esfuerzo que requiere.",
-      "Acordamos con los responsables del proceso qué casos requieren revisión y quién puede consultar los datos y tomar la decisión.",
-    ],
-    hero: "IA para la economía real",
-    lead: "Conectamos los sistemas de tu empresa y automatizamos el trabajo que pasa de un equipo a otro",
-    talk: "Hablemos",
-    see: "Ver capacidades",
-    work: "Casos de uso",
-    phrase:
-      "Reutilizamos herramientas de lectura de documentos probadas en otros procesos y las adaptamos a las reglas de cada equipo",
-    explore: "Explorar",
-    team: "Registro de albaranes",
-    intro:
-      "El equipo de almacén recibe la mercancía y el de compras coteja el albarán con el pedido",
-    how: "Cómo trabajamos",
-    method: "Cada cambio se prueba con las personas que hacen el trabajo",
     before: "Preguntas frecuentes",
-    closing: "Primera conversación",
-    contact: "Cuéntanos qué tarea retrasa al equipo y qué herramientas usas",
-    footer: "IA para la economía real",
-    nav: ["Capacidades", "Industrias", "Casos", "Enfoque"],
+    faq: [
+      [
+        "¿Siempre hace falta IA?",
+        "No. A veces basta con conectar dos sistemas o simplificar un proceso. Usamos IA cuando mejora una tarea de una forma que se puede comprobar.",
+      ],
+      [
+        "¿Hay que contratar un proyecto completo?",
+        "No. Se puede encargar solo el diagnóstico y la hoja de ruta, el desarrollo de una herramienta concreta o la evolución de un sistema que ya está en uso.",
+      ],
+      [
+        "¿Podéis trabajar con nuestro equipo técnico?",
+        "Sí. Podemos asumir el desarrollo completo o trabajar junto al equipo interno. El reparto de tareas, las revisiones y la documentación se acuerdan desde el principio.",
+      ],
+      [
+        "¿Hay que cambiar de ERP?",
+        "No. Trabajamos sobre los sistemas existentes y revisamos antes qué datos y conexiones permiten. Solo proponemos sustituir uno cuando integrarlo costaría más que reemplazarlo.",
+      ],
+      [
+        "¿Cómo se decide por dónde empezar?",
+        "Analizamos tareas reales con el equipo y comparamos el impacto de cada mejora con su esfuerzo y su riesgo. Antes de construir se acuerda cómo se medirá el resultado.",
+      ],
+      [
+        "¿Qué ocurre cuando la solución ya está en uso?",
+        "Acordamos el soporte, la medición y las mejoras siguientes. En procesos acotados y medibles, Tahona también puede asumir tareas operativas y la gestión de excepciones acordadas.",
+      ],
+    ],
+    closing: "Cómo empezar",
+    contact:
+      "En una primera reunión revisamos el problema, los sistemas que intervienen y si tiene sentido trabajar juntos",
+    footer: "Estrategia, producto y tecnología en un mismo equipo",
+    nav: ["Casos", "Capacidades", "Método", "Preguntas"],
   },
   en: {
+    hero: "AI for the real economy",
+    lead: "We design, build and roll out software and AI for complex operations. One team of strategists, product designers and engineers owns each project from the first decision to everyday use",
+    talk: "Let’s talk",
+    see: "Explore capabilities",
+    work: "Use cases",
     cases: [
-      [
-        "logistics",
-        "Logistics",
-        "Route planning based on orders, available capacity and delivery windows",
-      ],
-      ["food", "Food industry", "Batch tracking from receipt to dispatch"],
-      [
-        "legal",
-        "Legal",
-        "Case file review with the original documents alongside the extracted data",
-      ],
-      [
-        "knowledge",
-        "Internal knowledge",
-        "Answers drawn from internal documents the reader has permission to access",
-      ],
+      ["logistics", "Logistics"],
+      ["food", "Food industry"],
+      ["legal", "Legal"],
+      ["knowledge", "Internal knowledge"],
     ],
+    phrase:
+      "We bring strategy, software and artificial intelligence together with the teams who build them to change how companies in the real economy work",
+    explore: "Explore",
     skills: [
       [
         "architecture",
         "Strategy and architecture",
-        "We identify where work stalls and which systems need to share data",
+        "We help leadership decide what to change first and map out the architecture and roadmap to get there",
       ],
       [
         "ai",
         "Artificial intelligence",
-        "We extract data from documents and flag uncertain entries for review",
+        "We apply models to specific operational tasks so people can spend their time on the decisions that need judgement",
       ],
       [
         "software",
         "Product and software",
-        "We build review steps into the tools your team already uses",
+        "We design and build digital products and custom software that integrate with the ERP and other systems",
       ],
     ],
+    cycle: {
+      title: "Six connected capabilities",
+      intro:
+        "The team that helps decide what to change is the same one that designs, builds and rolls out the solution. Each project draws on the capabilities it needs",
+      nodes: [
+        [
+          "Strategy",
+          "Priorities driven by business goals",
+          "We tie each initiative to a leadership goal and weigh its cost and benefit before investing in technology",
+        ],
+        [
+          "Architecture",
+          "Systems that work together",
+          "We design how the ERP, databases and new tools connect so that each piece of data is recorded once",
+        ],
+        [
+          "Artificial intelligence",
+          "Measured accuracy and human review",
+          "We choose the right model for each task, evaluate it on the company’s own examples and define which decisions a person reviews",
+        ],
+        [
+          "Product",
+          "Designed with its users",
+          "We define workflows and screens with the people who will use the tool and test each version on their real work",
+        ],
+        [
+          "Software",
+          "Custom code and integrations",
+          "We write custom applications, connect them to existing systems and document them so the company can maintain them",
+        ],
+        [
+          "Adoption",
+          "Supported rollout",
+          "We train each team, handle questions in the first weeks and adjust the tool to what everyday use brings up",
+        ],
+      ],
+    },
+    how: "How we work",
+    method:
+      "Each phase ends with a decision by leadership and a result the team can check",
     steps: [
       [
         "diagnosis",
         "Diagnosis",
-        "We follow a real case with the people who handle it",
+        "We walk through the process with the people who run it and deliver a diagnosis that ranks improvements by impact and effort",
       ],
       [
         "strategy",
         "Strategy",
-        "We choose one step and agree on how to track time and errors",
+        "Leadership chooses what to tackle and we agree on the scope, the architecture and the metric that will measure the result",
       ],
-      ["build", "Build", "We test the tool on routine cases and exceptions"],
+      [
+        "build",
+        "Build",
+        "We deliver in short increments and test each one on real cases and exceptions before it reaches the operation",
+      ],
       [
         "adoption",
         "Adoption",
-        "We work with the team to refine the rules as they use the tool",
+        "The team starts using the tool with our support and we review the agreed metric to decide the next step",
       ],
     ],
-    faq: [
-      "Does every task need AI?",
-      "Can we start with one task?",
-      "Can you work with our technical team?",
-      "Do we need to replace our ERP?",
-      "How do we choose a process to start with?",
-      "Who reviews uncertain cases?",
-    ],
-    cycle: [
-      "Priority",
-      "Connections",
-      "AI extraction",
-      "Review",
-      "Recording",
-      "Follow-up",
-    ],
-    explanations: [
-      "The team identifies which delivery details they retype when a shipment arrives",
-      "We connect the warehouse inbox to the orders in the purchasing system",
-      "AI reads the order reference and quantities from each supplier’s delivery note",
-      "If a quantity differs from the order, purchasing checks the original delivery note",
-      "The system saves the verified details against the corresponding order",
-      "The team reviews recurring discrepancies and adjusts the validation rules",
-    ],
-    answers: [
-      "No. Sometimes connecting two systems is enough. We use AI when we can measure the difference it makes.",
-      "Yes. You can start by extracting references from delivery notes and keep the existing manual review.",
-      "Yes. We can agree on the data your systems need to exchange and build the integration together.",
-      "It depends on data access. We first check which connections and permissions are available.",
-      "We look for recurring tasks that involve copying data or waiting for another team. We weigh the impact of each change against the effort involved.",
-      "We work with process owners to define which cases need review and who can access the data and make the decision.",
-    ],
-    hero: "AI for the real economy",
-    lead: "We connect your business systems and automate work across teams",
-    talk: "Get in touch",
-    see: "Explore capabilities",
-    work: "Use cases",
-    phrase:
-      "We reuse document processing tools we’ve tested in other workflows and adapt them to each team’s review rules",
-    explore: "Explore",
-    team: "Processing delivery notes",
-    intro:
-      "The warehouse receives a shipment and the purchasing team checks it against the order",
-    how: "How we work",
-    method: "We test each change with the people who do the work",
     before: "Frequently asked questions",
+    faq: [
+      [
+        "Does every project need AI?",
+        "No. Sometimes connecting two systems or simplifying a process is enough. We use AI when it improves a task in a way that can be checked.",
+      ],
+      [
+        "Do we need to commit to a full project?",
+        "No. The engagement can cover only the diagnosis and roadmap, the build of a specific tool or the evolution of a system that is already in use.",
+      ],
+      [
+        "Can you work with our technical team?",
+        "Yes. We can take on the whole build or work alongside your in-house team. Roles, reviews and documentation are agreed from the start.",
+      ],
+      [
+        "Do we need to replace our ERP?",
+        "No. We build on the systems already in place and first check what data and connections they allow. We only suggest replacing one when integrating it would cost more than replacing it.",
+      ],
+      [
+        "How do we decide where to start?",
+        "We look at real tasks with the team and weigh the impact of each improvement against its effort and risk. Before building, we agree on how the result will be measured.",
+      ],
+      [
+        "What happens once the solution is in use?",
+        "We agree on support, measurement and the next improvements. For bounded, measurable processes, Tahona can also take on agreed operational tasks and exception handling.",
+      ],
+    ],
     closing: "Getting started",
-    contact: "Tell us which task slows your team down and what tools you use",
-    footer: "AI for the real economy",
-    nav: ["Capabilities", "Industries", "Cases", "Approach"],
+    contact:
+      "In a first meeting we look at the problem, the systems involved and whether it makes sense to work together",
+    footer: "Strategy, product and technology in one team",
+    nav: ["Use cases", "Capabilities", "Approach", "FAQ"],
   },
 } as const;

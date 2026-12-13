@@ -80,7 +80,7 @@
 .landing #projects .tile:after {
   background:
     radial-gradient(ellipse 32% 28% at 100% 0%, #0009, transparent),
-    linear-gradient(#0002, #0006 50%, #000b);
+    linear-gradient(#0000 40%, #0005 68%, #000000b8);
 }
 .landing .tile > span[aria-hidden] {
   position: absolute;
@@ -92,28 +92,58 @@
   letter-spacing: -0.02em;
   margin: 0;
 }
-.landing .tile :is(p, .case-copy) {
+.landing .steps p {
   position: absolute;
   bottom: var(--inset);
   left: var(--inset);
   right: var(--inset);
   margin: 0;
 }
+/* The three capability cards share the parent rows, so titles, supports and
+   buttons sit on the same lines whatever wraps; each block is centred on the
+   card's own axis. */
+.landing #capacidades {
+  grid-template-rows: 1fr auto auto auto 1fr;
+  row-gap: 0;
+  height: clamp(500px, 38.89vw, 640px);
+}
 .landing .skill {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 32px;
+  grid-row: 1 / -1;
+  height: auto;
+  display: grid;
+  grid-template-rows: subgrid;
+  gap: 0;
+  justify-items: center;
   text-align: center;
-  padding: 24px;
+  padding: 0 clamp(24px, 2.8vw, 48px);
   border-radius: 16px;
 }
-.landing .skill p {
-  position: static;
-  max-width: 320px;
-}
 .landing .skill h2 {
-  font-size: 24px;
+  grid-row: 2;
+  align-self: end;
+}
+/* Wide rows keep every title on one line; narrower rows break all three in
+   two, so the shared rows never mix one and two lines. */
+@media (min-width: 1201px) {
+  .landing .tile.skill h2 {
+    font-size: clamp(26px, 2.38vw - 2.6px, var(--card));
+  }
+}
+@media (min-width: 601px) and (max-width: 1200px) {
+  .landing .tile.skill h2 {
+    max-width: 7em;
+  }
+}
+.landing .skill .support {
+  grid-row: 3;
+  align-self: start;
+  max-width: 34ch;
+  margin: 20px 0 32px;
+  text-wrap: balance;
+}
+.landing .skill .action {
+  grid-row: 4;
+  align-self: start;
 }
 .landing .skill:after {
   background: #0f1a1480;
@@ -127,6 +157,10 @@
   padding: 27px 0;
 
   letter-spacing: -0.02em;
+}
+/* No paragraph ends on a lone word; specific rules can still balance. */
+.landing p {
+  text-wrap: pretty;
 }
 .landing .brand {
   display: block;
@@ -281,6 +315,21 @@
 }
 .landing .detail p {
   margin-top: 8px;
+}
+/* Every phase sits in the same cell, so changing phase never moves the page. */
+.landing .phases {
+  display: grid;
+}
+.landing .phase {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+}
+/* Only the incoming phase fades, so two texts never overlap. */
+.landing .phase.current {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--change) var(--ease);
 }
 .landing .method .intro {
   align-items: start;
@@ -592,7 +641,7 @@
   text-align: center;
   text-shadow: 0 1px 8px #0005;
 }
-.landing .tile :is(p, .case-copy) {
+.landing .tile p {
   text-shadow: 0 1px 5px #0005;
 }
 .landing .word {
@@ -630,10 +679,11 @@
   top: 14px;
   gap: 8px;
 }
-.landing .phase strong {
-  font-weight: 500;
-  display: block;
+.landing .phase h3 {
+  font: 500 var(--copy)/1.4 var(--body);
+  letter-spacing: -0.01em;
   padding-right: 140px;
+  min-height: 21px;
 }
 .landing .phase p {
   margin-top: 20px;
@@ -698,7 +748,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .landing details::details-content,
-  .landing .question span::after {
+  .landing .question span::after,
+  .landing .phase.current {
     transition: none;
   }
   .landing :is(.action, .round):active {
@@ -727,7 +778,7 @@
   .landing .tile {
     --inset: 22px;
   }
-  .landing .tile :is(p, .case-copy) {
+  .landing .steps p {
     font-size: 14px;
   }
   .landing .story {
@@ -767,9 +818,6 @@
   .landing .tile {
     --inset: 24px;
   }
-  .landing .skill {
-    height: 380px;
-  }
   .landing .opening video {
     object-position: 55% center;
   }
@@ -783,7 +831,7 @@
   .landing .story {
     min-height: 370px;
   }
-  .landing .phase strong {
+  .landing .phase h3 {
     padding-right: 128px;
   }
 }
@@ -881,14 +929,17 @@
   opacity: 1;
   mask-image: linear-gradient(black, transparent);
 }
-.landing .case-copy {
-  text-align: left;
-}
-.landing .tile :is(.case-copy, p) {
+.landing .steps p {
   text-wrap: pretty;
 }
+/* Case cards carry only the case name, set low on the painting so the hands
+   and objects at the centre of each picture stay clear. */
+.landing #projects .tile {
+  place-items: end start;
+  padding: var(--inset);
+}
 .landing .tile .case-title {
-  padding-inline: 16px;
+  text-align: left;
   text-wrap: balance;
 }
 @media (max-width: 600px) {
@@ -1000,14 +1051,15 @@ html:has(dialog[open]) {
   .landing .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .landing .skill {
+  .landing #capacidades {
     height: auto;
     min-height: 400px;
-    padding: 20px 14px;
-    gap: 22px;
   }
-  .landing .skill h2 {
-    font-size: 22px;
+  .landing .skill {
+    padding: 0 14px;
+  }
+  .landing .skill .support {
+    margin: 16px 0 24px;
   }
   .landing .work .tile {
     flex-basis: 46%;
@@ -1031,4 +1083,18 @@ html:has(dialog[open]) {
 /* Tab navigation must not race smooth anchor scrolling. */
 html:has(.landing :focus-visible) {
   scroll-behavior: auto;
+}
+
+/* One column on phones: each capability card lays out its own rows. */
+@media (max-width: 600px) {
+  .landing #capacidades {
+    grid-template-rows: none;
+    height: auto;
+    row-gap: var(--gap);
+  }
+  .landing .skill {
+    grid-row: auto;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    height: 400px;
+  }
 }

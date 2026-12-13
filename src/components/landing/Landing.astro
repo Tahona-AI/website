@@ -11,7 +11,7 @@ const { locale } = Astro.props;
 const en = locale === "en";
 const t = landing[locale];
 const content = getContent(locale);
-const sections = ["capacidades", "industrias", "casos", "empresa"];
+const sections = ["casos", "capacidades", "proceso", "faq"];
 const labels = content.casesPage.section;
 const cases = [1, 3, 0, 2].map((i) => content.caseStudies[i]);
 const points = [
@@ -144,7 +144,7 @@ const play = en ? "Play animation" : "Reproducir animación";
         </div>
       </div>
       <div class="cards" id="projects">
-        {t.cases.map(([image, title, copy], i) => (
+        {t.cases.map(([image, title], i) => (
           <button
             type="button"
             class="tile"
@@ -154,7 +154,6 @@ const play = en ? "Play animation" : "Reproducir animación";
             <TileImage image={image} />
             <span aria-hidden="true">↗</span>
             <span class="case-title">{title}</span>
-            <span class="case-copy">{copy}</span>
           </button>
         ))}
       </div>
@@ -211,7 +210,7 @@ const play = en ? "Play animation" : "Reproducir animación";
         <article class="tile skill" id={i === 1 ? "ia-aplicada" : undefined}>
           <TileImage image={image} />
           <h2>{title}</h2>
-          <p>{copy}</p>
+          <p class="support">{copy}</p>
           <a
             class="action"
             data-index={[0, 2, 3][i]}
@@ -246,7 +245,7 @@ const play = en ? "Play animation" : "Reproducir animación";
             stroke="white"
             stroke-opacity=".45"
             stroke-width="1.2"
-            d="M646 244A150 150 0 0 1 646 456L406 696A150 150 0 0 1 194 484L434 244A150 150 0 0 1 646 244Z"
+            d="M646 244A150 150 0 0 1 646 456L406 696A150 150 0 0 1 194 696A150 150 0 0 1 194 484L434 244A150 150 0 0 1 646 244Z"
           />
           {points.map(([x, y], i) => (
             <g>
@@ -257,7 +256,7 @@ const play = en ? "Play animation" : "Reproducir animación";
                 text-anchor={i > 2 ? "end" : "start"}
                 fill="white"
               >
-                {t.cycle[i]}
+                {t.cycle.nodes[i][0]}
               </text>
             </g>
           ))}
@@ -265,27 +264,28 @@ const play = en ? "Play animation" : "Reproducir animación";
         </svg>
         <div class="story">
           <div>
-            <h2>
-              {t.team.split("\n").map((line, i) => (
-                <>
-                  {i > 0 && <br />}
-                  {line}
-                </>
-              ))}
-            </h2>
-            <p>{t.intro}</p>
+            <h2>{t.cycle.title}</h2>
+            <p>{t.cycle.intro}</p>
           </div>
           <div class="detail">
-            {t.cycle.map((step, i) => (
-              <div class="phase" hidden={i !== 0}>
-                <strong>{step}</strong>
-                <p>{t.explanations[i]}</p>
-              </div>
-            ))}
+            <div class="phases" aria-live="off">
+              {t.cycle.nodes.map(([node, heading, text], i) => (
+                <div
+                  class:list={["phase", { current: i === 0 }]}
+                  aria-hidden={i === 0 ? undefined : "true"}
+                >
+                  <h3>
+                    <span class="sr-only">{node}: </span>
+                    {heading}
+                  </h3>
+                  <p>{text}</p>
+                </div>
+              ))}
+            </div>
             <div class="actions">
               <button
                 class="round"
-                aria-label={en ? "Previous step" : "Paso anterior"}
+                aria-label={en ? "Previous capability" : "Capacidad anterior"}
               >
                 ←
               </button>
@@ -297,7 +297,7 @@ const play = en ? "Play animation" : "Reproducir animación";
               ></button>
               <button
                 class="round"
-                aria-label={en ? "Next step" : "Paso siguiente"}
+                aria-label={en ? "Next capability" : "Capacidad siguiente"}
               >
                 →
               </button>
@@ -323,14 +323,14 @@ const play = en ? "Play animation" : "Reproducir animación";
     <section class="faq" id="faq">
       <h2>{t.before}</h2>
       <div>
-        {t.faq.map((question, i) => (
+        {t.faq.map(([question, answer]) => (
           <details>
             <summary class="question">
               {question}
               <span aria-hidden="true"></span>
             </summary>
             <div>
-              <p>{t.answers[i]}</p>
+              <p>{answer}</p>
             </div>
           </details>
         ))}

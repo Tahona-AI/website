@@ -513,12 +513,12 @@ describe("public copy hygiene", () => {
     for (const [path, locale, title, description, alt] of [
       [
         "/", "es_ES", "Tahona - IA para la economía real",
-        "Del registro de albaranes a la revisión de expedientes, automatizamos tareas en los sistemas que ya usan tus equipos",
+        "Tahona diseña, desarrolla e implanta software e inteligencia artificial para operaciones complejas, desde la primera decisión hasta el uso diario",
         "Logotipo de Tahona sobre montañas entre nubes",
       ],
       [
         "/en/", "en_US", "Tahona - AI for the real economy",
-        "From logging delivery notes to reviewing case files, we automate tasks in the systems your teams already use",
+        "Tahona designs, builds and rolls out software and AI for complex operations, from the first decision to everyday use",
         "Tahona logo over mountains shrouded in clouds",
       ],
     ]) {

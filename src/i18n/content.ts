@@ -354,7 +354,7 @@ export const SITE_CONTENT = {
         name: "Inicio",
         title: "Tahona - IA para la economía real",
         description:
-          "Del registro de albaranes a la revisión de expedientes, automatizamos tareas en los sistemas que ya usan tus equipos",
+          "Tahona diseña, desarrolla e implanta software e inteligencia artificial para operaciones complejas, desde la primera decisión hasta el uso diario",
       },
       services: {
         name: "Servicios",
@@ -375,7 +375,7 @@ export const SITE_CONTENT = {
           "Cuatro casos que muestran el reto, la intervención de Tahona, las capacidades conectadas y lo que cada producto o sistema permite.",
       },
       keywords:
-        "inteligencia artificial, automatización de procesos, integración de sistemas, software a medida, procesamiento documental",
+        "inteligencia artificial, estrategia tecnológica, desarrollo de producto, software a medida, integración de sistemas",
     },
     skipLink: "Saltar al contenido principal",
     navigation: {
@@ -654,7 +654,7 @@ export const SITE_CONTENT = {
         text:
           "Cuatro casos que conectan definición, arquitectura, producto, software e IA cuando aporta al conjunto.",
         challengeLabel: "Situación",
-        interventionLabel: "Proceso",
+        interventionLabel: "Solución",
         enablesLabel: "Funciones",
         relatedCapabilitiesLabel: "Capacidades relacionadas",
       },
@@ -681,21 +681,21 @@ export const SITE_CONTENT = {
       ],
       formTitle: "Contacto",
       formIntro:
-        "Describe una tarea que pasa de un equipo a otro",
+        "Unas líneas sobre la operación y el problema permiten preparar la primera reunión",
       nameLabel: "Nombre",
       namePlaceholder: "Nombre y apellidos",
-      detailsLabel: "Tarea que quieres mejorar",
+      detailsLabel: "Problema o proyecto",
       detailsPlaceholder:
-        "Qué equipos participan y dónde se detiene el trabajo",
+        "Qué ocurre, qué sistemas intervienen y qué resultado se busca",
       privacyNote:
-        "Evita incluir datos confidenciales",
+        "No es necesario incluir datos confidenciales",
       submitLabel: "Enviar mensaje",
       submittingLabel: "Enviando",
       closeLabel: "Cerrar",
       modalEyebrow: "Mensaje recibido",
       modalTitle: "Mensaje recibido",
       modalText:
-        "Revisaremos el proceso y te responderemos por correo.",
+        "Responderemos por correo para acordar una primera reunión.",
       modalEmailText:
         "Para ampliar el contexto por correo: hola@tahona.ai",
       mailCtaText: "hola@tahona.ai",
@@ -703,7 +703,7 @@ export const SITE_CONTENT = {
         nameShort: "El nombre debe tener al menos 2 caracteres",
         nameLong: "El nombre es demasiado largo",
         emailInvalid: "El correo no es válido",
-        detailsShort: "Añade más detalles sobre la tarea",
+        detailsShort: "Hace falta algo más de contexto sobre el problema",
         detailsLong: "El mensaje es demasiado largo",
         submit: "No se pudo enviar el formulario. Se puede intentar de nuevo.",
       },
@@ -716,7 +716,7 @@ export const SITE_CONTENT = {
     },
     structuredData: {
       organizationDescription:
-        "Tahona conecta sistemas y desarrolla software e IA para coordinar el trabajo entre equipos",
+        "Tahona diseña, desarrolla e implanta software e inteligencia artificial para la economía real, con un mismo equipo de estrategia, producto e ingeniería",
       knowsAbout: [
         "estrategia tecnológica",
         "desarrollo de producto digital",
@@ -1310,7 +1310,7 @@ export const SITE_CONTENT = {
         name: "Home",
         title: "Tahona - AI for the real economy",
         description:
-          "From logging delivery notes to reviewing case files, we automate tasks in the systems your teams already use",
+          "Tahona designs, builds and rolls out software and AI for complex operations, from the first decision to everyday use",
       },
       services: {
         name: "Services",
@@ -1331,7 +1331,7 @@ export const SITE_CONTENT = {
           "Four cases showing the challenge, Tahona's intervention, the connected capabilities and what each product or system enables.",
       },
       keywords:
-        "artificial intelligence, workflow automation, systems integration, custom software, document processing",
+        "artificial intelligence, technology strategy, product development, custom software, systems integration",
     },
     skipLink: "Skip to main content",
     navigation: {
@@ -1610,7 +1610,7 @@ export const SITE_CONTENT = {
         text:
           "Four cases connecting definition, architecture, product, software and AI where it contributes to the wider system.",
         challengeLabel: "Challenge",
-        interventionLabel: "Workflow",
+        interventionLabel: "Solution",
         enablesLabel: "Key features",
         relatedCapabilitiesLabel: "Related capabilities",
       },
@@ -1636,21 +1636,21 @@ export const SITE_CONTENT = {
       ],
       formTitle: "Contact",
       formIntro:
-        "Describe a task that involves more than one team",
+        "A few lines about the operation and the problem help us prepare the first meeting",
       nameLabel: "Name",
       namePlaceholder: "Full name",
-      detailsLabel: "Task you want to improve",
+      detailsLabel: "Problem or project",
       detailsPlaceholder:
-        "Which teams are involved and where work gets held up",
+        "What is happening, which systems are involved and what outcome you are looking for",
       privacyNote:
-        "Please leave out confidential information",
+        "There is no need to include confidential information",
       submitLabel: "Send message",
       submittingLabel: "Sending",
       closeLabel: "Close",
       modalEyebrow: "Message received",
       modalTitle: "Message received",
       modalText:
-        "We’ll review your workflow and reply by email.",
+        "We’ll reply by email to arrange a first meeting.",
       modalEmailText:
         "To add more context by email, write to hola@tahona.ai",
       mailCtaText: "hola@tahona.ai",
@@ -1658,7 +1658,7 @@ export const SITE_CONTENT = {
         nameShort: "Name must be at least 2 characters",
         nameLong: "Name is too long",
         emailInvalid: "Please enter a valid email address",
-        detailsShort: "Add more detail about the task",
+        detailsShort: "Please add a little more context about the problem",
         detailsLong: "The message is too long",
         submit: "There was an error sending the form. Please try again.",
       },
@@ -1671,7 +1671,7 @@ export const SITE_CONTENT = {
     },
     structuredData: {
       organizationDescription:
-        "Tahona connects business systems and builds software and AI to coordinate work across teams",
+        "Tahona designs, builds and rolls out software and AI for the real economy, with one team covering strategy, product and engineering",
       knowsAbout: [
         "technology strategy",
         "digital product development",

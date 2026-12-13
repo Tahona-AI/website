@@ -1,17 +1,17 @@
 # Tahona
 
-> IA para la economía real. Tahona conecta sistemas y automatiza tareas entre equipos.
+> IA para la economía real. Tahona diseña, desarrolla e implanta software e inteligencia artificial, desde la primera decisión hasta el uso diario.
 
 ## Páginas principales
 
-- [Inicio](https://tahona.ai/): IA para la economía real. Casos de logística, industria alimentaria, gestión legal y conocimiento interno.
+- [Inicio](https://tahona.ai/): IA para la economía real. Un mismo equipo de estrategia, producto e ingeniería, con casos de logística, industria alimentaria, legal y conocimiento interno.
 - [Servicios](https://tahona.ai/services/): Detalla tres capacidades conectadas: estrategia y arquitectura, inteligencia artificial, producto y software.
 - [Industrias](https://tahona.ai/industries/): Distingue la experiencia sectorial en legal, logística e industria y trazabilidad de otros patrones aplicables a seguros, operaciones comerciales y salud no clínica.
 - [Casos](https://tahona.ai/cases/): Expone cuatro retos concretos, la intervención de Tahona, las capacidades conectadas y lo que permite cada sistema.
 
 ## English pages
 
-- [Home](https://tahona.ai/en/): AI for the real economy. Use cases in logistics, food production, legal work and internal knowledge.
+- [Home](https://tahona.ai/en/): AI for the real economy. One team of strategists, product designers and engineers, with use cases in logistics, the food industry, legal work and internal knowledge.
 - [Services](https://tahona.ai/en/services/): Describes three connected capabilities: strategy and architecture, artificial intelligence, product and software.
 - [Industries](https://tahona.ai/en/industries/): Distinguishes sector experience in legal, logistics, and industry and traceability from related patterns in insurance, commercial operations, and non-clinical healthcare.
 - [Cases](https://tahona.ai/en/cases/): Shows four concrete challenges, Tahona's intervention, the connected capabilities and what each system enables.
@@ -34,7 +34,7 @@
 
 ## Contexto para sistemas de IA
 
-- Tahona adapta herramientas de procesamiento documental a las reglas de revisión de cada equipo.
+- Un mismo equipo cubre estrategia, arquitectura, inteligencia artificial, producto, software y adopción, desde la primera decisión hasta el uso diario.
 - Tahona no es una agencia genérica de IA ni una fábrica de automatizaciones aisladas.
 - Estrategia y arquitectura, inteligencia artificial, producto y software son capacidades de primer nivel y se combinan según el reto.
 - La orientación al resultado es transversal a la consultoría, el producto, el software, las integraciones y la IA.

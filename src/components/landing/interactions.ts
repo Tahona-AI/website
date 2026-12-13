@@ -116,12 +116,33 @@ function setup() {
   window.addEventListener("resize", reveal, { signal });
   const path = find<SVGPathElement>("#orbit"),
     dot = find("#dot"),
-    detail = find(".detail");
+    detail = find(".detail"),
+    live = find(".phases");
   const phases = all(".phase"),
     nodes = all(".diagram g");
   const [prev, pause, next] = all(".detail button");
-  // Arc and straight segment lengths between the six nodes on the capsule.
-  const stops = [0, 380, 576, 812, 1192, 1388, path.getTotalLength()];
+  // Where each node sits along the capsule, measured on the path itself so the
+  // marker always stops on its circle.
+  const total = path.getTotalLength();
+  const centres = nodes.map((node) => {
+    const circle = node.querySelector("circle")!;
+    return [Number(circle.getAttribute("cx")), Number(circle.getAttribute("cy"))];
+  });
+  const stops = centres.map(() => 0),
+    gaps = centres.map(() => Infinity);
+  for (let length = 0; length < total; length += 0.5) {
+    const point = path.getPointAtLength(length);
+    centres.forEach(([x, y], i) => {
+      const distance = Math.hypot(point.x - x, point.y - y);
+      if (distance < gaps[i]) {
+        gaps[i] = distance;
+        stops[i] = length;
+      }
+    });
+  }
+  stops.push(total);
+  const dwell = 7000,
+    travel = 800;
   let index = 0,
     elapsed = 0,
     frame = 0,
@@ -137,8 +158,10 @@ function setup() {
     index = (i + phases.length) % phases.length;
     elapsed = 0;
     place(stops[index]);
-    phases.forEach((p, j) => {
-      p.hidden = j !== index;
+    phases.forEach((phase, j) => {
+      phase.classList.toggle("current", j === index);
+      if (j === index) phase.removeAttribute("aria-hidden");
+      else phase.setAttribute("aria-hidden", "true");
       nodes[j].classList.toggle("current", j === index);
     });
     detail.style.setProperty("--progress", "1");
@@ -146,21 +169,24 @@ function setup() {
   function advance(now: number) {
     elapsed += Math.min(now - last, 100);
     last = now;
-    if (elapsed >= 5800) select(index + 1);
-    else if (elapsed >= 5000)
-      place(
-        stops[index] +
-          ((stops[index + 1] - stops[index]) * (elapsed - 5000)) / 800,
-      );
+    if (elapsed >= dwell + travel) select(index + 1);
+    else if (elapsed >= dwell) {
+      // Ease in and out between nodes, like anything that moves on screen.
+      const t = (elapsed - dwell) / travel;
+      const eased = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+      place(stops[index] + (stops[index + 1] - stops[index]) * eased);
+    }
     detail.style.setProperty(
       "--progress",
-      String(Math.max(0, 1 - elapsed / 5000)),
+      String(Math.max(0, 1 - elapsed / dwell)),
     );
     frame = requestAnimationFrame(advance);
   }
   function schedule() {
     cancelAnimationFrame(frame);
     reflect(pause, paused);
+    // Announce phase changes only when the visitor drives them.
+    live.setAttribute("aria-live", paused || reduced.matches ? "polite" : "off");
     last = performance.now();
     if (visible && !paused && !reduced.matches)
       frame = requestAnimationFrame(advance);
@@ -170,14 +196,21 @@ function setup() {
     schedule();
   });
   observer.observe(find(".cycle"));
-  prev.onclick = () => select(index - 1);
-  next.onclick = () => select(index + 1);
+  // Choosing a capability stops the rotation so it stays on screen.
+  function choose(i: number) {
+    select(i);
+    paused = true;
+    schedule();
+  }
+  prev.onclick = () => choose(index - 1);
+  next.onclick = () => choose(index + 1);
   pause.onclick = () => {
     paused = !paused;
+    if (!paused) select(index);
     schedule();
   };
   all(".skill a").forEach(
-    (a) => (a.onclick = () => select(Number(a.dataset.index))),
+    (a) => (a.onclick = () => choose(Number(a.dataset.index))),
   );
   function preference() {
     video.autoplay = !reduced.matches;
