@@ -127,6 +127,28 @@ describe("landing narrative contract", () => {
       assert.doesNotMatch(html, /albar[aá]n|delivery note/i);
     });
 
+    test(`${locale}: the circuit's box hugs the capsule, with no empty band above it`, () => {
+      const tag = html.match(/<svg[^>]*class="diagram"[^>]*>/)?.[0] ?? "";
+      const [, top, , height] = (tag.match(/viewBox="([^"]+)"/)?.[1] ?? "").split(" ").map(Number);
+      const svg = between(html, 'class="diagram"', "</svg>");
+      const ys = all(svg, /<circle\b[^>]*\bcy="([\d.]+)"[^>]*\br="5"/g).map(([, cy]) => Number(cy));
+      assert.equal(ys.length, 6);
+      // The capsule reaches 44 units past its outermost nodes; anything more is
+      // empty space that pushes the nodes out of short desktop windows.
+      assert.ok(top <= Math.min(...ys) - 44 && top >= Math.min(...ys) - 50, `top ${top}`);
+      assert.ok(top + height >= Math.max(...ys) + 44 && top + height <= Math.max(...ys) + 50, `bottom ${top + height}`);
+    });
+
+    test(`${locale}: phones load the closing backdrop's phone crop`, () => {
+      const closing = between(html, 'class="closing"', "</section>");
+      const source = closing.match(/<picture><source\b[^>]*>/)?.[0] ?? "";
+      assert.match(source, /\bmedia="\(max-width: 600px\)"/);
+      assert.match(source, /\bsrcset="\/landing\/closing-mobile\.webp"/);
+      const img = closing.match(/<img\b[^>]*>/)?.[0] ?? "";
+      assert.match(img, /\bsrc="\/landing\/closing\.webp"/);
+      assert.match(img, /\bclass="backdrop"/);
+    });
+
     test(`${locale}: the method keeps four steps and titles carry no final period`, () => {
       const steps = between(html, 'class="cards steps"', "</section>");
       assert.deepEqual(all(steps, /<h3>([^<]*)<\/h3>/g).map(([, title]) => title), expected.steps);
@@ -141,4 +163,25 @@ describe("landing narrative contract", () => {
       assert.equal(new Set(targets).size, targets.length);
     });
   }
+
+  test("the closing phone crop is the centre of the painting, wide enough for any phone", async () => {
+    const { default: sharp } = await import("sharp");
+    const desktop = join(repoRoot, "dist/landing/closing.webp");
+    const phone = join(repoRoot, "dist/landing/closing-mobile.webp");
+    const [full, crop] = await Promise.all([sharp(desktop).metadata(), sharp(phone).metadata()]);
+    assert.equal(crop.format, "webp");
+    assert.equal(crop.height, full.height);
+    assert.ok(crop.width < full.width);
+    // Up to 600px wide the closing is 540px tall, so a phone shows at most a
+    // 600:540 slice of the painting at full height.
+    assert.ok(crop.width / crop.height >= 600 / 540, `${crop.width}x${crop.height}`);
+    const left = Math.round((full.width - crop.width) / 2);
+    const [a, b] = await Promise.all([
+      sharp(desktop).extract({ left, top: 0, width: crop.width, height: crop.height }).removeAlpha().raw().toBuffer(),
+      sharp(phone).removeAlpha().raw().toBuffer(),
+    ]);
+    let total = 0;
+    for (let i = 0; i < a.length; i++) total += Math.abs(a[i] - b[i]);
+    assert.ok(total / a.length < 2, `mean difference ${total / a.length}`);
+  });
 });

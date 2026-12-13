@@ -238,7 +238,7 @@ const play = en ? "Play animation" : "Reproducir animación";
         />
       </picture>
       <div class="cycle">
-        <svg class="diagram" viewBox="0 100 778 660" aria-hidden="true">
+        <svg class="diagram" viewBox="0 200 778 540" aria-hidden="true">
           <path
             id="orbit"
             fill="none"
@@ -337,14 +337,22 @@ const play = en ? "Play animation" : "Reproducir animación";
       </div>
     </section>
     <section class="closing" id="contacto">
-      <img
-        class="backdrop"
-        loading="lazy"
-        src="/landing/closing.webp"
-        width="1440"
-        height="720"
-        alt=""
-      />
+      <picture>
+        <source
+          media="(max-width: 600px)"
+          srcset="/landing/closing-mobile.webp"
+          width="816"
+          height="720"
+        />
+        <img
+          class="backdrop"
+          loading="lazy"
+          src="/landing/closing.webp"
+          width="1440"
+          height="720"
+          alt=""
+        />
+      </picture>
       <h2>
         {t.closing.split("\n").map((line, i) => (
           <>

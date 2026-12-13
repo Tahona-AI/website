@@ -285,17 +285,30 @@
   margin-top: 112px;
   padding-bottom: 160px;
 }
+/* The diagram's box is the capsule itself, so its top lines up with the
+   section title and the pair sits centred in the section. */
 .landing .cycle {
   min-height: clamp(680px, 58vw, 1000px);
   margin-inline: auto;
   max-width: var(--canvas);
   display: grid;
   grid-template-columns: 54% 46%;
-  align-items: center;
+  align-items: start;
+  align-content: center;
 }
 .landing .diagram {
   width: 100%;
   display: block;
+}
+/* On desktop the section never outgrows the window, so Explorar lands on it
+   with the node, its label, the text, the controls and the title in view. */
+@media (min-width: 901px) {
+  .landing .cycle {
+    min-height: min(clamp(680px, 58vw, 1000px), 100svh);
+  }
+  .landing .diagram {
+    max-height: calc(100svh - 96px);
+  }
 }
 .landing .story {
   width: min(480px, 88%);
@@ -806,9 +819,13 @@
   .landing .work .tile {
     flex-basis: min(85vw, 420px);
   }
+  /* The viewBox starts at the capsule, so these margins keep the room the
+     phone layout leaves above and below the drawing. */
   .landing .diagram {
     width: min(92%, 560px);
     margin-inline: auto;
+    margin-block: calc((min(92%, 560px) - 5%) * 100 / 778)
+      calc((min(92%, 560px) - 5%) * 20 / 778);
     padding-right: 5%;
   }
   .landing .diagram text {
@@ -928,6 +945,11 @@
 .landing .closing .backdrop {
   opacity: 1;
   mask-image: linear-gradient(black, transparent);
+}
+/* Phones get the centre of the painting, cut to the widest view a phone shows,
+   so the backdrop keeps its framing with fewer bytes. */
+.landing .closing picture {
+  display: contents;
 }
 .landing .steps p {
   text-wrap: pretty;
