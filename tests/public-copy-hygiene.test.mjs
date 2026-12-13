@@ -554,13 +554,25 @@ describe("public copy hygiene", () => {
     }
   });
 
-  test("the build ships the approved JPEG and updated legacy PNG", () => {
+  test("the build ships the approved JPEG and updated legacy PNG", async () => {
+    // Astro recompresses images. Check the rendered formats and pin only the sources.
+    const { default: sharp } = await import("sharp");
+    for (const [file, format] of [
+      ["tahona-montanas-v1.jpg", "jpeg"],
+      ["og-image.png", "png"],
+    ]) {
+      const metadata = await sharp(join(repoRoot, "dist", file)).metadata();
+      assert.equal(metadata.format, format);
+      assert.equal(metadata.width, 1200);
+      assert.equal(metadata.height, 630);
+    }
+
     assert.equal(
-      sha256("dist/tahona-montanas-v1.jpg"),
+      sha256("public/tahona-montanas-v1.jpg"),
       "405d0d51dc56038df59b8431445e6b2393c7d9e7d05cb07143d0333c23cbca4e",
     );
     assert.equal(
-      sha256("dist/og-image.png"),
+      sha256("public/og-image.png"),
       "4fb4cd870430b2ed9fdfb581f4cdd200477c4cf661c9ca3c22e39a89fff61724",
     );
   });
