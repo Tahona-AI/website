@@ -14,7 +14,11 @@ function setup() {
     links.classList.toggle("open", open);
     burger.setAttribute("aria-expanded", String(open));
   }
-  burger.onclick = () => menu(!links.classList.contains("open"));
+  burger.onclick = (event) => {
+    const open = !links.classList.contains("open");
+    menu(open);
+    if (open && event.detail === 0) find(".links a").focus();
+  };
   links.onclick = () => menu(false);
   document.addEventListener(
     "click",
@@ -35,11 +39,24 @@ function setup() {
     { signal },
   );
   const dialog = document.querySelector<HTMLDialogElement>("#contact-form")!;
-  all("[aria-haspopup=dialog]").forEach(
+  all("[aria-haspopup=dialog]:not([aria-controls])").forEach(
     (b) => (b.onclick = () => dialog.showModal()),
   );
+  for (const card of all("#projects button")) {
+    const detail = find<HTMLDialogElement>(
+      "#" + card.getAttribute("aria-controls"),
+    );
+    card.onclick = () => {
+      detail.showModal();
+      detail.querySelector(".case-body")!.scrollTop = 0;
+    };
+    detail.onclose = () => card.focus({ preventScroll: true });
+    detail.onclick = (event) => {
+      if (event.target === detail) detail.close();
+    };
+  }
   const rail = find("#projects");
-  all(".work button").forEach(
+  all(".work .intro button").forEach(
     (b, i) =>
       (b.onclick = () => {
         const distance =

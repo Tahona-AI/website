@@ -1,6 +1,6 @@
 ---
 import { getContent } from "@/i18n/content";
-import { getLocalizedPath } from "@/i18n/routing";
+import TileImage from "./TileImage.astro";
 import { Contact } from "@/components/sections/Contact";
 import { landing } from "./content";
 import "./landing.css";
@@ -12,6 +12,7 @@ const en = locale === "en";
 const t = landing[locale];
 const content = getContent(locale);
 const sections = ["capacidades", "industrias", "casos", "empresa"];
+const labels = content.casesPage.section;
 const cases = [1, 3, 0, 2].map((i) => content.caseStudies[i]);
 const points = [
   [646, 244],
@@ -78,6 +79,11 @@ const play = en ? "Play animation" : "Reproducir animación";
         preload="none"
       >
         <source
+          src="/landing/clouds-mobile.mp4"
+          media="(max-width: 600px) and (prefers-reduced-motion: no-preference)"
+          type="video/mp4"
+        />
+        <source
           src="/landing/clouds.mp4"
           media="(prefers-reduced-motion: no-preference)"
           type="video/mp4"
@@ -138,28 +144,58 @@ const play = en ? "Play animation" : "Reproducir animación";
         </div>
       </div>
       <div class="cards" id="projects">
-        {t.cases.map(([image, title, copy], i) => {
-          const item = content.workItems.find(
-            (w) => w.title === cases[i].title,
-          );
-          return (
-            <a
-              class="tile"
-              href={getLocalizedPath(locale, "cases") + "#" + cases[i].id}
-              title={
-                item
-                  ? cases[i].title + " · " + item.description
-                  : cases[i].title
-              }
-            >
-              <img loading="lazy" src={"/landing/" + image + ".webp"} alt="" />
-              <span aria-hidden="true">↗</span>
-              <h3>{title}</h3>
-              <p>{copy}</p>
-            </a>
-          );
-        })}
+        {t.cases.map(([image, title, copy], i) => (
+          <button
+            type="button"
+            class="tile"
+            aria-haspopup="dialog"
+            aria-controls={cases[i].id}
+          >
+            <TileImage image={image} />
+            <span aria-hidden="true">↗</span>
+            <span class="case-title">{title}</span>
+            <span class="case-copy">{copy}</span>
+          </button>
+        ))}
       </div>
+      {cases.map(({ id, title, challenge, intervention, enables }, i) => (
+        <dialog class="case-detail" id={id} aria-labelledby={id + "-title"}>
+          <div class="case-art">
+            <TileImage image={t.cases[i][0]} />
+          </div>
+          <div
+            class="case-body"
+            tabindex="0"
+            role="region"
+            aria-labelledby={id + "-title"}
+          >
+            <form method="dialog">
+              <button
+                type="submit"
+                class="round"
+                aria-label={content.contact.closeLabel}
+                autofocus
+              >
+                ×
+              </button>
+            </form>
+            <article>
+              <p>{t.cases[i][1]}</p>
+              <h3 id={id + "-title"}>{title}</h3>
+              <h4>{labels.challengeLabel}</h4>
+              <p>{challenge}</p>
+              <h4>{labels.interventionLabel}</h4>
+              <p>{intervention}</p>
+              <h4>{labels.enablesLabel}</h4>
+              <ul>
+                {enables.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </article>
+          </div>
+        </dialog>
+      ))}
     </section>
     <div class="phrase" id="empresa">
       <p id="que-hacemos" data-words>
@@ -173,7 +209,7 @@ const play = en ? "Play animation" : "Reproducir animación";
     <div class="cards" id="capacidades">
       {t.skills.map(([image, title, copy], i) => (
         <article class="tile skill" id={i === 1 ? "ia-aplicada" : undefined}>
-          <img loading="lazy" alt="" src={"/landing/" + image + ".webp"} />
+          <TileImage image={image} />
           <h2>{title}</h2>
           <p>{copy}</p>
           <a
@@ -188,6 +224,20 @@ const play = en ? "Play animation" : "Reproducir animación";
       ))}
     </div>
     <section class="method" id="metodo">
+      <picture>
+        <source
+          media="(max-width: 600px)"
+          srcset="/landing/forest-mobile.webp"
+        />
+        <img
+          class="backdrop"
+          loading="lazy"
+          src="/landing/forest.webp"
+          width="1440"
+          height="1664"
+          alt=""
+        />
+      </picture>
       <div class="cycle">
         <svg class="diagram" viewBox="0 100 778 660" aria-hidden="true">
           <path
@@ -263,7 +313,7 @@ const play = en ? "Play animation" : "Reproducir animación";
       <div class="cards steps">
         {t.steps.map(([image, title, copy]) => (
           <article class="tile">
-            <img loading="lazy" alt="" src={"/landing/" + image + ".webp"} />
+            <TileImage image={image} step />
             <h3>{title}</h3>
             <p>{copy}</p>
           </article>
@@ -275,13 +325,26 @@ const play = en ? "Play animation" : "Reproducir animación";
       <div>
         {t.faq.map((question, i) => (
           <details>
-            <summary class="question">{question}</summary>
-            <p>{t.answers[i]}</p>
+            <summary class="question">
+              {question}
+              <span aria-hidden="true"></span>
+            </summary>
+            <div>
+              <p>{t.answers[i]}</p>
+            </div>
           </details>
         ))}
       </div>
     </section>
     <section class="closing" id="contacto">
+      <img
+        class="backdrop"
+        loading="lazy"
+        src="/landing/closing.webp"
+        width="1440"
+        height="720"
+        alt=""
+      />
       <h2>
         {t.closing.split("\n").map((line, i) => (
           <>
@@ -306,6 +369,7 @@ const play = en ? "Play animation" : "Reproducir animación";
       <div>
         <a href="#inicio">
           <img
+            loading="lazy"
             width="136"
             height="26"
             src="/landing/logo.svg"
@@ -332,14 +396,9 @@ const play = en ? "Play animation" : "Reproducir animación";
       </div>
       <div>
         <small>Tahona</small>
-        {(["services", "industries", "cases"] as const).map((key) => (
-          <a href={getLocalizedPath(locale, key)}>
-            {content.metadata[key].name}
-          </a>
+        {t.nav.map((label, i) => (
+          <a href={"#" + sections[i]}>{label}</a>
         ))}
-        <a href="/pl/" lang="pl" data-astro-reload>
-          Polski
-        </a>
       </div>
     </div>
     <div class="large" aria-hidden="true"></div>

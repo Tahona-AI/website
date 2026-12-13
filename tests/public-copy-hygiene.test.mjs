@@ -351,7 +351,12 @@ describe("public copy hygiene", () => {
         assert.ok(position > cursor, id);
         cursor = position;
       }
-      assert.equal(html.split(`href="${prefix}/cases/#`).length - 1, 4);
+      assert.equal((html.match(/<dialog[^>]+class="case-detail"/g) ?? []).length, 4);
+      const links = Array.from(html.matchAll(/<a\s[^>]*?href="([^"]+)"/g), (match) => match[1]);
+      for (const href of links) {
+        if (href.startsWith("#")) assert.ok(html.includes(`id="${href.slice(1)}"`), href);
+        else assert.ok([prefix ? "/" : "/en/", "mailto:hola@tahona.ai", "tel:+34684006043"].includes(href), href);
+      }
       assert.match(html, /<video[^>]*autoplay[^>]*loop[^>]*playsinline/);
       assert.match(html, /<dialog[^>]*id="contact-form"/);
     }

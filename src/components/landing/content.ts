@@ -17,7 +17,7 @@ export const landing = {
         "Expedientes, documentos y borradores en un mismo flujo, con validación humana en cada paso.",
       ],
       [
-        "forest",
+        "knowledge",
         "Conocimiento interno",
         "Una herramienta para consultar información de la empresa con fuentes, permisos y evaluación de las respuestas.",
       ],
@@ -132,7 +132,7 @@ export const landing = {
         "Case files, documents and drafts in one flow, with human validation at every step.",
       ],
       [
-        "forest",
+        "knowledge",
         "Internal knowledge",
         "A tool for searching company knowledge with source references, access controls and answer evaluation.",
       ],
