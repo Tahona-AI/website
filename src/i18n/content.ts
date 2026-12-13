@@ -352,9 +352,9 @@ export const SITE_CONTENT = {
     metadata: {
       home: {
         name: "Inicio",
-        title: "Tahona | Partner tecnológico de principio a fin",
+        title: "Tahona · Software e IA a medida para pymes",
         description:
-          "Partner tecnológico de principio a fin para estrategia, productos digitales, software a medida, integraciones y soluciones de IA.",
+          "Conectamos las herramientas que ya usas y automatizamos tareas como extraer datos de documentos o planificar rutas.",
       },
       services: {
         name: "Servicios",
@@ -1308,9 +1308,9 @@ export const SITE_CONTENT = {
     metadata: {
       home: {
         name: "Home",
-        title: "Tahona | End-to-end technology partner",
+        title: "Tahona · Custom software and AI for small and midsize businesses",
         description:
-          "End-to-end technology partner for strategy, digital products, custom software, integrations and AI solutions.",
+          "We connect the tools you already use and automate tasks like extracting data from documents and planning routes.",
       },
       services: {
         name: "Services",

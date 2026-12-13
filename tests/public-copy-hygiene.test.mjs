@@ -276,14 +276,6 @@ describe("public copy hygiene", () => {
     );
     assert.match(
       i18nSource,
-      /Tahona \| Partner tecnológico de principio a fin/,
-    );
-    assert.match(
-      i18nSource,
-      /Tahona \| End-to-end technology partner/,
-    );
-    assert.match(
-      i18nSource,
       /Tahona \| Partner technologiczny od strategii po wdrożenie/,
     );
     assert.equal(
@@ -516,13 +508,60 @@ describe("public copy hygiene", () => {
     }
   });
 
-  test("active Open Graph image is the neutral public-copy asset", () => {
-    const seoSource = readProjectFile("src/components/SEO.astro");
+  test("generated homepages share the localized mountain card", () => {
+    const image = "https://tahona.ai/tahona-montanas-v1.jpg";
+    for (const [path, locale, title, description, alt] of [
+      [
+        "/", "es_ES", "Tahona · Software e IA a medida para pymes",
+        "Conectamos las herramientas que ya usas y automatizamos tareas como extraer datos de documentos o planificar rutas.",
+        "Logotipo de Tahona sobre montañas entre nubes",
+      ],
+      [
+        "/en/", "en_US", "Tahona · Custom software and AI for small and midsize businesses",
+        "We connect the tools you already use and automate tasks like extracting data from documents and planning routes.",
+        "Tahona logo over mountains shrouded in clouds",
+      ],
+    ]) {
+      const head = readProjectFile("dist" + path + "index.html").split("</head>")[0];
+      const url = "https://tahona.ai" + path;
+      const tags = head.match(/<meta\b[^>]*>/g) ?? [];
+      function expectMeta(key, value) {
+        const attr = key.startsWith("og:") ? "property" : "name";
+        const values = tags
+          .filter((tag) => tag.includes(attr + '="' + key + '"'))
+          .map((tag) => tag.match(/content="([^"]*)"/)?.[1]);
+        assert.deepEqual(values, [value], path + " " + key);
+      }
 
-    assert.equal(seoSource.includes('image = "/og-image.png"'), true);
+      assert.ok(head.includes("<title>" + title + "</title>"));
+      const canonical = head.match(/<link[^>]*rel="canonical"[^>]*>/g);
+      assert.equal(canonical?.length, 1);
+      assert.ok(canonical[0].includes('href="' + url + '"'));
+      expectMeta("title", title);
+      expectMeta("description", description);
+      expectMeta("og:locale", locale);
+      expectMeta("og:image:type", "image/jpeg");
+      expectMeta("og:image:width", "1200");
+      expectMeta("og:image:height", "630");
+      expectMeta("twitter:card", "summary_large_image");
+      for (const prefix of ["og:", "twitter:"]) {
+        expectMeta(prefix + "url", url);
+        expectMeta(prefix + "title", title);
+        expectMeta(prefix + "description", description);
+        expectMeta(prefix + "image", image);
+        expectMeta(prefix + "image:alt", alt);
+      }
+    }
+  });
+
+  test("the build ships the approved JPEG and updated legacy PNG", () => {
     assert.equal(
-      sha256("public/og-image.png"),
-      "c7f43dc0db630892e8373fb93fd027a9de566c9613267d9cda48a11af55cab65",
+      sha256("dist/tahona-montanas-v1.jpg"),
+      "405d0d51dc56038df59b8431445e6b2393c7d9e7d05cb07143d0333c23cbca4e",
+    );
+    assert.equal(
+      sha256("dist/og-image.png"),
+      "4fb4cd870430b2ed9fdfb581f4cdd200477c4cf661c9ca3c22e39a89fff61724",
     );
   });
 });
