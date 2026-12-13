@@ -19,6 +19,8 @@ const activePublicFiles = [
   "src/i18n/routing.ts",
   "src/i18n/content.ts",
   "src/components/pages/HomePage.astro",
+  "src/components/landing/Landing.astro",
+  "src/components/landing/content.ts",
   "src/components/pages/ServicesPage.astro",
   "src/components/pages/IndustriesPage.astro",
   "src/components/pages/CasesPage.astro",
@@ -94,7 +96,7 @@ const localizedCanonicalRoutes = [
 
 const hybridPositioningPatterns = {
   es: [
-    /partner tecnológico de principio a fin/i,
+    /IA para la economía real/i,
     /estrategia y arquitectura/i,
     /inteligencia artificial/i,
     /producto y software/i,
@@ -102,7 +104,7 @@ const hybridPositioningPatterns = {
     /cuando el alcance y el modelo de colaboración lo requieren/i,
   ],
   en: [
-    /end-to-end technology partner/i,
+    /AI for the real economy/i,
     /strategy and architecture/i,
     /artificial intelligence/i,
     /product and software/i,
@@ -204,7 +206,7 @@ describe("public copy hygiene", () => {
       );
     }
 
-    assert.match(llmsSource, /partner tecnológico/i);
+    assert.match(llmsSource, /IA para la economía real/i);
     assert.match(llmsSource, /productos digitales/i);
     assert.match(llmsSource, /software a medida/i);
     assert.match(llmsSource, /no es una agencia genérica de IA/i);
@@ -245,20 +247,14 @@ describe("public copy hygiene", () => {
 
   test("homepage hero keeps the concise approved copy in every locale", () => {
     const i18nSource = readProjectFile("src/i18n/content.ts");
-    const approvedHeroCopy = [
-      "De la estrategia",
-      "a la implementación.",
-      "Tahona es el partner tecnológico para diseñar, construir e integrar software a medida y soluciones de IA.",
-      "From strategy",
-      "to implementation.",
-      "Tahona is the technology partner for designing, building and integrating custom software and AI solutions.",
-      "Od strategii",
-      "do wdrożenia.",
-      "Tahona to partner technologiczny, który projektuje, tworzy i integruje oprogramowanie na miarę oraz rozwiązania AI.",
-    ];
-
-    for (const phrase of approvedHeroCopy) {
-      assert.equal(i18nSource.includes(phrase), true, `missing approved hero phrase: ${phrase}`);
+    for (const [file, headline] of [
+      ["dist/index.html", "IA para la economía real"],
+      ["dist/en/index.html", "AI for the real economy"],
+      ["dist/pl/index.html", "Od strategii do wdrożenia."],
+    ]) {
+      const html = readProjectFile(file);
+      const hero = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1];
+      assert.equal(hero?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(), headline);
     }
 
     for (const rejectedHeadline of [
@@ -277,14 +273,6 @@ describe("public copy hygiene", () => {
     assert.equal(
       seoSource.includes("hreflang"),
       true,
-    );
-    assert.match(
-      i18nSource,
-      /Tahona \| Partner tecnológico de principio a fin/,
-    );
-    assert.match(
-      i18nSource,
-      /Tahona \| End-to-end technology partner/,
     );
     assert.match(
       i18nSource,
@@ -346,7 +334,27 @@ describe("public copy hygiene", () => {
     assert.match(structuredDataSource, /LOCALE_DETAILS\[locale\]/);
   });
 
-  test("landing page keeps the canonical rendered section order", () => {
+  test("ES and EN keep landing sections, controls and localized case links", () => {
+    for (const prefix of ["", "/en"]) {
+      const html = readProjectFile(`dist${prefix}/index.html`);
+      let cursor = -1;
+      for (const id of ["hero", "casos", "empresa", "capacidades", "metodo", "proceso", "faq", "contacto"]) {
+        const position = html.indexOf(`id="${id}"`);
+        assert.ok(position > cursor, id);
+        cursor = position;
+      }
+      assert.equal((html.match(/<dialog[^>]+class="case-detail"/g) ?? []).length, 4);
+      const links = Array.from(html.matchAll(/<a\s[^>]*?href="([^"]+)"/g), (match) => match[1]);
+      for (const href of links) {
+        if (href.startsWith("#")) assert.ok(html.includes(`id="${href.slice(1)}"`), href);
+        else assert.ok([prefix ? "/" : "/en/", "mailto:hola@tahona.ai", "tel:+34684006043"].includes(href), href);
+      }
+      assert.match(html, /<video[^>]*autoplay[^>]*loop[^>]*playsinline/);
+      assert.match(html, /<dialog[^>]*id="contact-form"/);
+    }
+  });
+
+  test("Polish landing keeps the original section order", () => {
     const source = readProjectFile("src/components/pages/HomePage.astro");
     const expectedOrder = [
       "<SkipLink locale={locale} />",
@@ -500,13 +508,79 @@ describe("public copy hygiene", () => {
     }
   });
 
-  test("active Open Graph image is the neutral public-copy asset", () => {
-    const seoSource = readProjectFile("src/components/SEO.astro");
+  test("generated homepages share the localized mountain card", () => {
+    const image = "https://tahona.ai/tahona-montanas-v1.jpg";
+    for (const [path, locale, title, description, alt] of [
+      [
+        "/", "es_ES", "Tahona - IA para la economía real",
+        "Tahona diseña, desarrolla e implanta software e inteligencia artificial para operaciones complejas, desde la primera decisión hasta el uso diario",
+        "Logotipo de Tahona sobre montañas entre nubes",
+      ],
+      [
+        "/en/", "en_US", "Tahona - AI for the real economy",
+        "Tahona designs, builds and rolls out software and AI for complex operations, from the first decision to everyday use",
+        "Tahona logo over mountains shrouded in clouds",
+      ],
+    ]) {
+      const html = readProjectFile("dist" + path + "index.html");
+      const head = html.split("</head>")[0];
+      assert.doesNotMatch(html, /\b(?:pymes?|SMBs?|enterprise|mid-market)\b|small and midsize|resultados medibles|results you can measure|partner tecnológico de principio a fin|end-to-end technology partner|[·—]/i);
+      assert.deepEqual([...html.matchAll(/<h1>(.*?)<\/h1>/g)].map((m) => m[1]), [title.slice("Tahona - ".length)]);
+      const schema = JSON.parse(head.match(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1]);
+      const page = schema["@graph"].find((item) => item["@type"] === "WebPage");
+      assert.equal(page.name, title);
+      assert.equal(page.description, description);
+      const url = "https://tahona.ai" + path;
+      const tags = head.match(/<meta\b[^>]*>/g) ?? [];
+      function expectMeta(key, value) {
+        const attr = key.startsWith("og:") ? "property" : "name";
+        const values = tags
+          .filter((tag) => tag.includes(attr + '="' + key + '"'))
+          .map((tag) => tag.match(/content="([^"]*)"/)?.[1]);
+        assert.deepEqual(values, [value], path + " " + key);
+      }
 
-    assert.equal(seoSource.includes('image = "/og-image.png"'), true);
+      assert.ok(head.includes("<title>" + title + "</title>"));
+      const canonical = head.match(/<link[^>]*rel="canonical"[^>]*>/g);
+      assert.equal(canonical?.length, 1);
+      assert.ok(canonical[0].includes('href="' + url + '"'));
+      expectMeta("title", title);
+      expectMeta("description", description);
+      expectMeta("og:locale", locale);
+      expectMeta("og:image:type", "image/jpeg");
+      expectMeta("og:image:width", "1200");
+      expectMeta("og:image:height", "630");
+      expectMeta("twitter:card", "summary_large_image");
+      for (const prefix of ["og:", "twitter:"]) {
+        expectMeta(prefix + "url", url);
+        expectMeta(prefix + "title", title);
+        expectMeta(prefix + "description", description);
+        expectMeta(prefix + "image", image);
+        expectMeta(prefix + "image:alt", alt);
+      }
+    }
+  });
+
+  test("the build ships the approved JPEG and updated legacy PNG", async () => {
+    // Astro recompresses images. Check the rendered formats and pin only the sources.
+    const { default: sharp } = await import("sharp");
+    for (const [file, format] of [
+      ["tahona-montanas-v1.jpg", "jpeg"],
+      ["og-image.png", "png"],
+    ]) {
+      const metadata = await sharp(join(repoRoot, "dist", file)).metadata();
+      assert.equal(metadata.format, format);
+      assert.equal(metadata.width, 1200);
+      assert.equal(metadata.height, 630);
+    }
+
+    assert.equal(
+      sha256("public/tahona-montanas-v1.jpg"),
+      "405d0d51dc56038df59b8431445e6b2393c7d9e7d05cb07143d0333c23cbca4e",
+    );
     assert.equal(
       sha256("public/og-image.png"),
-      "c7f43dc0db630892e8373fb93fd027a9de566c9613267d9cda48a11af55cab65",
+      "4fb4cd870430b2ed9fdfb581f4cdd200477c4cf661c9ca3c22e39a89fff61724",
     );
   });
 });

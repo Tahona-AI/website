@@ -352,9 +352,9 @@ export const SITE_CONTENT = {
     metadata: {
       home: {
         name: "Inicio",
-        title: "Tahona | Partner tecnológico de principio a fin",
+        title: "Tahona - IA para la economía real",
         description:
-          "Partner tecnológico de principio a fin para estrategia, productos digitales, software a medida, integraciones y soluciones de IA.",
+          "Tahona diseña, desarrolla e implanta software e inteligencia artificial para operaciones complejas, desde la primera decisión hasta el uso diario",
       },
       services: {
         name: "Servicios",
@@ -375,7 +375,7 @@ export const SITE_CONTENT = {
           "Cuatro casos que muestran el reto, la intervención de Tahona, las capacidades conectadas y lo que cada producto o sistema permite.",
       },
       keywords:
-        "partner tecnológico, productos digitales, software a medida, desarrollo de IA, estrategia tecnológica, integraciones, arquitectura de software",
+        "inteligencia artificial, estrategia tecnológica, desarrollo de producto, software a medida, integración de sistemas",
     },
     skipLink: "Saltar al contenido principal",
     navigation: {
@@ -653,9 +653,9 @@ export const SITE_CONTENT = {
         title: "Del reto al sistema.",
         text:
           "Cuatro casos que conectan definición, arquitectura, producto, software e IA cuando aporta al conjunto.",
-        challengeLabel: "El reto",
-        interventionLabel: "La intervención",
-        enablesLabel: "Lo que permite",
+        challengeLabel: "Situación",
+        interventionLabel: "Solución",
+        enablesLabel: "Funciones",
         relatedCapabilitiesLabel: "Capacidades relacionadas",
       },
     },
@@ -679,23 +679,23 @@ export const SITE_CONTENT = {
         "Primera oportunidad clara",
         "Sin compromiso ni presión comercial",
       ],
-      formTitle: "Punto de partida",
+      formTitle: "Contacto",
       formIntro:
-        "Con lo básico basta. Respondemos con una valoración inicial y el siguiente paso más útil.",
+        "Unas líneas sobre la operación y el problema permiten preparar la primera reunión",
       nameLabel: "Nombre",
       namePlaceholder: "Nombre y apellidos",
-      detailsLabel: "Reto, proceso o producto",
+      detailsLabel: "Problema o proyecto",
       detailsPlaceholder:
-        "Qué se quiere construir o mejorar, qué existe hoy y qué resultado se busca.",
+        "Qué ocurre, qué sistemas intervienen y qué resultado se busca",
       privacyNote:
-        "Sin presión comercial: si el encaje no es claro, se dirá con la misma claridad.",
-      submitLabel: "Solicitar una primera conversación",
-      submittingLabel: "Enviando...",
+        "No es necesario incluir datos confidenciales",
+      submitLabel: "Enviar mensaje",
+      submittingLabel: "Enviando",
       closeLabel: "Cerrar",
       modalEyebrow: "Mensaje recibido",
       modalTitle: "Mensaje recibido",
       modalText:
-        "Lo revisaremos y responderemos con el siguiente paso más útil.",
+        "Responderemos por correo para acordar una primera reunión.",
       modalEmailText:
         "Para ampliar el contexto por correo: hola@tahona.ai",
       mailCtaText: "hola@tahona.ai",
@@ -703,20 +703,20 @@ export const SITE_CONTENT = {
         nameShort: "El nombre debe tener al menos 2 caracteres",
         nameLong: "El nombre es demasiado largo",
         emailInvalid: "El correo no es válido",
-        detailsShort: "Hace falta algo más de contexto sobre el reto, proceso o producto",
+        detailsShort: "Hace falta algo más de contexto sobre el problema",
         detailsLong: "El mensaje es demasiado largo",
         submit: "No se pudo enviar el formulario. Se puede intentar de nuevo.",
       },
     },
     footer: {
       contactLabel: "Contacta con nosotros",
-      copyright: "Todos los derechos reservados.",
+      copyright: "Todos los derechos reservados",
       description:
-        "Partner tecnológico de principio a fin para estrategia, producto, software e IA.",
+        "IA para la economía real",
     },
     structuredData: {
       organizationDescription:
-        "Partner tecnológico de principio a fin para estrategia, productos digitales, software a medida, inteligencia artificial e integraciones.",
+        "Tahona diseña, desarrolla e implanta software e inteligencia artificial para la economía real, con un mismo equipo de estrategia, producto e ingeniería",
       knowsAbout: [
         "estrategia tecnológica",
         "desarrollo de producto digital",
@@ -1152,15 +1152,15 @@ export const SITE_CONTENT = {
         id: "plataforma-documental-operativa",
         marker: "01",
         sector: "Legal",
-        title: "Documentación legal conectada con el expediente",
+        title: "Revisión de expedientes",
         challenge:
-          "Los documentos, el contexto del expediente, la preparación repetida, las reglas de acceso, la revisión humana y la trazabilidad estaban repartidos entre herramientas y pasos desconectados.",
+          "Los datos de un expediente llegan repartidos entre documentos y fotografías.",
         intervention:
-          "Tahona definió el proceso y la arquitectura, y diseñó y construyó una plataforma interna que conecta los datos del expediente, la entrada y extracción documental, la preparación de borradores, los puntos de control humano y el seguimiento de tareas.",
+          "El sistema extrae los datos y los vincula al expediente. El profesional contrasta cada dato con el documento original antes de aprobarlo.",
         enables: [
-          "Documentos y datos vinculados al expediente",
+          "Documentos agrupados por expediente",
           "Validación humana antes de cada avance",
-          "Versiones, decisiones y tareas trazables",
+          "Historial de versiones y decisiones",
         ],
         relatedCapabilities: [
           {
@@ -1184,15 +1184,15 @@ export const SITE_CONTENT = {
         legacyId: "planificacion-logistica-reporting",
         marker: "02",
         sector: "Logística",
-        title: "Planificación logística bajo restricciones operativas",
+        title: "Planificación de rutas",
         challenge:
-          "La planificación debe responder a la capacidad disponible, las franjas horarias, las rutas, las incidencias y la calidad desigual de los datos operativos.",
+          "Los pedidos tienen horarios de entrega distintos. Una incidencia puede obligar a cambiar el reparto.",
         intervention:
-          "Tahona definió las reglas operativas y la arquitectura, y diseñó y construyó una interfaz de planificación con importación y validación de datos, revisión de rutas e integración con herramientas y reporting existentes.",
+          "La herramienta compara los pedidos con la capacidad disponible y los horarios. El equipo de logística revisa los conflictos antes de confirmar cada ruta.",
         enables: [
-          "Un plan revisable antes de su ejecución",
-          "Restricciones, incidencias y excepciones explícitas",
-          "Datos y decisiones de planificación conectados con las herramientas operativas existentes",
+          "Importación de pedidos",
+          "Avisos de incompatibilidad entre entregas",
+          "Revisión del plan antes de la salida",
         ],
         relatedCapabilities: [
           {
@@ -1215,15 +1215,15 @@ export const SITE_CONTENT = {
         id: "base-conocimiento-empresarial",
         marker: "03",
         sector: "Transversal",
-        title: "Conocimiento interno con fuentes, permisos y evaluación",
+        title: "Consultas con fuentes",
         challenge:
-          "Las fuentes internas estaban fragmentadas, los permisos variaban según el contexto y las respuestas debían seguir siendo atribuibles y evaluables.",
+          "La información está repartida entre varios sistemas. Cada equipo tiene permisos distintos.",
         intervention:
-          "Tahona definió la arquitectura de conocimiento y diseñó y construyó un sistema con ingesta y normalización, recuperación asistida por IA con citas, permisos, evaluación e integración con herramientas internas.",
+          "El asistente busca en los documentos que la persona puede consultar. Cada respuesta incluye los fragmentos utilizados para que pueda comprobarlos.",
         enables: [
-          "Respuestas acompañadas por sus fuentes",
-          "Acceso limitado por permisos y alcance",
-          "Evaluación y revisión conectadas con las herramientas internas",
+          "Búsqueda en documentos internos",
+          "Acceso según los permisos de cada persona",
+          "Referencias al texto original",
         ],
         relatedCapabilities: [
           {
@@ -1247,15 +1247,15 @@ export const SITE_CONTENT = {
         legacyId: "documentacion-calidad-trazabilidad",
         marker: "04",
         sector: "Industria",
-        title: "Trazabilidad alimentaria desde la recepción hasta la salida",
+        title: "Trazabilidad por lote",
         challenge:
-          "La recepción, los controles, los lotes, los registros y la evidencia debían mantener continuidad y trazabilidad a lo largo de flujos acotados de calidad alimentaria.",
+          "Recepción y calidad registran los controles de un mismo lote en momentos distintos.",
         intervention:
-          "Tahona definió el proceso, diseñó los flujos del producto y construyó un sistema de documentación, validación y trazabilidad con integraciones cuando el proceso las requiere.",
+          "El sistema vincula cada control al lote correspondiente. El equipo de calidad puede revisar los registros antes de la expedición.",
         enables: [
-          "Registros conectados desde la recepción hasta la salida",
-          "Puntos de revisión claros en cada control",
-          "Evidencia y reporting recuperables por lote y flujo",
+          "Historial de cada lote",
+          "Registro de los controles de calidad",
+          "Consulta de documentos por lote",
         ],
         relatedCapabilities: [
           {
@@ -1279,7 +1279,7 @@ export const SITE_CONTENT = {
       {
         id: "document-platform",
         sector: "Legal",
-        title: "Documentación legal conectada con el expediente",
+        title: "Revisión de expedientes",
         description:
           "Plataforma interna que conecta expedientes, documentos, borradores, validación humana y seguimiento sobre una arquitectura común.",
         tags: [
@@ -1292,7 +1292,7 @@ export const SITE_CONTENT = {
       {
         id: "logistics-planning",
         sector: "Logística",
-        title: "Planificación logística bajo restricciones operativas",
+        title: "Planificación de rutas",
         description:
           "Interfaz de planificación que conecta restricciones, datos operativos, revisión de rutas y herramientas existentes.",
         tags: [
@@ -1308,9 +1308,9 @@ export const SITE_CONTENT = {
     metadata: {
       home: {
         name: "Home",
-        title: "Tahona | End-to-end technology partner",
+        title: "Tahona - AI for the real economy",
         description:
-          "End-to-end technology partner for strategy, digital products, custom software, integrations and AI solutions.",
+          "Tahona designs, builds and rolls out software and AI for complex operations, from the first decision to everyday use",
       },
       services: {
         name: "Services",
@@ -1331,7 +1331,7 @@ export const SITE_CONTENT = {
           "Four cases showing the challenge, Tahona's intervention, the connected capabilities and what each product or system enables.",
       },
       keywords:
-        "technology partner, digital products, custom software, AI development, technology strategy, integrations, software architecture",
+        "artificial intelligence, technology strategy, product development, custom software, systems integration",
     },
     skipLink: "Skip to main content",
     navigation: {
@@ -1610,8 +1610,8 @@ export const SITE_CONTENT = {
         text:
           "Four cases connecting definition, architecture, product, software and AI where it contributes to the wider system.",
         challengeLabel: "Challenge",
-        interventionLabel: "The intervention",
-        enablesLabel: "What it enables",
+        interventionLabel: "Solution",
+        enablesLabel: "Key features",
         relatedCapabilitiesLabel: "Related capabilities",
       },
     },
@@ -1634,23 +1634,23 @@ export const SITE_CONTENT = {
         "First opportunity made clear",
         "No commitment or sales pressure",
       ],
-      formTitle: "Starting point",
+      formTitle: "Contact",
       formIntro:
-        "The basics are enough. We reply with an initial assessment and the most useful next step.",
+        "A few lines about the operation and the problem help us prepare the first meeting",
       nameLabel: "Name",
       namePlaceholder: "Full name",
-      detailsLabel: "Challenge, process or product",
+      detailsLabel: "Problem or project",
       detailsPlaceholder:
-        "What should be built or improved, what exists today and what outcome is expected.",
+        "What is happening, which systems are involved and what outcome you are looking for",
       privacyNote:
-        "No sales pressure: if the fit is not clear, we will say so clearly.",
-      submitLabel: "Request a first conversation",
-      submittingLabel: "Sending...",
+        "There is no need to include confidential information",
+      submitLabel: "Send message",
+      submittingLabel: "Sending",
       closeLabel: "Close",
       modalEyebrow: "Message received",
       modalTitle: "Message received",
       modalText:
-        "We will review it and reply with the most useful next step.",
+        "We’ll reply by email to arrange a first meeting.",
       modalEmailText:
         "To add more context by email, write to hola@tahona.ai",
       mailCtaText: "hola@tahona.ai",
@@ -1658,20 +1658,20 @@ export const SITE_CONTENT = {
         nameShort: "Name must be at least 2 characters",
         nameLong: "Name is too long",
         emailInvalid: "Please enter a valid email address",
-        detailsShort: "Please share a little more about the challenge, process or product",
+        detailsShort: "Please add a little more context about the problem",
         detailsLong: "The message is too long",
         submit: "There was an error sending the form. Please try again.",
       },
     },
     footer: {
       contactLabel: "Contact us",
-      copyright: "All rights reserved.",
+      copyright: "All rights reserved",
       description:
-        "End-to-end technology partner for strategy, product, software and AI.",
+        "AI for the real economy",
     },
     structuredData: {
       organizationDescription:
-        "End-to-end technology partner for strategy, digital products, custom software, artificial intelligence and integrations.",
+        "Tahona designs, builds and rolls out software and AI for the real economy, with one team covering strategy, product and engineering",
       knowsAbout: [
         "technology strategy",
         "digital product development",
@@ -2107,15 +2107,15 @@ export const SITE_CONTENT = {
         id: "plataforma-documental-operativa",
         marker: "01",
         sector: "Legal",
-        title: "Legal documents connected to the matter",
+        title: "Case file review",
         challenge:
-          "Documents, matter context, repeat preparation, access rules, human review and traceability were fragmented across disconnected tools and steps.",
+          "Case details arrive across multiple documents and photos.",
         intervention:
-          "Tahona defined the process and architecture, then designed and built an internal platform connecting matter data, document intake and extraction, draft preparation, human checkpoints and task follow-up.",
+          "The system extracts the details and links them to the case file. A legal professional checks each entry against the original before approving it.",
         enables: [
-          "Documents and data connected to the matter",
+          "Documents grouped by case",
           "Human validation before each step advances",
-          "Traceable versions, decisions and tasks",
+          "Version and decision history",
         ],
         relatedCapabilities: [
           {
@@ -2139,15 +2139,15 @@ export const SITE_CONTENT = {
         legacyId: "planificacion-logistica-reporting",
         marker: "02",
         sector: "Logistics",
-        title: "Logistics planning under operational constraints",
+        title: "Route planning",
         challenge:
-          "Planning has to account for available capacity, time windows, routes, incidents and uneven operational data.",
+          "Orders have different delivery windows. A disruption can force the team to change the schedule.",
         intervention:
-          "Tahona defined the operating rules and architecture, then designed and built a planning interface with data import and validation, route review, reporting and integrations with existing tools.",
+          "The planning tool checks orders against available capacity and delivery windows. The logistics team reviews conflicts before confirming each route.",
         enables: [
-          "A plan that can be reviewed before execution",
-          "Explicit constraints, incidents and exceptions",
-          "Planning data and decisions connected to existing operational tools",
+          "Order imports",
+          "Alerts for conflicting delivery windows",
+          "Route review before dispatch",
         ],
         relatedCapabilities: [
           {
@@ -2170,15 +2170,15 @@ export const SITE_CONTENT = {
         id: "base-conocimiento-empresarial",
         marker: "03",
         sector: "Cross-functional",
-        title: "Internal knowledge with sources, permissions and evaluation",
+        title: "Answers with sources",
         challenge:
-          "Internal sources were fragmented, permissions varied by context, and answers still had to remain attributable and open to evaluation.",
+          "Information is spread across several systems. Each team has different access rights.",
         intervention:
-          "Tahona defined the knowledge architecture, then designed and built a system for ingestion and normalization, AI-assisted retrieval with citations, permissions, evaluation and integration with internal tools.",
+          "The assistant searches the documents each person can access. It includes the relevant passages so the reader can check the answer.",
         enables: [
-          "Answers accompanied by their sources",
-          "Access bounded by permissions and scope",
-          "Evaluation and review connected to internal tools",
+          "Internal document search",
+          "Access based on individual permissions",
+          "Links to source material",
         ],
         relatedCapabilities: [
           {
@@ -2202,15 +2202,15 @@ export const SITE_CONTENT = {
         legacyId: "documentacion-calidad-trazabilidad",
         marker: "04",
         sector: "Industry",
-        title: "Food traceability from receipt to dispatch",
+        title: "Batch traceability",
         challenge:
-          "Reception, controls, lots, records and supporting evidence had to remain connected and traceable across bounded food-quality workflows.",
+          "Receiving and quality teams record checks on the same batch at different times.",
         intervention:
-          "Tahona defined the process, designed the product workflows and built a documentation, validation and traceability system with integrations where the process requires them.",
+          "The system links each check to its batch. The quality team can review the records before dispatch.",
         enables: [
-          "Records connected from receipt through dispatch",
-          "Clear review points for each control",
-          "Evidence and reporting retrievable by lot and workflow",
+          "Batch history",
+          "Quality control records",
+          "Document lookup by batch",
         ],
         relatedCapabilities: [
           {
@@ -2234,7 +2234,7 @@ export const SITE_CONTENT = {
       {
         id: "document-platform",
         sector: "Legal",
-        title: "Legal documents connected to the matter",
+        title: "Case file review",
         description:
           "An internal platform connecting matters, documents, drafts, human validation and task follow-up through one architecture.",
         tags: [
@@ -2247,7 +2247,7 @@ export const SITE_CONTENT = {
       {
         id: "logistics-planning",
         sector: "Logistics",
-        title: "Logistics planning under operational constraints",
+        title: "Route planning",
         description:
           "A planning interface connecting constraints, operational data, route review and existing tools.",
         tags: [

@@ -1,0 +1,1122 @@
+@font-face {
+  font-family: "Geist Serif";
+  src: url(/landing/GeistSerif-Regular.woff2) format("woff2");
+  font-display: swap;
+}
+.landing {
+  --ink: #141414;
+  --paper: #fff;
+  --forest: #1c4532;
+  --night: #0e1511;
+  --hairline: #e3e3e0;
+  --display: "Geist Serif", serif;
+  --body: "Geist Sans", sans-serif;
+  --mono: "Geist Mono", monospace;
+  --copy: 15px;
+  --heading: 40px;
+  --card: 32px;
+  --corner: 12px;
+  --pill: 999px;
+  --edge: 48px;
+  --inset: 32px;
+  --canvas: 1728px;
+  --bar-height: 68px;
+  --gutter: max(0px, (100% - var(--canvas)) / 2);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --press: 120ms;
+  --change: 220ms;
+  --zoom: 280ms;
+  --gap: 16px;
+}
+.landing .action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  min-height: 40px;
+  border-radius: var(--pill);
+  color: var(--ink);
+  background: var(--paper);
+  font: 500 var(--copy)/1.3 var(--body);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.landing .action[data-tone="dark"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.landing .action[data-tone="glass"] {
+  color: var(--paper);
+  background: #ffffff24;
+  border: 1px solid #ffffff59;
+  min-height: 42px;
+}
+.landing .tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  border-radius: var(--corner);
+  height: clamp(500px, 38.89vw, 640px);
+  overflow: hidden;
+  color: var(--paper);
+  font: var(--copy)/1.4 var(--body);
+  letter-spacing: -0.01em;
+}
+.landing .tile img,
+.landing .tile:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.landing .tile:after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(#0002, #0006 50%, #000b);
+}
+.landing #projects .tile:after {
+  background:
+    radial-gradient(ellipse 32% 28% at 100% 0%, #0009, transparent),
+    linear-gradient(#0000 40%, #0005 68%, #000000b8);
+}
+.landing .tile > span[aria-hidden] {
+  position: absolute;
+  top: var(--inset);
+  right: var(--inset);
+}
+.landing .tile :is(h2, h3, .case-title) {
+  font: 400 var(--card)/1.2 var(--display);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.landing .steps p {
+  position: absolute;
+  bottom: var(--inset);
+  left: var(--inset);
+  right: var(--inset);
+  margin: 0;
+}
+/* The three capability cards share the parent rows, so titles, supports and
+   buttons sit on the same lines whatever wraps; each block is centred on the
+   card's own axis. */
+.landing #capacidades {
+  grid-template-rows: 1fr auto auto auto 1fr;
+  row-gap: 0;
+  height: clamp(500px, 38.89vw, 640px);
+}
+.landing .skill {
+  grid-row: 1 / -1;
+  height: auto;
+  display: grid;
+  grid-template-rows: subgrid;
+  gap: 0;
+  justify-items: center;
+  text-align: center;
+  padding: 0 clamp(24px, 2.8vw, 48px);
+  border-radius: 16px;
+}
+.landing .skill h2 {
+  grid-row: 2;
+  align-self: end;
+}
+/* Wide rows keep every title on one line; narrower rows break all three in
+   two, so the shared rows never mix one and two lines. */
+@media (min-width: 1201px) {
+  .landing .tile.skill h2 {
+    font-size: clamp(26px, 2.38vw - 2.6px, var(--card));
+  }
+}
+@media (min-width: 601px) and (max-width: 1200px) {
+  .landing .tile.skill h2 {
+    max-width: 7em;
+  }
+}
+.landing .skill .support {
+  grid-row: 3;
+  align-self: start;
+  max-width: 34ch;
+  margin: 20px 0 32px;
+  text-wrap: balance;
+}
+.landing .skill .action {
+  grid-row: 4;
+  align-self: start;
+}
+.landing .skill:after {
+  background: #0f1a1480;
+}
+.landing .question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gap);
+  font: 400 clamp(18px, 1.67vw, 24px)/1.33 var(--body);
+  padding: 27px 0;
+
+  letter-spacing: -0.02em;
+}
+/* No paragraph ends on a lone word; specific rules can still balance. */
+.landing p {
+  text-wrap: pretty;
+}
+.landing .brand {
+  display: block;
+  width: 96px;
+  height: auto;
+}
+.landing {
+  color: var(--ink);
+  font: 400 var(--copy)/1.4 var(--body);
+  letter-spacing: -0.01em;
+  background: var(--paper);
+}
+.landing :where(h1, h2, h3, .phrase) {
+  font: 400 var(--heading)/1.1 var(--display);
+  letter-spacing: -0.02em;
+}
+.landing .bar,
+.landing .links,
+.landing .actions,
+.landing .intro {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.landing .bar {
+  height: var(--bar-height);
+  padding: 4px calc(var(--edge) + var(--gutter)) 0;
+  gap: 48px;
+}
+.landing .actions {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.landing .bar .actions {
+  margin-left: auto;
+  gap: 20px;
+}
+.landing .burger {
+  display: none;
+}
+.landing .opening {
+  margin: 0 var(--gap);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--forest);
+  /* Keep the usual crop between the tall-screen minimum and the space below the bar. */
+  min-height: clamp(
+    100svh - 174px,
+    clamp(580px, 50.42vw, 960px),
+    100svh - var(--bar-height) - var(--gap)
+  );
+  color: var(--paper);
+  padding: var(--edge) calc(var(--edge) + var(--gutter));
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.landing .opening:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    transparent,
+    #1c45320d 42%,
+    #102d20b0 76%,
+    #1c4532 113%
+  );
+}
+.landing h1 {
+  font-size: clamp(40px, 4.167vw, 76px);
+  line-height: 1;
+}
+.landing .lead {
+  max-width: 420px;
+  width: 33%;
+}
+.landing .lead .actions {
+  margin-top: 36px;
+  justify-content: flex-end;
+}
+.landing .intro {
+  justify-content: space-between;
+  align-items: end;
+  margin: 0 calc(var(--edge) + var(--gutter)) 64px;
+}
+.landing .work {
+  padding-top: 160px;
+}
+.landing .cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  padding: 0 calc(var(--inset) + var(--gutter));
+}
+.landing .round {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  display: grid;
+  place-items: center;
+}
+.landing .phrase {
+  min-height: clamp(560px, 100svh, 900px);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 80px var(--edge);
+}
+.landing .phrase p {
+  max-width: 1000px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+.landing .method {
+  background: var(--night);
+  color: var(--paper);
+  margin-top: 112px;
+  padding-bottom: 160px;
+}
+/* The diagram's box is the capsule itself, so its top lines up with the
+   section title and the pair sits centred in the section. */
+.landing .cycle {
+  min-height: clamp(680px, 58vw, 1000px);
+  margin-inline: auto;
+  max-width: var(--canvas);
+  display: grid;
+  grid-template-columns: 54% 46%;
+  align-items: start;
+  align-content: center;
+}
+.landing .diagram {
+  width: 100%;
+  display: block;
+}
+/* On desktop the section never outgrows the window, so Explorar lands on it
+   with the node, its label, the text, the controls and the title in view. */
+@media (min-width: 901px) {
+  .landing .cycle {
+    min-height: min(clamp(680px, 58vw, 1000px), 100svh);
+  }
+  .landing .diagram {
+    max-height: calc(100svh - 96px);
+  }
+}
+.landing .story {
+  width: min(480px, 88%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(385px, 31.25vw, 540px);
+  gap: 48px;
+}
+.landing .story p {
+  margin-top: 24px;
+  opacity: 0.88;
+}
+.landing .detail {
+  border-top: 1px solid;
+  padding-top: 24px;
+}
+.landing .detail p {
+  margin-top: 8px;
+}
+/* Every phase sits in the same cell, so changing phase never moves the page. */
+.landing .phases {
+  display: grid;
+}
+.landing .phase {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+}
+/* Only the incoming phase fades, so two texts never overlap. */
+.landing .phase.current {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--change) var(--ease);
+}
+.landing .method .intro {
+  align-items: start;
+}
+.landing .intro p {
+  max-width: 560px;
+  color: #ccc;
+}
+.landing .method .intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.landing .method .intro p {
+  width: auto;
+  margin: 0;
+}
+.landing .steps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.landing .faq {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  padding: 160px calc(var(--edge) + var(--gutter));
+}
+.landing .closing {
+  min-height: 720px;
+  background: var(--night);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--paper);
+  padding: 72px 20px;
+}
+.landing .closing h2 {
+  font-size: 64px;
+  line-height: 1.02;
+}
+.landing .closing p {
+  max-width: 520px;
+  margin: 24px auto 40px;
+  text-wrap: balance;
+}
+.landing .closing .actions {
+  justify-content: center;
+}
+.landing .base {
+  padding: 80px calc(var(--edge) + var(--gutter)) 24px;
+  color: var(--paper);
+  background: var(--night);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.landing .columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  min-height: min(40vw, 690px);
+}
+.landing .columns > div {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 8px;
+}
+.landing .columns .brand {
+  width: 136px;
+  filter: brightness(0) invert(1);
+  margin-bottom: 20px;
+}
+.landing .large::before {
+  content: "Tahona";
+}
+.landing .large {
+  position: absolute;
+  bottom: -0.24em;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: -1;
+  font: 400 min(29.16vw, 504px)/1 var(--body);
+  letter-spacing: -0.06em;
+  opacity: 0.08;
+}
+.landing .rights {
+  border-top: 1px solid #fff4;
+  padding-top: 18px;
+  font-size: 13px;
+}
+@media (max-width: 1050px) {
+  .landing .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .landing .bar {
+    gap: 20px;
+  }
+  .landing .links {
+    gap: 12px;
+  }
+  .landing .lead {
+    width: 40%;
+  }
+  .landing .tile {
+    height: 470px;
+  }
+}
+@media (max-width: 900px) {
+  .landing {
+    --edge: 24px;
+    --inset: 16px;
+    --gap: 12px;
+    --heading: 34px;
+  }
+  .landing .bar {
+    gap: 12px;
+  }
+  .landing .bar .actions {
+    gap: 12px;
+  }
+  .landing .links {
+    display: none;
+  }
+  .landing .bar [hreflang] {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .landing .bar .action {
+    min-height: 44px;
+  }
+  .landing .burger {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    width: 44px;
+    margin-right: -10px;
+  }
+  .landing .opening {
+    height: auto;
+    min-height: clamp(600px, 82svh, 750px);
+    flex-direction: column;
+    justify-content: end;
+    align-items: start;
+    padding: 32px 20px;
+  }
+  .landing .opening:after {
+    background: linear-gradient(transparent 25%, #163727bd 65%, #163727f5);
+  }
+  .landing .lead {
+    width: 100%;
+  }
+  .landing .lead .actions {
+    margin-top: 24px;
+    justify-content: start;
+    gap: 8px;
+  }
+  .landing h1 {
+    font-size: clamp(34px, 8.5vw, 54px);
+    text-wrap: balance;
+  }
+  .landing .work {
+    padding-top: 96px;
+  }
+  .landing .intro {
+    margin-bottom: 36px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .landing .cards,
+  .landing .method .intro,
+  .landing .faq,
+  .landing .cycle {
+    grid-template-columns: 1fr;
+  }
+
+  .landing .tile {
+    height: 440px;
+  }
+  .landing .method {
+    padding: 36px 0 84px;
+    margin-top: 80px;
+  }
+  .landing .cycle {
+    min-height: 0;
+    gap: 24px;
+    margin-bottom: 80px;
+  }
+  .landing .diagram {
+    max-width: 560px;
+    margin: auto;
+  }
+  .landing .story {
+    margin: auto;
+    min-height: 0;
+  }
+  .landing .method .intro {
+    gap: 24px;
+  }
+  .landing .faq {
+    padding-block: 96px;
+    gap: 32px;
+  }
+  .landing .closing {
+    min-height: 540px;
+  }
+  .landing .closing h2 {
+    font-size: 42px;
+  }
+  .landing .columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 12px;
+    padding-bottom: 38vw;
+  }
+  .landing .large {
+    bottom: 0;
+  }
+  .landing .bar .brand {
+    width: 84px;
+  }
+  .landing .bar {
+    padding: 0 16px;
+  }
+  .landing .bar .action {
+    padding: 0 14px;
+  }
+}
+.landing :is(h1, h2, .columns p) {
+  text-wrap: balance;
+}
+.landing button,
+.landing summary {
+  cursor: pointer;
+}
+.landing a:not(.action, .tile):hover {
+  text-decoration: underline;
+}
+.landing :is(button, a, summary):focus-visible {
+  outline: 3px solid #78bc91;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #14271c;
+}
+@media (hover: hover) and (pointer: fine) {
+  .landing .action:hover,
+  .landing .round:not(.playback):hover {
+    background: #d1e3d7;
+    color: var(--ink);
+  }
+}
+.landing .opening video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.landing .opening .playback {
+  position: absolute;
+  right: 24px;
+  top: 24px;
+  background: #0e151170;
+}
+.landing .playback:before {
+  content: "";
+  height: 12px;
+  width: 9px;
+  border-inline: 3px solid currentColor;
+}
+.landing .playback[data-paused]:before {
+  border: 6px solid transparent;
+  border-left: 10px solid;
+  width: 0;
+  transform: translateX(4px);
+}
+.landing .work .cards {
+  display: flex;
+  overflow: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  padding: 0;
+  margin-inline: calc(var(--inset) + var(--gutter));
+}
+.landing .work .tile {
+  flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
+  scroll-snap-align: start;
+}
+.landing .action,
+.landing .round {
+  transition:
+    transform var(--press) var(--ease),
+    background-color var(--change) var(--ease),
+    color var(--change) var(--ease);
+}
+.landing .tile img {
+  transition: transform var(--zoom) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .landing .tile:is(:hover, :focus-within) img {
+    transform: scale(1.025);
+  }
+}
+.landing :is(.action, .round):active {
+  transform: scale(0.97);
+}
+.landing .tile :is(h2, h3, .case-title) {
+  text-align: center;
+  text-shadow: 0 1px 8px #0005;
+}
+.landing .tile p {
+  text-shadow: 0 1px 5px #0005;
+}
+.landing .word {
+  transition: color var(--change) var(--ease);
+}
+.landing .word.dim {
+  color: #767676;
+}
+.landing .diagram text {
+  font: 500 13px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.73;
+}
+.landing .diagram .current text {
+  opacity: 1;
+}
+.landing .detail {
+  position: relative;
+  min-height: 158px;
+  border-color: #fff5;
+}
+.landing .detail:before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: white;
+  transform-origin: left;
+  transform: scaleX(var(--progress, 1));
+}
+.landing .detail .actions {
+  position: absolute;
+  right: 0;
+  top: 14px;
+  gap: 8px;
+}
+.landing .phase h3 {
+  font: 500 var(--copy)/1.4 var(--body);
+  letter-spacing: -0.01em;
+  padding-right: 140px;
+  min-height: 21px;
+}
+.landing .phase p {
+  margin-top: 20px;
+}
+.landing .question {
+  list-style: none;
+}
+.landing .question:focus-visible {
+  outline-color: var(--forest);
+  outline-offset: -3px;
+  box-shadow: none;
+}
+.landing .question::-webkit-details-marker {
+  display: none;
+}
+/* Keep native disclosure semantics and let the browser reverse interrupted transitions. */
+.landing details {
+  border-bottom: 1px solid var(--hairline);
+}
+.landing .question span {
+  position: relative;
+  flex: 0 0 16px;
+  height: 16px;
+}
+.landing .question span::before,
+.landing .question span::after {
+  content: "";
+  position: absolute;
+  inset: 7px 0 auto;
+  height: 2px;
+  background: currentColor;
+}
+.landing .question span::after {
+  transform: rotate(90deg);
+  transition: transform var(--change) var(--ease);
+}
+.landing details[open] .question span::after {
+  transform: rotate(0);
+}
+.landing details p {
+  padding: 0 0 26px;
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+@supports selector(details::details-content) {
+  .landing details::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows var(--change) var(--ease),
+      opacity var(--change) var(--ease),
+      content-visibility var(--change) allow-discrete;
+  }
+  .landing details > div {
+    overflow: hidden;
+  }
+  .landing details[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing details::details-content,
+  .landing .question span::after,
+  .landing .phase.current {
+    transition: none;
+  }
+  .landing :is(.action, .round):active {
+    transform: none;
+  }
+}
+.landing .base small {
+  opacity: 0.76;
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  .landing .opening {
+    padding: 32px;
+  }
+  .landing .lead {
+    width: 37%;
+  }
+  .landing .lead .action {
+    padding: 0 12px;
+  }
+  .landing .lead .actions {
+    gap: 6px;
+  }
+  .landing .work .tile {
+    --card: 28px;
+  }
+  .landing .tile {
+    --inset: 22px;
+  }
+  .landing .steps p {
+    font-size: 14px;
+  }
+  .landing .story {
+    gap: 60px;
+  }
+}
+@media (max-width: 900px) {
+  .landing .bar {
+    position: relative;
+    z-index: 1;
+  }
+  .landing .links.open {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    gap: 0;
+    padding: 0 24px 20px;
+  }
+  .landing .links a {
+    padding: 12px 0;
+  }
+  .landing .work .tile {
+    flex-basis: min(85vw, 420px);
+  }
+  /* The viewBox starts at the capsule, so these margins keep the room the
+     phone layout leaves above and below the drawing. */
+  .landing .diagram {
+    width: min(92%, 560px);
+    margin-inline: auto;
+    margin-block: calc((min(92%, 560px) - 5%) * 100 / 778)
+      calc((min(92%, 560px) - 5%) * 20 / 778);
+    padding-right: 5%;
+  }
+  .landing .diagram text {
+    font-size: 20px;
+    letter-spacing: 0;
+  }
+  .landing .tile {
+    --inset: 24px;
+  }
+  .landing .opening video {
+    object-position: 55% center;
+  }
+  .landing .opening .playback {
+    top: 16px;
+    right: 16px;
+  }
+  .landing .lead .action {
+    padding: 0 14px;
+  }
+  .landing .story {
+    min-height: 370px;
+  }
+  .landing .phase h3 {
+    padding-right: 128px;
+  }
+}
+@media (max-width: 370px) {
+  .landing .bar .brand {
+    width: 70px;
+  }
+  .landing .bar .actions,
+  .landing .lead .actions {
+    gap: 6px;
+  }
+  .landing .opening {
+    padding: 28px 14px;
+  }
+  .landing .lead .action,
+  .landing .bar .action {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+  .landing .columns {
+    grid-template-columns: 1fr;
+  }
+  .landing .story {
+    min-height: 440px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing .playback {
+    display: none;
+  }
+  .landing .word.dim {
+    color: inherit;
+  }
+  .landing .tile:is(:hover, :focus-within) img {
+    transform: none;
+  }
+}
+#contact-form {
+  margin: auto;
+  width: min(94vw, 700px);
+  max-height: 92dvh;
+  border-radius: 24px;
+}
+#contact-form::backdrop {
+  background: #0e1511b3;
+}
+#contact-form > form button {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  z-index: 30;
+  font-size: 26px;
+}
+#contact-form h3 {
+  font-family: "Geist Serif", serif;
+  font-weight: 400;
+}
+@media (max-width: 650px) {
+  #contact-form astro-island > div,
+  #contact-form astro-island > div > div {
+    padding: 16px;
+  }
+}
+
+.landing .work .tile:focus-visible {
+  outline-offset: -5px;
+}
+.landing .diagram {
+  overflow: visible;
+}
+@media (max-width: 600px) {
+  .landing .diagram text {
+    font-size: 19px;
+  }
+  .landing .closing h2 {
+    font-size: clamp(30px, 8.5vw, 42px);
+  }
+}
+.landing :is(.closing, .method) {
+  position: relative;
+  isolation: isolate;
+}
+.landing .backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.46;
+}
+.landing .closing .backdrop {
+  opacity: 1;
+  mask-image: linear-gradient(black, transparent);
+}
+/* Phones get the centre of the painting, cut to the widest view a phone shows,
+   so the backdrop keeps its framing with fewer bytes. */
+.landing .closing picture {
+  display: contents;
+}
+.landing .steps p {
+  text-wrap: pretty;
+}
+/* Case cards carry only the case name, set low on the painting so the hands
+   and objects at the centre of each picture stay clear. */
+.landing #projects .tile {
+  place-items: end start;
+  padding: var(--inset);
+}
+.landing .tile .case-title {
+  text-align: left;
+  text-wrap: balance;
+}
+@media (max-width: 600px) {
+  .landing .work .tile .case-title {
+    font-size: clamp(25px, 7vw, 32px);
+  }
+  .landing #base-conocimiento-empresarial .case-art img {
+    object-position: center 25%;
+  }
+}
+.landing .case-detail {
+  width: min(940px, calc(100% - 32px));
+  max-width: none;
+  max-height: 90dvh;
+  margin: auto;
+  border-radius: var(--corner);
+  color: var(--ink);
+  overflow: hidden;
+}
+.landing .case-detail[open] {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+}
+.landing .case-detail::backdrop {
+  background: #0e1511b3;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+.landing .case-art {
+  position: relative;
+}
+.landing .case-art img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.landing .case-body {
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.landing .case-body form {
+  position: sticky;
+  top: 16px;
+  height: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 16px;
+}
+.landing .case-body:focus-visible {
+  outline-offset: -4px;
+}
+.landing .case-body button {
+  background: var(--paper);
+  font-size: 24px;
+}
+.landing .case-body article {
+  padding: 36px 64px 44px 40px;
+  text-wrap: pretty;
+}
+.landing .case-body article > p:first-child {
+  color: var(--forest);
+  font-weight: 500;
+}
+.landing .case-body h3 {
+  margin: 12px 0 32px;
+  font-size: clamp(28px, 3vw, 40px);
+  text-wrap: balance;
+}
+.landing .case-body h4 {
+  margin: 24px 0 6px;
+  font-weight: 600;
+}
+.landing .case-body ul {
+  list-style: disc;
+  padding-inline-start: 18px;
+}
+.landing .case-body li + li {
+  margin-top: 5px;
+}
+@media (max-width: 720px) {
+  .landing .case-detail[open] {
+    display: block;
+  }
+  .landing .case-art {
+    height: clamp(88px, 19dvh, 180px);
+  }
+  .landing .case-art img {
+    object-position: center 42%;
+  }
+  .landing .case-body {
+    max-height: calc(90dvh - clamp(88px, 19dvh, 180px));
+  }
+  .landing .case-body form {
+    position: absolute;
+    top: 12px;
+    right: 0;
+  }
+  .landing .case-body article {
+    padding: 24px;
+  }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .landing #capacidades {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .landing .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .landing #capacidades {
+    height: auto;
+    min-height: 400px;
+  }
+  .landing .skill {
+    padding: 0 14px;
+  }
+  .landing .skill .support {
+    margin: 16px 0 24px;
+  }
+  .landing .work .tile {
+    flex-basis: 46%;
+  }
+  .landing .work .tile .case-title {
+    font-size: 28px;
+  }
+}
+@media (min-width: 1729px) {
+  .landing .lead {
+    max-width: 470px;
+  }
+  .landing .opening .playback {
+    right: calc(24px + var(--gutter));
+  }
+  .landing .tile {
+    --inset: 40px;
+  }
+}
+
+/* Tab navigation must not race smooth anchor scrolling. */
+html:has(.landing :focus-visible) {
+  scroll-behavior: auto;
+}
+
+/* One column on phones: each capability card lays out its own rows. */
+@media (max-width: 600px) {
+  .landing #capacidades {
+    grid-template-rows: none;
+    height: auto;
+    row-gap: var(--gap);
+  }
+  .landing .skill {
+    grid-row: auto;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    height: 400px;
+  }
+}
