@@ -20,6 +20,7 @@
   --edge: 48px;
   --inset: 32px;
   --canvas: 1728px;
+  --bar-height: 68px;
   --gutter: max(0px, (100% - var(--canvas)) / 2);
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
   --press: 120ms;
@@ -151,7 +152,7 @@
   gap: 24px;
 }
 .landing .bar {
-  height: 68px;
+  height: var(--bar-height);
   padding: 4px calc(var(--edge) + var(--gutter)) 0;
   gap: 48px;
 }
@@ -173,8 +174,12 @@
   overflow: hidden;
   border-radius: 20px;
   background: var(--forest);
-  /* Preserve the laptop crop, then grow with the usable viewport. */
-  min-height: max(clamp(580px, 50.42vw, 960px), 100svh - 174px);
+  /* Keep the usual crop between the tall-screen minimum and the space below the bar. */
+  min-height: clamp(
+    100svh - 174px,
+    clamp(580px, 50.42vw, 960px),
+    100svh - var(--bar-height) - var(--gap)
+  );
   color: var(--paper);
   padding: var(--edge) calc(var(--edge) + var(--gutter));
   display: flex;
