@@ -47,7 +47,7 @@ const play = en ? "Play animation" : "Reproducir animación";
         href={en ? "/" : "/en/"}
         lang={en ? "es" : "en"}
         hreflang={en ? "es" : "en"}
-        aria-label={en ? "ES · Español" : "EN · English"}
+        aria-label={en ? "ES - Español" : "EN - English"}
         data-astro-reload
       >
         {en ? "ES" : "EN"}
@@ -285,7 +285,7 @@ const play = en ? "Play animation" : "Reproducir animación";
             <div class="actions">
               <button
                 class="round"
-                aria-label={en ? "Previous capability" : "Capacidad anterior"}
+                aria-label={en ? "Previous step" : "Paso anterior"}
               >
                 ←
               </button>
@@ -297,7 +297,7 @@ const play = en ? "Play animation" : "Reproducir animación";
               ></button>
               <button
                 class="round"
-                aria-label={en ? "Next capability" : "Capacidad siguiente"}
+                aria-label={en ? "Next step" : "Paso siguiente"}
               >
                 →
               </button>
@@ -403,7 +403,7 @@ const play = en ? "Play animation" : "Reproducir animación";
     </div>
     <div class="large" aria-hidden="true"></div>
     <div class="rights">
-      © {new Date().getFullYear()} Tahona. {content.footer.copyright}
+      © {new Date().getFullYear()} Tahona - {content.footer.copyright}
     </div>
   </footer>
 </div>

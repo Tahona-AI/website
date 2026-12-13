@@ -96,7 +96,7 @@ const localizedCanonicalRoutes = [
 
 const hybridPositioningPatterns = {
   es: [
-    /partner tecnológico de principio a fin/i,
+    /IA para la economía real/i,
     /estrategia y arquitectura/i,
     /inteligencia artificial/i,
     /producto y software/i,
@@ -104,7 +104,7 @@ const hybridPositioningPatterns = {
     /cuando el alcance y el modelo de colaboración lo requieren/i,
   ],
   en: [
-    /end-to-end technology partner/i,
+    /AI for the real economy/i,
     /strategy and architecture/i,
     /artificial intelligence/i,
     /product and software/i,
@@ -206,7 +206,7 @@ describe("public copy hygiene", () => {
       );
     }
 
-    assert.match(llmsSource, /partner tecnológico/i);
+    assert.match(llmsSource, /IA para la economía real/i);
     assert.match(llmsSource, /productos digitales/i);
     assert.match(llmsSource, /software a medida/i);
     assert.match(llmsSource, /no es una agencia genérica de IA/i);
@@ -248,8 +248,8 @@ describe("public copy hygiene", () => {
   test("homepage hero keeps the concise approved copy in every locale", () => {
     const i18nSource = readProjectFile("src/i18n/content.ts");
     for (const [file, headline] of [
-      ["dist/index.html", "IA a medida para pymes, con resultados medibles"],
-      ["dist/en/index.html", "Custom AI for SMBs, with results you can measure"],
+      ["dist/index.html", "IA para la economía real"],
+      ["dist/en/index.html", "AI for the real economy"],
       ["dist/pl/index.html", "Od strategii do wdrożenia."],
     ]) {
       const html = readProjectFile(file);
@@ -512,17 +512,24 @@ describe("public copy hygiene", () => {
     const image = "https://tahona.ai/tahona-montanas-v1.jpg";
     for (const [path, locale, title, description, alt] of [
       [
-        "/", "es_ES", "Tahona · Software e IA a medida para pymes",
-        "Conectamos las herramientas que ya usas y automatizamos tareas como extraer datos de documentos o planificar rutas.",
+        "/", "es_ES", "Tahona - IA para la economía real",
+        "Del registro de albaranes a la revisión de expedientes, automatizamos tareas en los sistemas que ya usan tus equipos",
         "Logotipo de Tahona sobre montañas entre nubes",
       ],
       [
-        "/en/", "en_US", "Tahona · Custom software and AI for small and midsize businesses",
-        "We connect the tools you already use and automate tasks like extracting data from documents and planning routes.",
+        "/en/", "en_US", "Tahona - AI for the real economy",
+        "From logging delivery notes to reviewing case files, we automate tasks in the systems your teams already use",
         "Tahona logo over mountains shrouded in clouds",
       ],
     ]) {
-      const head = readProjectFile("dist" + path + "index.html").split("</head>")[0];
+      const html = readProjectFile("dist" + path + "index.html");
+      const head = html.split("</head>")[0];
+      assert.doesNotMatch(html, /\b(?:pymes?|SMBs?|enterprise|mid-market)\b|small and midsize|resultados medibles|results you can measure|partner tecnológico de principio a fin|end-to-end technology partner|[·—]/i);
+      assert.deepEqual([...html.matchAll(/<h1>(.*?)<\/h1>/g)].map((m) => m[1]), [title.slice("Tahona - ".length)]);
+      const schema = JSON.parse(head.match(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1]);
+      const page = schema["@graph"].find((item) => item["@type"] === "WebPage");
+      assert.equal(page.name, title);
+      assert.equal(page.description, description);
       const url = "https://tahona.ai" + path;
       const tags = head.match(/<meta\b[^>]*>/g) ?? [];
       function expectMeta(key, value) {
