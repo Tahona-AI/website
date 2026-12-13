@@ -1,0 +1,359 @@
+---
+import { getContent } from "@/i18n/content";
+import { getLocalizedPath } from "@/i18n/routing";
+import { Contact } from "@/components/sections/Contact";
+import { landing } from "./content";
+import "./landing.css";
+interface Props {
+  locale: "es" | "en";
+}
+const { locale } = Astro.props;
+const en = locale === "en";
+const t = landing[locale];
+const content = getContent(locale);
+const sections = ["capacidades", "industrias", "casos", "empresa"];
+const cases = [1, 3, 0, 2].map((i) => content.caseStudies[i]);
+const points = [
+  [646, 244],
+  [544, 558],
+  [406, 696],
+  [194, 696],
+  [296, 382],
+  [434, 244],
+];
+const pause = en ? "Pause animation" : "Pausar animación";
+const play = en ? "Play animation" : "Reproducir animación";
+---
+
+<div class="landing" id="inicio">
+  <header class="bar">
+    <a href="#inicio">
+      <img
+        class="brand"
+        width="96"
+        height="18"
+        src="/landing/logo.svg"
+        alt="Tahona"
+      />
+    </a>
+    <nav class="links" id="navigation">
+      {t.nav.map((label, i) => (
+        <a href={"#" + sections[i]}>{label}</a>
+      ))}
+    </nav>
+    <div class="actions">
+      <a
+        href={en ? "/" : "/en/"}
+        lang={en ? "es" : "en"}
+        hreflang={en ? "es" : "en"}
+        aria-label={en ? "ES · Español" : "EN · English"}
+        data-astro-reload
+      >
+        {en ? "ES" : "EN"}
+      </a>
+      <a class="action" data-tone="dark" href="#contacto">
+        {t.talk}
+      </a>
+      <button
+        class="burger"
+        aria-controls="navigation"
+        aria-expanded="false"
+        aria-label={content.navigation.menuTitle}
+      >
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+          <path stroke="currentColor" d="M2 5h18M2 11h18M2 17h18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="opening" id="hero">
+      <video
+        muted
+        autoplay
+        loop
+        playsinline
+        poster="/landing/clouds.webp"
+        aria-hidden="true"
+        preload="none"
+      >
+        <source
+          src="/landing/clouds.mp4"
+          media="(prefers-reduced-motion: no-preference)"
+          type="video/mp4"
+        />
+      </video>
+      <button
+        class="round playback"
+        aria-label={pause}
+        data-play={play}
+        data-pause={pause}
+      ></button>
+      <h1>
+        {t.hero.split("\n").map((line, i) => (
+          <>
+            {i > 0 && <br />}
+            {line}
+          </>
+        ))}
+      </h1>
+      <div class="lead">
+        {t.lead}
+        <div class="actions">
+          <a class="action" data-tone="glass" href="#capacidades">
+            {t.see}
+          </a>
+          <a class="action" href="#contacto">
+            {t.talk}
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="work" id="industrias">
+      <div id="trabajo"></div>
+      <div class="intro" id="casos">
+        <h2>
+          {t.work.split("\n").map((line, i) => (
+            <>
+              {i > 0 && <br />}
+              {line}
+            </>
+          ))}
+        </h2>
+        <div class="actions">
+          <button
+            class="round"
+            aria-label={en ? "Previous case" : "Caso anterior"}
+            aria-controls="projects"
+          >
+            ←
+          </button>
+          <button
+            class="round"
+            aria-label={en ? "Next case" : "Caso siguiente"}
+            aria-controls="projects"
+          >
+            →
+          </button>
+        </div>
+      </div>
+      <div class="cards" id="projects">
+        {t.cases.map(([image, title, copy], i) => {
+          const item = content.workItems.find(
+            (w) => w.title === cases[i].title,
+          );
+          return (
+            <a
+              class="tile"
+              href={getLocalizedPath(locale, "cases") + "#" + cases[i].id}
+              title={
+                item
+                  ? cases[i].title + " · " + item.description
+                  : cases[i].title
+              }
+            >
+              <img loading="lazy" src={"/landing/" + image + ".webp"} alt="" />
+              <span aria-hidden="true">↗</span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+    <div class="phrase" id="empresa">
+      <p id="que-hacemos" data-words>
+        {t.phrase.split(" ").map((word) => (
+          <span class="word">{word} </span>
+        ))}
+      </p>
+    </div>
+    <div id="soluciones"></div>
+    <div id="servicios-grid"></div>
+    <div class="cards" id="capacidades">
+      {t.skills.map(([image, title, copy], i) => (
+        <article class="tile skill" id={i === 1 ? "ia-aplicada" : undefined}>
+          <img loading="lazy" alt="" src={"/landing/" + image + ".webp"} />
+          <h2>{title}</h2>
+          <p>{copy}</p>
+          <a
+            class="action"
+            data-index={[0, 2, 3][i]}
+            href="#metodo"
+            aria-label={t.explore + " " + title}
+          >
+            {t.explore}
+          </a>
+        </article>
+      ))}
+    </div>
+    <section class="method" id="metodo">
+      <div class="cycle">
+        <svg class="diagram" viewBox="0 100 778 660" aria-hidden="true">
+          <path
+            id="orbit"
+            fill="none"
+            stroke="white"
+            stroke-opacity=".45"
+            stroke-width="1.2"
+            d="M646 244A150 150 0 0 1 646 456L406 696A150 150 0 0 1 194 484L434 244A150 150 0 0 1 646 244Z"
+          />
+          {points.map(([x, y], i) => (
+            <g>
+              <circle cx={x} cy={y} r="5" fill="#101512" stroke="white" />
+              <text
+                x={x + (i > 2 ? -18 : 18)}
+                y={y + ([0, 4, 5].includes(i) ? -10 : 22)}
+                text-anchor={i > 2 ? "end" : "start"}
+                fill="white"
+              >
+                {t.cycle[i]}
+              </text>
+            </g>
+          ))}
+          <circle id="dot" cx="646" cy="244" r="8" fill="white" />
+        </svg>
+        <div class="story">
+          <div>
+            <h2>
+              {t.team.split("\n").map((line, i) => (
+                <>
+                  {i > 0 && <br />}
+                  {line}
+                </>
+              ))}
+            </h2>
+            <p>{t.intro}</p>
+          </div>
+          <div class="detail">
+            {t.cycle.map((step, i) => (
+              <div class="phase" hidden={i !== 0}>
+                <strong>{step}</strong>
+                <p>{t.explanations[i]}</p>
+              </div>
+            ))}
+            <div class="actions">
+              <button
+                class="round"
+                aria-label={en ? "Previous capability" : "Capacidad anterior"}
+              >
+                ←
+              </button>
+              <button
+                class="round playback"
+                aria-label={pause}
+                data-play={play}
+                data-pause={pause}
+              ></button>
+              <button
+                class="round"
+                aria-label={en ? "Next capability" : "Capacidad siguiente"}
+              >
+                →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="colaboracion"></div>
+      <div class="intro" id="proceso">
+        <h2>{t.how}</h2>
+        <p>{t.method}</p>
+      </div>
+      <div class="cards steps">
+        {t.steps.map(([image, title, copy]) => (
+          <article class="tile">
+            <img loading="lazy" alt="" src={"/landing/" + image + ".webp"} />
+            <h3>{title}</h3>
+            <p>{copy}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="faq" id="faq">
+      <h2>{t.before}</h2>
+      <div>
+        {t.faq.map((question, i) => (
+          <details>
+            <summary class="question">{question}</summary>
+            <p>{t.answers[i]}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+    <section class="closing" id="contacto">
+      <h2>
+        {t.closing.split("\n").map((line, i) => (
+          <>
+            {i > 0 && <br />}
+            {line}
+          </>
+        ))}
+      </h2>
+      <p>{t.contact}</p>
+      <div class="actions">
+        <button class="action" aria-haspopup="dialog">
+          {t.talk}
+        </button>
+        <a class="action" data-tone="glass" href="mailto:hola@tahona.ai">
+          hola@tahona.ai
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="base">
+    <div class="columns">
+      <div>
+        <a href="#inicio">
+          <img
+            width="136"
+            height="26"
+            src="/landing/logo.svg"
+            alt="Tahona"
+            class="brand"
+          />
+        </a>
+        <button class="action" aria-haspopup="dialog">
+          {t.talk}
+        </button>
+      </div>
+      <p>
+        {t.footer.split("\n").map((line, i) => (
+          <>
+            {i > 0 && <br />}
+            {line}
+          </>
+        ))}
+      </p>
+      <div>
+        <small>{content.navigation.contactLabel}</small>
+        <a href="mailto:hola@tahona.ai">hola@tahona.ai</a>
+        <a href="tel:+34684006043">+34 684 006 043</a>
+      </div>
+      <div>
+        <small>Tahona</small>
+        {(["services", "industries", "cases"] as const).map((key) => (
+          <a href={getLocalizedPath(locale, key)}>
+            {content.metadata[key].name}
+          </a>
+        ))}
+        <a href="/pl/" lang="pl" data-astro-reload>
+          Polski
+        </a>
+      </div>
+    </div>
+    <div class="large" aria-hidden="true"></div>
+    <div class="rights">
+      © {new Date().getFullYear()} Tahona. {content.footer.copyright}
+    </div>
+  </footer>
+</div>
+<dialog id="contact-form" aria-label={t.talk}>
+  <form method="dialog">
+    <button aria-label={content.contact.closeLabel}>×</button>
+  </form>
+  <Contact locale={locale} compact client:load />
+</dialog>
+<script>
+  import "./interactions";
+</script>

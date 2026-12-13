@@ -19,6 +19,8 @@ const activePublicFiles = [
   "src/i18n/routing.ts",
   "src/i18n/content.ts",
   "src/components/pages/HomePage.astro",
+  "src/components/landing/Landing.astro",
+  "src/components/landing/content.ts",
   "src/components/pages/ServicesPage.astro",
   "src/components/pages/IndustriesPage.astro",
   "src/components/pages/CasesPage.astro",
@@ -245,20 +247,14 @@ describe("public copy hygiene", () => {
 
   test("homepage hero keeps the concise approved copy in every locale", () => {
     const i18nSource = readProjectFile("src/i18n/content.ts");
-    const approvedHeroCopy = [
-      "De la estrategia",
-      "a la implementación.",
-      "Tahona es el partner tecnológico para diseñar, construir e integrar software a medida y soluciones de IA.",
-      "From strategy",
-      "to implementation.",
-      "Tahona is the technology partner for designing, building and integrating custom software and AI solutions.",
-      "Od strategii",
-      "do wdrożenia.",
-      "Tahona to partner technologiczny, który projektuje, tworzy i integruje oprogramowanie na miarę oraz rozwiązania AI.",
-    ];
-
-    for (const phrase of approvedHeroCopy) {
-      assert.equal(i18nSource.includes(phrase), true, `missing approved hero phrase: ${phrase}`);
+    for (const [file, headline] of [
+      ["dist/index.html", "IA a medida para pymes, con resultados medibles"],
+      ["dist/en/index.html", "Custom AI for SMBs, with results you can measure"],
+      ["dist/pl/index.html", "Od strategii do wdrożenia."],
+    ]) {
+      const html = readProjectFile(file);
+      const hero = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1];
+      assert.equal(hero?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(), headline);
     }
 
     for (const rejectedHeadline of [
@@ -346,7 +342,22 @@ describe("public copy hygiene", () => {
     assert.match(structuredDataSource, /LOCALE_DETAILS\[locale\]/);
   });
 
-  test("landing page keeps the canonical rendered section order", () => {
+  test("ES and EN keep landing sections, controls and localized case links", () => {
+    for (const prefix of ["", "/en"]) {
+      const html = readProjectFile(`dist${prefix}/index.html`);
+      let cursor = -1;
+      for (const id of ["hero", "casos", "empresa", "capacidades", "metodo", "proceso", "faq", "contacto"]) {
+        const position = html.indexOf(`id="${id}"`);
+        assert.ok(position > cursor, id);
+        cursor = position;
+      }
+      assert.equal(html.split(`href="${prefix}/cases/#`).length - 1, 4);
+      assert.match(html, /<video[^>]*autoplay[^>]*loop[^>]*playsinline/);
+      assert.match(html, /<dialog[^>]*id="contact-form"/);
+    }
+  });
+
+  test("Polish landing keeps the original section order", () => {
     const source = readProjectFile("src/components/pages/HomePage.astro");
     const expectedOrder = [
       "<SkipLink locale={locale} />",
