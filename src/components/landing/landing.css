@@ -336,22 +336,6 @@
   opacity: 1;
   transition: opacity var(--change) var(--ease);
 }
-.landing .method .intro {
-  align-items: start;
-}
-.landing .intro p {
-  max-width: 560px;
-  color: #ccc;
-}
-.landing .method .intro {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-.landing .method .intro p {
-  width: auto;
-  margin: 0;
-}
 .landing .steps {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
@@ -507,7 +491,6 @@
     flex-wrap: wrap;
   }
   .landing .cards,
-  .landing .method .intro,
   .landing .faq,
   .landing .cycle {
     grid-template-columns: 1fr;
@@ -532,9 +515,6 @@
   .landing .story {
     margin: auto;
     min-height: 0;
-  }
-  .landing .method .intro {
-    gap: 24px;
   }
   .landing .faq {
     padding-block: 96px;

@@ -1308,9 +1308,9 @@ export const SITE_CONTENT = {
     metadata: {
       home: {
         name: "Home",
-        title: "Tahona - AI for the real economy",
+        title: "Tahona - AI for the Real Economy",
         description:
-          "Tahona designs, builds and rolls out software and AI for complex operations, from the first decision to everyday use",
+          "Tahona designs, develops and deploys software and AI for complex operations, from initial planning through to day-to-day use",
       },
       services: {
         name: "Services",
@@ -1617,42 +1617,42 @@ export const SITE_CONTENT = {
     },
     contact: {
       eyebrow: "Contact",
-      title: "Let's discuss the challenge, process or product.",
+      title: "Let’s talk about your project.",
       description:
-        "There is no need to arrive with a defined technical solution. A first conversation helps clarify the goal, the starting point and the most useful next step.",
+        "You don’t need a technical solution in mind. We’ll start by discussing your goals, where you are today and what to do next.",
       sidebarEyebrow: "Contact",
       sidebarBody:
         "We review the context, goal and constraints. If there is a clear path forward, we propose the best starting point.",
       emailLabel: "Email",
       emailPlaceholder: "name@company.com",
       emailValueLabel: "hola@tahona.ai",
-      emailHint: "One email is enough to begin assessing fit.",
+      emailHint: "A brief email is enough to see if we can help.",
       phoneLabel: "Phone",
-      phoneHint: "For a direct first pass, a short call is enough.",
+      phoneHint: "A quick call is often the easiest way to get started.",
       trustBadges: [
         "Clear, direct response",
-        "First opportunity made clear",
+        "A clear starting point",
         "No commitment or sales pressure",
       ],
       formTitle: "Contact",
       formIntro:
-        "A few lines about the operation and the problem help us prepare the first meeting",
+        "A few details about your operations and the problem you want to solve will help us prepare for our first meeting",
       nameLabel: "Name",
       namePlaceholder: "Full name",
       detailsLabel: "Problem or project",
       detailsPlaceholder:
-        "What is happening, which systems are involved and what outcome you are looking for",
+        "What’s happening, which systems are involved and what outcome are you looking for?",
       privacyNote:
-        "There is no need to include confidential information",
+        "You don’t need to include confidential information",
       submitLabel: "Send message",
       submittingLabel: "Sending",
       closeLabel: "Close",
       modalEyebrow: "Message received",
       modalTitle: "Message received",
       modalText:
-        "We’ll reply by email to arrange a first meeting.",
+        "We’ll email you to arrange our first meeting.",
       modalEmailText:
-        "To add more context by email, write to hola@tahona.ai",
+        "You can send additional details to hola@tahona.ai",
       mailCtaText: "hola@tahona.ai",
       errorMessages: {
         nameShort: "Name must be at least 2 characters",
@@ -1660,18 +1660,18 @@ export const SITE_CONTENT = {
         emailInvalid: "Please enter a valid email address",
         detailsShort: "Please add a little more context about the problem",
         detailsLong: "The message is too long",
-        submit: "There was an error sending the form. Please try again.",
+        submit: "We couldn’t send your message. Please try again.",
       },
     },
     footer: {
       contactLabel: "Contact us",
       copyright: "All rights reserved",
       description:
-        "AI for the real economy",
+        "AI for the Real Economy",
     },
     structuredData: {
       organizationDescription:
-        "Tahona designs, builds and rolls out software and AI for the real economy, with one team covering strategy, product and engineering",
+        "Tahona designs, develops and deploys software and AI for the real economy, bringing strategy, product and engineering together in one team",
       knowsAbout: [
         "technology strategy",
         "digital product development",

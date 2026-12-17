@@ -249,7 +249,7 @@ describe("public copy hygiene", () => {
     const i18nSource = readProjectFile("src/i18n/content.ts");
     for (const [file, headline] of [
       ["dist/index.html", "IA para la Economía Real"],
-      ["dist/en/index.html", "AI for the real economy"],
+      ["dist/en/index.html", "AI for the Real Economy"],
       ["dist/pl/index.html", "Od strategii do wdrożenia."],
     ]) {
       const html = readProjectFile(file);
@@ -518,8 +518,8 @@ describe("public copy hygiene", () => {
         "Logotipo de Tahona sobre montañas entre nubes",
       ],
       [
-        "/en/", "en_US", "Tahona - AI for the real economy",
-        "Tahona designs, builds and rolls out software and AI for complex operations, from the first decision to everyday use",
+        "/en/", "en_US", "Tahona - AI for the Real Economy",
+        "Tahona designs, develops and deploys software and AI for complex operations, from initial planning through to day-to-day use",
         "Tahona logo over mountains shrouded in clouds",
       ],
     ]) {

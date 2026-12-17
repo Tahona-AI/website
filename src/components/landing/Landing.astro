@@ -122,14 +122,14 @@ const play = en ? "Play animation" : "Reproducir animación";
         <div class="actions">
           <button
             class="round"
-            aria-label={en ? "Previous case" : "Caso anterior"}
+            aria-label={en ? "Previous use case" : "Caso anterior"}
             aria-controls="projects"
           >
             ←
           </button>
           <button
             class="round"
-            aria-label={en ? "Next case" : "Caso siguiente"}
+            aria-label={en ? "Next use case" : "Caso siguiente"}
             aria-controls="projects"
           >
             →
@@ -257,7 +257,6 @@ const play = en ? "Play animation" : "Reproducir animación";
       <div id="colaboracion"></div>
       <div class="intro" id="proceso">
         <h2>{t.how}</h2>
-        <p>{t.method}</p>
       </div>
       <div class="cards steps">
         {t.steps.map(([image, title, copy]) => (

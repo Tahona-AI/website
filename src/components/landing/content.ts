@@ -75,8 +75,6 @@ export const landing = {
       ],
     },
     how: "Cómo trabajamos",
-    method:
-      "Cada fase termina con una decisión de la dirección y un resultado que el equipo puede comprobar",
     steps: [
       [
         "diagnosis",
@@ -133,10 +131,10 @@ export const landing = {
     nav: ["Casos", "Capacidades", "Método", "Preguntas"],
   },
   en: {
-    hero: "AI for the real economy",
-    lead: "We design, build and roll out software and AI for complex operations. One team of strategists, product designers and engineers owns each project from the first decision to everyday use",
+    hero: "AI for the Real Economy",
+    lead: "We design, develop and deploy software and AI for complex operations. One team handles strategy, product and engineering throughout each project, from initial planning to day-to-day use",
     talk: "Let’s talk",
-    see: "Explore capabilities",
+    see: "View capabilities",
     work: "Use cases",
     cases: [
       ["logistics", "Logistics"],
@@ -148,117 +146,115 @@ export const landing = {
       ["knowledge", "Internal knowledge"],
     ],
     phrase:
-      "We bring strategy, software and artificial intelligence together with the teams who build them to change how companies in the real economy work",
+      "Our teams combine strategy, software and artificial intelligence to change how businesses in the real economy operate",
     explore: "Explore",
     skills: [
       [
         "architecture",
         "Strategy and architecture",
-        "We help leadership decide what to change first and map out the architecture and roadmap to get there",
+        "We help business leaders set priorities, design the systems they need and plan how to put them in place",
       ],
       [
         "ai",
         "Artificial intelligence",
-        "We apply models to specific operational tasks so people can spend their time on the decisions that need judgement",
+        "We use AI for specific tasks so teams can focus on decisions that require human judgment",
       ],
       [
         "software",
         "Product and software",
-        "We design and build digital products and custom software that integrate with the ERP and other systems",
+        "We design and build digital products and custom software that work with your ERP and other existing systems",
       ],
     ],
     cycle: {
       title: "Six connected capabilities",
       intro:
-        "The team that helps decide what to change is the same one that designs, builds and rolls out the solution. Each project draws on the capabilities it needs",
+        "The same team helps you decide what to change, then designs, builds and implements the solution. We bring together the skills each project needs",
       nodes: [
         [
           "Strategy",
           "Priorities driven by business goals",
-          "We tie each initiative to a leadership goal and weigh its cost and benefit before investing in technology",
+          "We link each initiative to a business goal and estimate the costs and benefits before you invest in technology",
         ],
         [
           "Architecture",
           "Systems that work together",
-          "We design how the ERP, databases and new tools connect so that each piece of data is recorded once",
+          "We connect your ERP, databases and new tools so people only need to enter information once",
         ],
         [
           "Artificial intelligence",
           "Measured accuracy and human review",
-          "We choose the right model for each task, evaluate it on the company’s own examples and define which decisions a person reviews",
+          "We select a model for each task, test it on examples from your business and agree on which decisions need human review",
         ],
         [
           "Product",
-          "Designed with its users",
-          "We define workflows and screens with the people who will use the tool and test each version on their real work",
+          "Designed with the people who use it",
+          "We design workflows and interfaces with the people who use them and test each version on everyday tasks",
         ],
         [
           "Software",
           "Custom code and integrations",
-          "We write custom applications, connect them to existing systems and document them so the company can maintain them",
+          "We build custom applications, integrate them with your systems and provide the documentation your team needs to maintain them",
         ],
         [
           "Adoption",
-          "Supported rollout",
-          "We train each team, handle questions in the first weeks and adjust the tool to what everyday use brings up",
+          "Hands-on support from day one",
+          "We train each team, answer questions in the first few weeks and refine the tool based on how people use it",
         ],
       ],
     },
     how: "How we work",
-    method:
-      "Each phase ends with a decision by leadership and a result the team can check",
     steps: [
       [
         "diagnosis",
-        "Diagnosis",
-        "We walk through the process with the people who run it and deliver a diagnosis that ranks improvements by impact and effort",
+        "Assessment",
+        "We review the process with the people who run it and rank potential improvements by impact and effort",
       ],
       [
         "strategy",
         "Strategy",
-        "Leadership chooses what to tackle and we agree on the scope, the architecture and the metric that will measure the result",
+        "Business leaders set the priorities. Together we agree on the scope, the system architecture and how to measure success",
       ],
       [
         "build",
-        "Build",
-        "We deliver in short increments and test each one on real cases and exceptions before it reaches the operation",
+        "Development",
+        "We work in short cycles, testing each release against real scenarios and exceptions before it goes live",
       ],
       [
         "adoption",
         "Adoption",
-        "The team starts using the tool with our support and we review the agreed metric to decide the next step",
+        "We support the team as they start using the tool and review the results against the agreed metric to decide what comes next",
       ],
     ],
     before: "Frequently asked questions",
     faq: [
       [
         "Does every project need AI?",
-        "No. Sometimes connecting two systems or simplifying a process is enough. We use AI when it improves a task in a way that can be checked.",
+        "No. Sometimes connecting two systems or simplifying a process is enough. We use AI when we can measure the improvement it makes to a specific task.",
       ],
       [
         "Do we need to commit to a full project?",
-        "No. The engagement can cover only the diagnosis and roadmap, the build of a specific tool or the evolution of a system that is already in use.",
+        "No. You can ask us to assess your processes and prepare a roadmap, build a specific tool or improve a system you already use.",
       ],
       [
         "Can you work with our technical team?",
-        "Yes. We can take on the whole build or work alongside your in-house team. Roles, reviews and documentation are agreed from the start.",
+        "Yes. We can handle all development or work alongside your in-house team. We agree on responsibilities, reviews and documentation from the start.",
       ],
       [
         "Do we need to replace our ERP?",
-        "No. We build on the systems already in place and first check what data and connections they allow. We only suggest replacing one when integrating it would cost more than replacing it.",
+        "No. We start by checking what data and integrations your existing systems support. We only recommend replacing a system if that would cost less than integrating it.",
       ],
       [
         "How do we decide where to start?",
-        "We look at real tasks with the team and weigh the impact of each improvement against its effort and risk. Before building, we agree on how the result will be measured.",
+        "We review everyday tasks with your team and weigh the potential impact of each improvement against the effort and risk involved. We agree on how to measure success before development begins.",
       ],
       [
-        "What happens once the solution is in use?",
-        "We agree on support, measurement and the next improvements. For bounded, measurable processes, Tahona can also take on agreed operational tasks and exception handling.",
+        "What happens after launch?",
+        "We agree on ongoing support, how to track results and what to improve next. For clearly defined processes with measurable outcomes, Tahona can also handle specific tasks and exceptions agreed in advance.",
       ],
     ],
     closing: "Getting started",
     contact:
-      "In a first meeting we look at the problem, the systems involved and whether it makes sense to work together",
+      "At our first meeting, we discuss the problem, the systems involved and whether it makes sense to work together",
     footer: "Strategy, product and technology in one team",
     nav: ["Use cases", "Capabilities", "Approach", "FAQ"],
   },

@@ -19,10 +19,10 @@ const locales = {
     file: "dist/en/index.html",
     cases: ["Logistics", "Food industry", "Legal", "Healthcare", "Engineering", "Maritime", "Internal knowledge"],
     phrase:
-      "We bring strategy, software and artificial intelligence together with the teams who build them to change how companies in the real economy work",
+      "Our teams combine strategy, software and artificial intelligence to change how businesses in the real economy operate",
     nodes: ["Strategy", "Architecture", "Artificial intelligence", "Product", "Software", "Adoption"],
     skills: ["Strategy and architecture", "Artificial intelligence", "Product and software"],
-    steps: ["Diagnosis", "Strategy", "Build", "Adoption"],
+    steps: ["Assessment", "Strategy", "Development", "Adoption"],
   },
 };
 
@@ -66,6 +66,11 @@ describe("landing narrative contract", () => {
       const routes = between(html, 'id="mapa"', '</section>');
       assert.equal(all(routes, /class="journey"/g).length, 4);
       assert.match(routes, /Panam/);
+      assert.doesNotMatch(routes, /atlas-key|Desde dónde trabajamos|Mercados que exploramos|Where we work from|Markets we’re exploring/);
+      const durations = all(routes, /<animateMotion[^>]*dur="(\d+)s"/gi);
+      assert.equal(durations.length, 4);
+      assert.ok(durations.every(([, seconds]) => Number(seconds) >= 10));
+      assert.doesNotMatch(between(html, 'id="proceso"', '</div>'), /<p\b/);
     });
 
     test(`${locale}: the restored phrase keeps its words and has no final period`, () => {
