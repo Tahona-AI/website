@@ -352,7 +352,7 @@ export const SITE_CONTENT = {
     metadata: {
       home: {
         name: "Inicio",
-        title: "Tahona - IA para la economía real",
+        title: "Tahona - IA para la Economía Real",
         description:
           "Tahona diseña, desarrolla e implanta software e inteligencia artificial para operaciones complejas, desde la primera decisión hasta el uso diario",
       },

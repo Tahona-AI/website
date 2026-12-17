@@ -248,7 +248,7 @@ describe("public copy hygiene", () => {
   test("homepage hero keeps the concise approved copy in every locale", () => {
     const i18nSource = readProjectFile("src/i18n/content.ts");
     for (const [file, headline] of [
-      ["dist/index.html", "IA para la economía real"],
+      ["dist/index.html", "IA para la Economía Real"],
       ["dist/en/index.html", "AI for the real economy"],
       ["dist/pl/index.html", "Od strategii do wdrożenia."],
     ]) {
@@ -338,12 +338,13 @@ describe("public copy hygiene", () => {
     for (const prefix of ["", "/en"]) {
       const html = readProjectFile(`dist${prefix}/index.html`);
       let cursor = -1;
-      for (const id of ["hero", "casos", "empresa", "capacidades", "metodo", "proceso", "faq", "contacto"]) {
+      for (const id of ["hero", "casos", "empresa", "capacidades", "metodo", "proceso", "mapa", "faq", "contacto"]) {
         const position = html.indexOf(`id="${id}"`);
         assert.ok(position > cursor, id);
         cursor = position;
       }
-      assert.equal((html.match(/<dialog[^>]+class="case-detail"/g) ?? []).length, 4);
+      assert.doesNotMatch(html, /case-detail/);
+      assert.equal((html.match(/class="case-title"/g) ?? []).length, 7);
       const links = Array.from(html.matchAll(/<a\s[^>]*?href="([^"]+)"/g), (match) => match[1]);
       for (const href of links) {
         if (href.startsWith("#")) assert.ok(html.includes(`id="${href.slice(1)}"`), href);
@@ -512,7 +513,7 @@ describe("public copy hygiene", () => {
     const image = "https://tahona.ai/tahona-montanas-v1.jpg";
     for (const [path, locale, title, description, alt] of [
       [
-        "/", "es_ES", "Tahona - IA para la economía real",
+        "/", "es_ES", "Tahona - IA para la Economía Real",
         "Tahona diseña, desarrolla e implanta software e inteligencia artificial para operaciones complejas, desde la primera decisión hasta el uso diario",
         "Logotipo de Tahona sobre montañas entre nubes",
       ],

@@ -1,0 +1,48 @@
+---
+import "./connections.css";
+interface Props {
+  locale: "es" | "en";
+}
+const en = Astro.props.locale === "en";
+// Coordinates use the same equirectangular projection as world.svg.
+const routes = [
+  { name: en ? "New York" : "Nueva York", id: "ny", x: 304, y: 165, via: "462 20", planned: false },
+  { name: en ? "Shanghai" : "Shanghái", id: "sh", x: 1086, y: 203, via: "820 -38", planned: false },
+  { name: en ? "Mexico" : "México", id: "mx", x: 203, y: 250, via: "385 112", planned: true },
+  { name: en ? "Panama" : "Panamá", id: "pa", x: 282, y: 292, via: "405 186", planned: true },
+];
+const spain = { name: en ? "Spain" : "España", id: "es", x: 585, y: 166 };
+---
+
+<section class="atlas" id="mapa" aria-labelledby="atlas-heading">
+  <div class="atlas-head">
+    <h2 id="atlas-heading">{en ? "Our connections" : "Conexiones internacionales"}</h2>
+    <div class="atlas-key">
+      <span>{en ? "Where we work from" : "Desde dónde trabajamos"}</span>
+      <span>{en ? "Markets we’re exploring" : "Mercados que exploramos"}</span>
+    </div>
+  </div>
+  <div class="atlas-chart" role="img" aria-label={en
+    ? "We work from Spain, New York and Shanghai. We want to explore Mexico and Panama."
+    : "Trabajamos desde España, Nueva York y Shanghái. Queremos explorar los mercados de México y Panamá."}>
+    <svg viewBox="0 0 1240 540" aria-hidden="true">
+      {routes.map(({x,y,via,planned}, i) => {
+        const d = "M585 166 Q" + via + " " + x + " " + y;
+        return (
+          <g class="journey" data-planned={planned ? "yes" : "no"}>
+            <path d={d} fill="none" stroke="currentColor" vector-effect="non-scaling-stroke" />
+            <circle class="traveller" r="4.3" fill="currentColor">
+              <animateMotion path={d} dur="5s" begin={-i * 1.15 + "s"} repeatCount="indefinite" />
+            </circle>
+            <circle cx={x} cy={y} r="7" stroke="currentColor" stroke-width="3" fill={planned ? "#f2f5ef" : "currentColor"} />
+          </g>
+        );
+      })}
+      <circle cx={spain.x} cy={spain.y} r="19" fill="currentColor" opacity=".17" />
+      <circle cx={spain.x} cy={spain.y} r="10" stroke="#f2f5ef" stroke-width="3" fill="currentColor" />
+    </svg>
+    {[spain, ...routes].map(({name,id,x,y}) => (
+      <span class={"place place-" + id} style={"left:" + x / 12.4 + "%;top:" + y / 5.4 + "%"}>{name}</span>
+    ))}
+  </div>
+</section>

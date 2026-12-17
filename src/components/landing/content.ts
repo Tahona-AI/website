@@ -2,16 +2,18 @@
 // without a final full stop; FAQ answers are running text and keep theirs.
 export const landing = {
   es: {
-    hero: "IA para la economía real",
+    hero: "IA para la Economía Real",
     lead: "Diseñamos, desarrollamos e implantamos software e inteligencia artificial para operaciones complejas. Un mismo equipo de estrategia, producto e ingeniería se hace cargo de cada proyecto desde la primera decisión hasta el uso diario",
     talk: "Hablemos",
     see: "Ver capacidades",
     work: "Casos de uso",
-    // Image and card title. The detail of each case lives in its dialog.
     cases: [
       ["logistics", "Logística"],
       ["food", "Industria alimentaria"],
       ["legal", "Legal"],
+      ["health", "Salud"],
+      ["engineering", "Ingeniería"],
+      ["naval", "Naval"],
       ["knowledge", "Conocimiento interno"],
     ],
     phrase:
@@ -140,6 +142,9 @@ export const landing = {
       ["logistics", "Logistics"],
       ["food", "Food industry"],
       ["legal", "Legal"],
+      ["health", "Healthcare"],
+      ["engineering", "Engineering"],
+      ["naval", "Maritime"],
       ["knowledge", "Internal knowledge"],
     ],
     phrase:

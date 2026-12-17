@@ -8,13 +8,7 @@ const repoRoot = process.cwd();
 const locales = {
   es: {
     file: "dist/index.html",
-    cases: [
-      ["Logística", "planificacion-logistica"],
-      ["Industria alimentaria", "calidad-trazabilidad-appcc"],
-      ["Legal", "plataforma-documental-operativa"],
-      ["Conocimiento interno", "base-conocimiento-empresarial"],
-    ],
-    route: /\brutas?\b/i,
+    cases: ["Logística", "Industria alimentaria", "Legal", "Salud", "Ingeniería", "Naval", "Conocimiento interno"],
     phrase:
       "Unimos estrategia, software e inteligencia artificial con los equipos que los desarrollan para cambiar cómo trabajan las empresas de la economía real",
     nodes: ["Estrategia", "Arquitectura", "Inteligencia artificial", "Producto", "Software", "Adopción"],
@@ -23,13 +17,7 @@ const locales = {
   },
   en: {
     file: "dist/en/index.html",
-    cases: [
-      ["Logistics", "planificacion-logistica"],
-      ["Food industry", "calidad-trazabilidad-appcc"],
-      ["Legal", "plataforma-documental-operativa"],
-      ["Internal knowledge", "base-conocimiento-empresarial"],
-    ],
-    route: /\broutes?\b/i,
+    cases: ["Logistics", "Food industry", "Legal", "Healthcare", "Engineering", "Maritime", "Internal knowledge"],
     phrase:
       "We bring strategy, software and artificial intelligence together with the teams who build them to change how companies in the real economy work",
     nodes: ["Strategy", "Architecture", "Artificial intelligence", "Product", "Software", "Adoption"],
@@ -62,26 +50,22 @@ describe("landing narrative contract", () => {
   for (const [locale, expected] of Object.entries(locales)) {
     const html = read(expected.file);
 
-    test(`${locale}: case cards show only their title and open the matching case`, () => {
-      const projects = between(html, 'id="projects"', "<dialog");
-      const tiles = all(projects, /<button class="tile"[^>]*aria-controls="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g);
-      assert.deepEqual(
-        tiles.map(([, target, inner]) => [text(inner.replace(/<span aria-hidden="true">[^<]*<\/span>/, "")), target]),
-        expected.cases,
-      );
-      for (const [, , inner] of tiles) {
+    test(`${locale}: seven non-interactive case illustrations`, () => {
+      const projects = between(html, 'id="projects"', "</section>");
+      const tiles = all(projects, /<article class="tile"[^>]*>([\s\S]*?)<\/article>/g);
+      assert.deepEqual(tiles.map(([, inner]) => text(inner)), expected.cases);
+      assert.doesNotMatch(projects, /<(?:button|dialog|a)\b|aria-haspopup|↗/);
+      for (const [, inner] of tiles) {
         assert.match(inner, /<img alt=""/);
-        assert.equal(all(inner, /<p\b/g).length, 0);
         assert.equal(all(inner, /class="case-title"/g).length, 1);
       }
+    });
 
-      for (const [title, id] of expected.cases) {
-        const dialog = html.match(new RegExp(`<dialog id="${id}"[\\s\\S]*?</dialog>`))?.[0];
-        assert.ok(dialog, id);
-        assert.ok(text(dialog).includes(title), id);
-        const mentionsRoutes = expected.route.test(text(dialog));
-        assert.equal(mentionsRoutes, id === "planificacion-logistica", `${id} routes`);
-      }
+    test(`${locale}: international routes remain without the demo team section`, () => {
+      assert.doesNotMatch(html, /href="#equipo"|id="equipo"|team-heading|\/landing\/team(?:-780)?\.webp/);
+      const routes = between(html, 'id="mapa"', '</section>');
+      assert.equal(all(routes, /class="journey"/g).length, 4);
+      assert.match(routes, /Panam/);
     });
 
     test(`${locale}: the restored phrase keeps its words and has no final period`, () => {
@@ -131,7 +115,7 @@ describe("landing narrative contract", () => {
       const tag = html.match(/<svg[^>]*class="diagram"[^>]*>/)?.[0] ?? "";
       const [, top, , height] = (tag.match(/viewBox="([^"]+)"/)?.[1] ?? "").split(" ").map(Number);
       const svg = between(html, 'class="diagram"', "</svg>");
-      const ys = all(svg, /<circle\b[^>]*\bcy="([\d.]+)"[^>]*\br="5"/g).map(([, cy]) => Number(cy));
+      const ys = all(svg, /<circle\b(?=[^>]*\br="5")[^>]*\bcy="([\d.]+)"/g).map(([, cy]) => Number(cy));
       assert.equal(ys.length, 6);
       // The capsule reaches 44 units past its outermost nodes; anything more is
       // empty space that pushes the nodes out of short desktop windows.

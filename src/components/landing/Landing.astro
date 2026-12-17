@@ -1,5 +1,6 @@
 ---
 import { getContent } from "@/i18n/content";
+import Connections from "./Connections.astro";
 import TileImage from "./TileImage.astro";
 import { Contact } from "@/components/sections/Contact";
 import { landing } from "./content";
@@ -12,8 +13,6 @@ const en = locale === "en";
 const t = landing[locale];
 const content = getContent(locale);
 const sections = ["casos", "capacidades", "proceso", "faq"];
-const labels = content.casesPage.section;
-const cases = [1, 3, 0, 2].map((i) => content.caseStudies[i]);
 const points = [
   [646, 244],
   [544, 558],
@@ -74,27 +73,21 @@ const play = en ? "Play animation" : "Reproducir animación";
         autoplay
         loop
         playsinline
-        poster="/landing/clouds.webp"
+        poster="/landing/economia-hd.webp"
         aria-hidden="true"
         preload="none"
       >
         <source
-          src="/landing/clouds-mobile.mp4"
+          src="/landing/economia-hd-mobile.mp4"
           media="(max-width: 600px) and (prefers-reduced-motion: no-preference)"
           type="video/mp4"
         />
         <source
-          src="/landing/clouds.mp4"
+          src="/landing/economia-hd.mp4"
           media="(prefers-reduced-motion: no-preference)"
           type="video/mp4"
         />
       </video>
-      <button
-        class="round playback"
-        aria-label={pause}
-        data-play={play}
-        data-pause={pause}
-      ></button>
       <h1>
         {t.hero.split("\n").map((line, i) => (
           <>
@@ -144,57 +137,13 @@ const play = en ? "Play animation" : "Reproducir animación";
         </div>
       </div>
       <div class="cards" id="projects">
-        {t.cases.map(([image, title], i) => (
-          <button
-            type="button"
-            class="tile"
-            aria-haspopup="dialog"
-            aria-controls={cases[i].id}
-          >
+        {t.cases.map(([image, title]) => (
+          <article class="tile">
             <TileImage image={image} />
-            <span aria-hidden="true">↗</span>
-            <span class="case-title">{title}</span>
-          </button>
+            <h3 class="case-title">{title}</h3>
+          </article>
         ))}
       </div>
-      {cases.map(({ id, title, challenge, intervention, enables }, i) => (
-        <dialog class="case-detail" id={id} aria-labelledby={id + "-title"}>
-          <div class="case-art">
-            <TileImage image={t.cases[i][0]} />
-          </div>
-          <div
-            class="case-body"
-            tabindex="0"
-            role="region"
-            aria-labelledby={id + "-title"}
-          >
-            <form method="dialog">
-              <button
-                type="submit"
-                class="round"
-                aria-label={content.contact.closeLabel}
-                autofocus
-              >
-                ×
-              </button>
-            </form>
-            <article>
-              <p>{t.cases[i][1]}</p>
-              <h3 id={id + "-title"}>{title}</h3>
-              <h4>{labels.challengeLabel}</h4>
-              <p>{challenge}</p>
-              <h4>{labels.interventionLabel}</h4>
-              <p>{intervention}</p>
-              <h4>{labels.enablesLabel}</h4>
-              <ul>
-                {enables.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </article>
-          </div>
-        </dialog>
-      ))}
     </section>
     <div class="phrase" id="empresa">
       <p id="que-hacemos" data-words>
@@ -320,6 +269,7 @@ const play = en ? "Play animation" : "Reproducir animación";
         ))}
       </div>
     </section>
+    <Connections {locale} />
     <section class="faq" id="faq">
       <h2>{t.before}</h2>
       <div>

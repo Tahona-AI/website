@@ -258,11 +258,9 @@ describe("cases page contract", () => {
 
       if (locale !== "pl") {
         for (const study of content.caseStudies) {
-          assert.ok(homeHtml.includes(`aria-controls="${study.id}"`));
-          assert.ok(homeHtml.includes(`id="${study.id}"`));
-          for (const text of [study.title, study.challenge, study.intervention, ...study.enables]) {
-            assert.ok(homeHtml.includes(text), `${locale} missing ${study.id} detail`);
-          }
+          assert.ok(!homeHtml.includes(`aria-controls="${study.id}"`));
+          assert.ok(!homeHtml.includes(`id="${study.id}"`));
+          assert.ok(!homeHtml.includes(study.intervention));
         }
       }
 
@@ -276,8 +274,10 @@ describe("cases page contract", () => {
           true,
           `${locale} featured work keeps a concise case summary`,
         );
-        assert.equal(homeHtml.includes(workItem.title), true);
-        if (locale === "pl") assert.equal(homeHtml.includes(workItem.description), true);
+        if (locale === "pl") {
+          assert.equal(homeHtml.includes(workItem.title), true);
+          assert.equal(homeHtml.includes(workItem.description), true);
+        }
       }
     }
   });

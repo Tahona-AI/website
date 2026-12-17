@@ -20,6 +20,32 @@ function setup() {
     if (open && event.detail === 0) find(".links a").focus();
   };
   links.onclick = () => menu(false);
+  // Keep native fragment links for sharing and new tabs, but scroll in place
+  // on ordinary activation without creating a history entry.
+  page.addEventListener(
+    "click",
+    (event) => {
+      if (
+        event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey ||
+        !(event.target instanceof Element)
+      ) return;
+      const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link || link.target || link.hasAttribute("download")) return;
+      const section = document.getElementById(link.hash.slice(1));
+      if (!section || !page.contains(section)) return;
+      event.preventDefault();
+      if (!section.hasAttribute("tabindex")) {
+        section.tabIndex = -1;
+        section.addEventListener("blur", () => section.removeAttribute("tabindex"), {
+          once: true,
+        });
+      }
+      section.focus({ preventScroll: true });
+      section.scrollIntoView({ behavior: reduced.matches ? "instant" : "smooth" });
+    },
+    { signal },
+  );
   document.addEventListener(
     "click",
     (event) => {
@@ -42,19 +68,6 @@ function setup() {
   all("[aria-haspopup=dialog]:not([aria-controls])").forEach(
     (b) => (b.onclick = () => dialog.showModal()),
   );
-  for (const card of all("#projects button")) {
-    const detail = find<HTMLDialogElement>(
-      "#" + card.getAttribute("aria-controls"),
-    );
-    card.onclick = () => {
-      detail.showModal();
-      detail.querySelector(".case-body")!.scrollTop = 0;
-    };
-    detail.onclose = () => card.focus({ preventScroll: true });
-    detail.onclick = (event) => {
-      if (event.target === detail) detail.close();
-    };
-  }
   const rail = find("#projects");
   all(".work .intro button").forEach(
     (b, i) =>
@@ -77,7 +90,6 @@ function setup() {
       }),
   );
   const video = find<HTMLVideoElement>("video");
-  const toggle = find(".opening .playback");
   function reflect(button: HTMLElement, paused: boolean) {
     button.toggleAttribute("data-paused", paused);
     button.setAttribute(
@@ -85,11 +97,27 @@ function setup() {
       (paused ? button.dataset.play : button.dataset.pause)!,
     );
   }
-  video.onplay = video.onpause = () => reflect(toggle, video.paused);
-  toggle.onclick = () => {
-    if (video.paused) video.play().catch(() => reflect(toggle, true));
-    else video.pause();
-  };
+  const connection = (navigator as Navigator & {
+    connection?: { saveData?: boolean };
+  }).connection;
+  let heroVisible = false;
+  function playback() {
+    const allowMotion = !reduced.matches && !connection?.saveData;
+    video.autoplay = allowMotion;
+    if (!heroVisible || document.hidden || !allowMotion) {
+      video.pause();
+      return;
+    }
+    // Keep the poster visible if the browser blocks automatic playback.
+    if (video.paused) void video.play().catch(() => {});
+  }
+  video.onplaying = () => video.setAttribute("data-playing", "");
+  const heroObserver = new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting;
+    playback();
+  });
+  heroObserver.observe(video);
+  document.addEventListener("visibilitychange", playback, { signal });
   const phrase = find("[data-words]"),
     words = all(".word");
   let pending = false;
@@ -213,10 +241,8 @@ function setup() {
     (a) => (a.onclick = () => choose(Number(a.dataset.index))),
   );
   function preference() {
-    video.autoplay = !reduced.matches;
-    if (reduced.matches) video.pause();
-    else if (!video.currentSrc) video.load();
-    reflect(toggle, video.paused);
+    if (!reduced.matches && !connection?.saveData && !video.currentSrc) video.load();
+    playback();
     select(index);
     schedule();
     reveal();
@@ -228,6 +254,7 @@ function setup() {
     () => {
       controller.abort();
       observer.disconnect();
+      heroObserver.disconnect();
       cancelAnimationFrame(frame);
     },
     { once: true },
