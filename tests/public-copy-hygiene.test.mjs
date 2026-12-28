@@ -248,8 +248,8 @@ describe("public copy hygiene", () => {
   test("homepage hero keeps the concise approved copy in every locale", () => {
     const i18nSource = readProjectFile("src/i18n/content.ts");
     for (const [file, headline] of [
-      ["dist/index.html", "IA para la Economía Real"],
-      ["dist/en/index.html", "AI for the Real Economy"],
+      ["dist/index.html", "IA para la economía real"],
+      ["dist/en/index.html", "AI for the real economy"],
       ["dist/pl/index.html", "Od strategii do wdrożenia."],
     ]) {
       const html = readProjectFile(file);
@@ -334,22 +334,9 @@ describe("public copy hygiene", () => {
     assert.match(structuredDataSource, /LOCALE_DETAILS\[locale\]/);
   });
 
-  test("ES and EN keep landing sections, controls and localized case links", () => {
+  test("ES and EN keep the looping video and the contact dialog", () => {
     for (const prefix of ["", "/en"]) {
       const html = readProjectFile(`dist${prefix}/index.html`);
-      let cursor = -1;
-      for (const id of ["hero", "casos", "empresa", "capacidades", "metodo", "proceso", "mapa", "faq", "contacto"]) {
-        const position = html.indexOf(`id="${id}"`);
-        assert.ok(position > cursor, id);
-        cursor = position;
-      }
-      assert.doesNotMatch(html, /case-detail/);
-      assert.equal((html.match(/class="case-title"/g) ?? []).length, 7);
-      const links = Array.from(html.matchAll(/<a\s[^>]*?href="([^"]+)"/g), (match) => match[1]);
-      for (const href of links) {
-        if (href.startsWith("#")) assert.ok(html.includes(`id="${href.slice(1)}"`), href);
-        else assert.ok([prefix ? "/" : "/en/", "mailto:hola@tahona.ai", "tel:+34684006043"].includes(href), href);
-      }
       assert.match(html, /<video[^>]*autoplay[^>]*loop[^>]*playsinline/);
       assert.match(html, /<dialog[^>]*id="contact-form"/);
     }
@@ -513,13 +500,13 @@ describe("public copy hygiene", () => {
     const image = "https://tahona.ai/tahona-montanas-v1.jpg";
     for (const [path, locale, title, description, alt] of [
       [
-        "/", "es_ES", "Tahona - IA para la Economía Real",
-        "Tahona diseña, desarrolla e implanta software e inteligencia artificial para operaciones complejas, desde la primera decisión hasta el uso diario",
+        "/", "es_ES", "Tahona - IA para la economía real",
+        "Tahona diseña y construye software e inteligencia artificial para empresas de logística, legal, ingeniería, alimentación, construcción, distribución y salud",
         "Logotipo de Tahona sobre montañas entre nubes",
       ],
       [
-        "/en/", "en_US", "Tahona - AI for the Real Economy",
-        "Tahona designs, develops and deploys software and AI for complex operations, from initial planning through to day-to-day use",
+        "/en/", "en_US", "Tahona - AI for the real economy",
+        "Tahona designs and builds software and AI for companies in logistics, legal, engineering, food, construction, distribution and healthcare",
         "Tahona logo over mountains shrouded in clouds",
       ],
     ]) {

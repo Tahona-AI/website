@@ -1,176 +1,134 @@
+// Contrato de la home aprobada en Doop el 28 de diciembre de 2026 (issue #17).
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const repoRoot = process.cwd();
+const root = process.cwd();
+const read = (path) => readFileSync(join(root, path), "utf8");
+const text = (html) =>
+  html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .replace(/ ([,.])/g, "$1")
+    .trim();
+const all = (html, pattern) => [...html.matchAll(pattern)].map((m) => m[1]);
 
 const locales = {
   es: {
     file: "dist/index.html",
-    cases: ["Logística", "Industria alimentaria", "Legal", "Salud", "Ingeniería", "Naval", "Conocimiento interno"],
+    hero: "IA para la economía real",
+    lead: "Diseñamos y construimos la IA con la que va a trabajar tu empresa",
+    nav: ["Sectores", "Qué hacemos", "Nosotros", "Preguntas"],
+    sectors: [
+      ["Logística", "Para organizar mejor las rutas, las cargas y el trabajo en almacén"],
+      ["Legal", "Despachos y equipos jurídicos que quieren llevar más asuntos con el mismo rigor"],
+      ["Ingeniería", "Software a la altura de los proyectos que diseñas y ejecutas"],
+      ["Industria alimentaria", "Saber en todo momento qué está pasando en la fábrica"],
+      ["Construcción", "Una forma más sencilla de llevar varias obras a la vez"],
+      ["Distribución", "Cada cliente tiene sus precios y su manera de hacer los pedidos"],
+      ["Salud", "Menos carga administrativa para los equipos que atienden a los pacientes"],
+    ],
     phrase:
-      "Unimos estrategia, software e inteligencia artificial con los equipos que los desarrollan para cambiar cómo trabajan las empresas de la economía real",
-    nodes: ["Estrategia", "Arquitectura", "Inteligencia artificial", "Producto", "Software", "Adopción"],
-    skills: ["Estrategia y arquitectura", "Inteligencia artificial", "Producto y software"],
-    steps: ["Diagnóstico", "Estrategia", "Desarrollo", "Adopción"],
+      "Lo que tu gente ha aprendido a lo largo de los años vale más cuando lo sabe toda la empresa Recogemos esa experiencia y la llevamos al software que usa todo el equipo, para que esté a mano cuando hace falta y se quede en casa aunque alguien se marche",
+    pillars: [
+      ["Tahona Development", "Diseñamos y ponemos en marcha software e IA a la medida de tu empresa"],
+      ["Tahona Business OS", "Para que todos tus equipos trabajen sobre la misma información, aunque usen programas distintos"],
+      ["Tahona Agents", "Se ocupan de tareas del día a día y piden permiso cuando tú lo decides"],
+    ],
+    system: "Todo lo que sabe tu empresa, trabajando junto",
+    results: ["Oferta preparada", "Ruta planificada", "Pedido confirmado", "Material reservado", "Factura emitida", "Compras previstas", "Un proveedor ha subido sus precios"],
+    steps: [
+      ["Un equipo dentro de tu empresa", "Nos sentamos con quienes hacen el trabajo, construimos el software con ellos y seguimos ahí hasta que lo usan a diario"],
+      ["Por dónde merece la pena empezar", "Ayudamos a la dirección a elegir qué va primero, qué puede esperar y qué conviene dejar como está"],
+    ],
+    places: ["España", "Nueva York", "Shanghái", "México", "Panamá"],
+    faq: ["¿Qué hace Tahona exactamente?", "¿Tenemos que cambiar de programas?", "¿Podemos empezar por algo pequeño?", "¿Qué puede hacer la IA sin que nadie la revise?", "¿Qué pasa con nuestros datos?", "¿Quién se ocupa cuando ya está en marcha?"],
+    closing: "Empezar pronto tiene sus ventajas",
   },
-  en: {
-    file: "dist/en/index.html",
-    cases: ["Logistics", "Food industry", "Legal", "Healthcare", "Engineering", "Maritime", "Internal knowledge"],
-    phrase:
-      "Our teams combine strategy, software and artificial intelligence to change how businesses in the real economy operate",
-    nodes: ["Strategy", "Architecture", "Artificial intelligence", "Product", "Software", "Adoption"],
-    skills: ["Strategy and architecture", "Artificial intelligence", "Product and software"],
-    steps: ["Assessment", "Strategy", "Development", "Adoption"],
-  },
+  en: { file: "dist/en/index.html" },
 };
 
-function read(path) {
-  return readFileSync(join(repoRoot, path), "utf8");
-}
+describe("home aprobada", () => {
+  for (const [locale, want] of Object.entries(locales)) {
+    const html = read(want.file);
+    const body = html.slice(html.indexOf('class="landing"'), html.indexOf("</footer>"));
+    const pairs = (name) =>
+      all(body, new RegExp(`<article class="${name}"[^>]*>([\\s\\S]*?)</article>`, "g")).map((card) => [
+        text(card.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)[1]),
+        text(card.match(/<p[^>]*>([\s\S]*?)<\/p>/)[1]),
+      ]);
 
-function text(html) {
-  return html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-}
-
-function all(html, pattern) {
-  return [...html.matchAll(pattern)];
-}
-
-function between(html, start, end) {
-  const from = html.indexOf(start);
-  assert.ok(from >= 0, start);
-  const to = html.indexOf(end, from);
-  assert.ok(to > from, end);
-  return html.slice(from, to);
-}
-
-describe("landing narrative contract", () => {
-  for (const [locale, expected] of Object.entries(locales)) {
-    const html = read(expected.file);
-
-    test(`${locale}: seven non-interactive case illustrations`, () => {
-      const projects = between(html, 'id="projects"', "</section>");
-      const tiles = all(projects, /<article class="tile"[^>]*>([\s\S]*?)<\/article>/g);
-      assert.deepEqual(tiles.map(([, inner]) => text(inner)), expected.cases);
-      assert.doesNotMatch(projects, /<(?:button|dialog|a)\b|aria-haspopup|↗/);
-      for (const [, inner] of tiles) {
-        assert.match(inner, /<img alt=""/);
-        assert.equal(all(inner, /class="case-title"/g).length, 1);
+    test(`${locale}: las secciones van en el orden del diseño`, () => {
+      let cursor = -1;
+      for (const id of ["hero", "sectores", "empresa", "que-hacemos", "sistema", "nosotros", "mapa", "faq", "contacto"]) {
+        const at = body.indexOf(`id="${id}"`);
+        assert.ok(at > cursor, id);
+        cursor = at;
       }
     });
 
-    test(`${locale}: international routes remain without the demo team section`, () => {
-      assert.doesNotMatch(html, /href="#equipo"|id="equipo"|team-heading|\/landing\/team(?:-780)?\.webp/);
-      const routes = between(html, 'id="mapa"', '</section>');
-      assert.equal(all(routes, /class="journey"/g).length, 4);
-      assert.match(routes, /Panam/);
-      assert.doesNotMatch(routes, /atlas-key|Desde dónde trabajamos|Mercados que exploramos|Where we work from|Markets we’re exploring/);
-      const durations = all(routes, /<animateMotion[^>]*dur="(\d+)s"/gi);
-      assert.equal(durations.length, 4);
-      assert.ok(durations.every(([, seconds]) => Number(seconds) >= 10));
-      assert.doesNotMatch(between(html, 'id="proceso"', '</div>'), /<p\b/);
-    });
-
-    test(`${locale}: the restored phrase keeps its words and has no final period`, () => {
-      const phrase = html.match(/<p data-words[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? "";
-      assert.equal(text(phrase), expected.phrase);
-      assert.equal(all(phrase, /class="word"/g).length, expected.phrase.split(" ").length);
-    });
-
-    test(`${locale}: capability cards keep a centered support line and point Explorar at their node`, () => {
-      const skills = all(html, /<article class="tile skill"[^>]*>([\s\S]*?)<\/article>/g).map(([, inner]) => inner);
-      assert.equal(skills.length, 3);
-      skills.forEach((inner, i) => {
-        assert.equal(text(inner.match(/<h2>([\s\S]*?)<\/h2>/)?.[1] ?? ""), expected.skills[i]);
-        assert.equal(all(inner, /<p class="support">/g).length, 1);
-        const link = inner.match(/<a href="#metodo"[^>]*data-index="(\d)"[^>]*>([^<]*)<\/a>/);
-        assert.ok(link, expected.skills[i]);
-        const node = expected.nodes[Number(link[1])];
-        assert.ok(expected.skills[i].toLowerCase().startsWith(node.toLowerCase()), `${expected.skills[i]} -> ${node}`);
-      });
-    });
-
-    test(`${locale}: one circuit with six capabilities and distinct node, heading and text`, () => {
-      assert.equal(all(html, /class="cycle"/g).length, 1);
-      assert.equal(all(html, /id="orbit"/g).length, 1);
-      const svg = between(html, 'class="diagram"', "</svg>");
-      assert.deepEqual(all(svg, /<text[^>]*>([^<]*)<\/text>/g).map(([, label]) => label), expected.nodes);
-      assert.match(svg, /id="dot"/);
-
-      const phases = all(html, /<div class="phase( current)?"[^>]*>([\s\S]*?)<\/div>/g);
-      assert.equal(phases.length, 6);
-      assert.equal(phases.filter(([, current]) => current).length, 1);
-      phases.forEach(([, , inner], i) => {
-        const node = expected.nodes[i];
-        assert.equal(text(inner.match(/<span class="sr-only">([^<]*)<\/span>/)?.[1] ?? ""), `${node}:`);
-        const heading = text(inner.match(/<h3>[\s\S]*?<\/span>([\s\S]*?)<\/h3>/)?.[1] ?? "");
-        const body = text(inner.match(/<p>([\s\S]*?)<\/p>/)?.[1] ?? "");
-        assert.ok(heading && body, node);
-        for (const word of node.toLowerCase().split(" ")) {
-          assert.ok(!heading.toLowerCase().includes(word), `${node} heading`);
-          assert.ok(!body.toLowerCase().includes(word), `${node} text`);
-        }
-      });
-      assert.doesNotMatch(html, /albar[aá]n|delivery note/i);
-    });
-
-    test(`${locale}: the circuit's box hugs the capsule, with no empty band above it`, () => {
-      const tag = html.match(/<svg[^>]*class="diagram"[^>]*>/)?.[0] ?? "";
-      const [, top, , height] = (tag.match(/viewBox="([^"]+)"/)?.[1] ?? "").split(" ").map(Number);
-      const svg = between(html, 'class="diagram"', "</svg>");
-      const ys = all(svg, /<circle\b(?=[^>]*\br="5")[^>]*\bcy="([\d.]+)"/g).map(([, cy]) => Number(cy));
-      assert.equal(ys.length, 6);
-      // The capsule reaches 44 units past its outermost nodes; anything more is
-      // empty space that pushes the nodes out of short desktop windows.
-      assert.ok(top <= Math.min(...ys) - 44 && top >= Math.min(...ys) - 50, `top ${top}`);
-      assert.ok(top + height >= Math.max(...ys) + 44 && top + height <= Math.max(...ys) + 50, `bottom ${top + height}`);
-    });
-
-    test(`${locale}: phones load the closing backdrop's phone crop`, () => {
-      const closing = between(html, 'class="closing"', "</section>");
-      const source = closing.match(/<picture><source\b[^>]*>/)?.[0] ?? "";
-      assert.match(source, /\bmedia="\(max-width: 600px\)"/);
-      assert.match(source, /\bsrcset="\/landing\/closing-mobile\.webp"/);
-      const img = closing.match(/<img\b[^>]*>/)?.[0] ?? "";
-      assert.match(img, /\bsrc="\/landing\/closing\.webp"/);
-      assert.match(img, /\bclass="backdrop"/);
-    });
-
-    test(`${locale}: the method keeps four steps and titles carry no final period`, () => {
-      const steps = between(html, 'class="cards steps"', "</section>");
-      assert.deepEqual(all(steps, /<h3>([^<]*)<\/h3>/g).map(([, title]) => title), expected.steps);
-
-      const landing = between(html, 'class="landing"', "</main>");
-      for (const [, label] of all(landing, /<(?:h1|h2|h3|span class="case-title"|text|button[^>]*)>([^<]*)</g)) {
-        assert.doesNotMatch(label.trim(), /\.$/, label);
+    test(`${locale}: siete sectores, tres pilares, dos tarjetas y seis preguntas, todos con texto`, () => {
+      for (const [name, count] of [["sector", 7], ["pilar", 3], ["paso", 2]]) {
+        const cards = pairs(name);
+        assert.equal(cards.length, count, name);
+        for (const [title, copy] of cards) assert.ok(title && copy && !/\.$/.test(title + copy), title);
       }
-      assert.doesNotMatch(landing, /[·—]/);
-      const nav = html.match(/<nav[\s\S]*?<\/nav>/)?.[0] ?? "";
-      const targets = all(nav, /href="(#[^"]+)"/g).map(([, href]) => href);
-      assert.equal(new Set(targets).size, targets.length);
+      assert.equal(all(body, /<summary[^>]*>([\s\S]*?)<\/summary>/g).length, 6);
+    });
+
+    test(`${locale}: los nombres de los pilares no se traducen`, () => {
+      assert.deepEqual(pairs("pilar").map(([title]) => title), ["Tahona Development", "Tahona Business OS", "Tahona Agents"]);
+    });
+
+    test(`${locale}: todo enlace lleva a algún sitio`, () => {
+      for (const anchor of all(html, /<a\b([^>]*)>/g)) {
+        const href = anchor.match(/href="([^"]*)"/)?.[1];
+        assert.ok(href && href !== "#", anchor);
+        if (href.startsWith("#")) assert.ok(html.includes(`id="${href.slice(1)}"`), href);
+        else if (href.startsWith("/")) assert.ok(existsSync(join(root, "dist", href, "index.html")), href);
+        else assert.match(href, /^(mailto:hola@tahona\.ai|tel:\+34684006043)$/);
+      }
+    });
+
+    test(`${locale}: las imágenes se sirven desde la propia web y existen`, () => {
+      assert.doesNotMatch(html, /design\.tahona\.ai|fonts\.googleapis/);
+      const sources = [...all(html, /<img\b[^>]*?\ssrc="([^"]+)"/g), ...all(html, /srcset="([^"]+)"/g).flatMap((set) => set.split(",").map((part) => part.trim().split(" ")[0]))];
+      assert.ok(sources.length > 15);
+      for (const source of sources) assert.ok(existsSync(join(root, "dist", source)), source);
+    });
+
+    test(`${locale}: Hablemos abre el formulario de contacto`, () => {
+      assert.match(html, /<dialog[^>]*id="contact-form"/);
+      assert.ok(all(body, /<(button)\b[^>]*aria-haspopup="dialog"/g).length >= 3);
     });
   }
 
-  test("the closing phone crop is the centre of the painting, wide enough for any phone", async () => {
-    const { default: sharp } = await import("sharp");
-    const desktop = join(repoRoot, "dist/landing/closing.webp");
-    const phone = join(repoRoot, "dist/landing/closing-mobile.webp");
-    const [full, crop] = await Promise.all([sharp(desktop).metadata(), sharp(phone).metadata()]);
-    assert.equal(crop.format, "webp");
-    assert.equal(crop.height, full.height);
-    assert.ok(crop.width < full.width);
-    // Up to 600px wide the closing is 540px tall, so a phone shows at most a
-    // 600:540 slice of the painting at full height.
-    assert.ok(crop.width / crop.height >= 600 / 540, `${crop.width}x${crop.height}`);
-    const left = Math.round((full.width - crop.width) / 2);
-    const [a, b] = await Promise.all([
-      sharp(desktop).extract({ left, top: 0, width: crop.width, height: crop.height }).removeAlpha().raw().toBuffer(),
-      sharp(phone).removeAlpha().raw().toBuffer(),
+  const want = locales.es;
+  const html = read(want.file);
+  const between = (from, to) => html.slice(html.indexOf(`id="${from}"`), html.indexOf(`id="${to}"`));
+  const cards = (name) =>
+    all(html, new RegExp(`<article class="${name}"[^>]*>([\\s\\S]*?)</article>`, "g")).map((card) => [
+      text(card.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)[1]),
+      text(card.match(/<p[^>]*>([\s\S]*?)<\/p>/)[1]),
     ]);
-    let total = 0;
-    for (let i = 0; i < a.length; i++) total += Math.abs(a[i] - b[i]);
-    assert.ok(total / a.length < 2, `mean difference ${total / a.length}`);
+
+  test("es: los textos son los aprobados", () => {
+    assert.equal(text(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]), want.hero);
+    assert.ok(text(between("hero", "sectores")).includes(want.lead));
+    assert.deepEqual(all(html.match(/<nav[\s\S]*?<\/nav>/)[0], /<a[^>]*>([^<]*)<\/a>/g), want.nav);
+    assert.deepEqual(cards("sector"), want.sectors);
+    assert.deepEqual(cards("pilar"), want.pillars);
+    assert.deepEqual(cards("paso"), want.steps);
+    const phrase = between("empresa", "que-hacemos");
+    assert.equal(all(phrase, /<p[^>]*>([\s\S]*?)<\/p>/g).map(text).join(" "), want.phrase);
+    const system = text(between("sistema", "nosotros"));
+    for (const words of [want.system, ...want.results]) assert.ok(system.includes(words), words);
+    const map = text(between("mapa", "faq"));
+    for (const place of want.places) assert.ok(map.includes(place), place);
+    assert.deepEqual(all(html, /<summary[^>]*>([\s\S]*?)<\/summary>/g).map(text), want.faq);
+    assert.ok(text(between("contacto", "contact-form")).includes(want.closing));
   });
 });
