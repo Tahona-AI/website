@@ -1,261 +1,134 @@
-// Landing copy for the ES and EN homepages. Titles, subtitles and labels go
-// without a final full stop; FAQ answers are running text and keep theirs.
+// Landing copy for the ES and EN homepages, as approved in Doop (issue #17).
+// Titles, subtitles and labels go without a final full stop; FAQ answers are
+// running text and keep theirs.
 export const landing = {
   es: {
-    hero: "IA para la Economía Real",
-    lead: "Diseñamos, desarrollamos e implantamos software e inteligencia artificial para operaciones complejas. Un mismo equipo de estrategia, producto e ingeniería se hace cargo de cada proyecto desde la primera decisión hasta el uso diario",
+    nav: ["Sectores", "Qué hacemos", "Nosotros", "Preguntas"],
+    hero: "IA para la economía real",
+    lead: "Diseñamos y construimos la IA con la que va a trabajar tu empresa",
     talk: "Hablemos",
-    see: "Ver capacidades",
-    work: "Casos de uso",
-    cases: [
-      ["logistics", "Logística"],
-      ["food", "Industria alimentaria"],
-      ["legal", "Legal"],
-      ["health", "Salud"],
-      ["engineering", "Ingeniería"],
-      ["naval", "Naval"],
-      ["knowledge", "Conocimiento interno"],
+    see: "Ver qué hacemos",
+    sectorsTitle: "Sectores",
+    previous: "Sectores anteriores",
+    next: "Sectores siguientes",
+    sectors: [
+      ["logistics", "Logística", "Para organizar mejor las rutas, las cargas y el trabajo en almacén"],
+      ["legal", "Legal", "Despachos y equipos jurídicos que quieren llevar más asuntos con el mismo rigor"],
+      ["engineering", "Ingeniería", "Software a la altura de los proyectos que diseñas y ejecutas"],
+      ["food", "Industria alimentaria", "Saber en todo momento qué está pasando en la fábrica"],
+      ["construction", "Construcción", "Una forma más sencilla de llevar varias obras a la vez"],
+      ["distribution", "Distribución", "Cada cliente tiene sus precios y su manera de hacer los pedidos"],
+      ["health", "Salud", "Menos carga administrativa para los equipos que atienden a los pacientes"],
     ],
-    phrase:
-      "Unimos estrategia, software e inteligencia artificial con los equipos que los desarrollan para cambiar cómo trabajan las empresas de la economía real",
-    explore: "Explorar",
-    skills: [
-      [
-        "architecture",
-        "Estrategia y arquitectura",
-        "Ayudamos a la dirección a decidir qué cambiar primero y trazamos la arquitectura y la hoja de ruta para llevarlo a cabo",
-      ],
-      [
-        "ai",
-        "Inteligencia artificial",
-        "Aplicamos modelos a tareas concretas de la operación para que el equipo dedique su tiempo a las decisiones que requieren criterio",
-      ],
-      [
-        "software",
-        "Producto y software",
-        "Diseñamos y desarrollamos productos digitales y software a medida que se integran con el ERP y el resto de sistemas",
-      ],
-    ],
-    // What the team contributes. Node, heading and footer never share a word.
-    cycle: {
-      title: "Seis capacidades conectadas",
-      intro:
-        "El equipo que ayuda a decidir qué cambiar es el mismo que diseña, construye e implanta la solución. Cada proyecto combina las capacidades que necesita",
-      nodes: [
-        [
-          "Estrategia",
-          "Prioridades con criterio de negocio",
-          "Relacionamos cada iniciativa con un objetivo de la dirección y estimamos su coste y su beneficio antes de invertir en tecnología",
-        ],
-        [
-          "Arquitectura",
-          "Sistemas que trabajan juntos",
-          "Diseñamos cómo se conectan el ERP, las bases de datos y las nuevas herramientas para que cada dato se registre una sola vez",
-        ],
-        [
-          "Inteligencia artificial",
-          "Precisión medida y revisión humana",
-          "Elegimos el modelo adecuado para cada tarea, lo evaluamos con ejemplos de la propia empresa y definimos qué decisiones revisa una persona",
-        ],
-        [
-          "Producto",
-          "Diseño con los usuarios",
-          "Definimos flujos y pantallas con las personas que usarán la herramienta y probamos cada versión con su trabajo real",
-        ],
-        [
-          "Software",
-          "Código propio e integraciones",
-          "Programamos aplicaciones a medida, las conectamos con los sistemas existentes y las documentamos para que la empresa pueda mantenerlas",
-        ],
-        [
-          "Adopción",
-          "Puesta en marcha acompañada",
-          "Formamos a cada equipo, atendemos las dudas de las primeras semanas y ajustamos la herramienta a lo que aparece en el uso diario",
-        ],
-      ],
+    // The underlined words close the first sentence and never break in two.
+    phrase: {
+      start: "Lo que tu gente ha aprendido a lo largo de los años vale más cuando lo sabe",
+      underlined: "toda la empresa",
+      rest: "Recogemos esa experiencia y la llevamos al software que usa todo el equipo, para que esté a mano cuando hace falta y se quede en casa aunque alguien se marche",
     },
-    how: "Cómo trabajamos",
+    pillarsTitle: "Qué hacemos",
+    pillars: [
+      ["development", "Tahona Development", "Diseñamos y ponemos en marcha software e IA a la medida de tu empresa"],
+      ["os", "Tahona Business OS", "Para que todos tus equipos trabajen sobre la misma información, aunque usen programas distintos"],
+      ["agents", "Tahona Agents", "Se ocupan de tareas del día a día y piden permiso cuando tú lo decides"],
+    ],
+    system: {
+      title: "Todo lo que sabe tu empresa, trabajando junto",
+      copy: "Lo que está en los correos, en el Excel y en la cabeza de cada uno. Lo conectamos para que a tu equipo le llegue el trabajo preparado",
+      alt: "Un Excel, un WhatsApp, un correo, los pedidos del ERP, un PDF y una nota de voz se conectan a Tahona, que devuelve una oferta preparada, una ruta planificada, un pedido confirmado, las compras previstas y un aviso",
+      sheet: "Tarifas_FINAL_v3.xlsx",
+      chat: ["Oficina", "¿Cuál era la última versión?"],
+      mail: "Re: Re: Re: Pedido urgente",
+      orders: ["Pedidos de venta", "Abierto", "Servido"],
+      pdf: "Contrato firmado",
+      team: ["Almacén", "¿Sale hoy lo de Zaragoza?"],
+      visit: ["Visita a la planta", "Jueves, 9:30"],
+      drive: "Planos y fichas",
+      crm: "Datos del cliente",
+      quote: "Oferta preparada",
+      route: "Ruta planificada",
+      checks: ["Pedido confirmado", "Material reservado", "Factura emitida"],
+      purchases: "Compras previstas",
+      alert: "Un proveedor ha subido sus precios",
+    },
+    stepsTitle: "Cómo trabajamos contigo",
     steps: [
-      [
-        "diagnosis",
-        "Diagnóstico",
-        "Recorremos el proceso con quienes lo llevan y entregamos un diagnóstico con las mejoras ordenadas por impacto y esfuerzo",
-      ],
-      [
-        "strategy",
-        "Estrategia",
-        "La dirección elige qué abordar y acordamos el alcance, la arquitectura y el indicador que medirá el resultado",
-      ],
-      [
-        "build",
-        "Desarrollo",
-        "Construimos por entregas cortas y cada una se prueba con casos reales y excepciones antes de llegar a la operación",
-      ],
-      [
-        "adoption",
-        "Adopción",
-        "El equipo usa la herramienta con nuestro apoyo y revisamos el indicador acordado para decidir el siguiente paso",
-      ],
+      ["team", "Un equipo dentro de tu empresa", "Nos sentamos con quienes hacen el trabajo, construimos el software con ellos y seguimos ahí hasta que lo usan a diario"],
+      ["start", "Por dónde merece la pena empezar", "Ayudamos a la dirección a elegir qué va primero, qué puede esperar y qué conviene dejar como está"],
     ],
-    before: "Preguntas frecuentes",
+    faqTitle: "Preguntas frecuentes",
     faq: [
-      [
-        "¿Siempre hace falta IA?",
-        "No. A veces basta con conectar dos sistemas o simplificar un proceso. Usamos IA cuando mejora una tarea de una forma que se puede comprobar.",
-      ],
-      [
-        "¿Hay que contratar un proyecto completo?",
-        "No. Se puede encargar solo el diagnóstico y la hoja de ruta, el desarrollo de una herramienta concreta o la evolución de un sistema que ya está en uso.",
-      ],
-      [
-        "¿Podéis trabajar con nuestro equipo técnico?",
-        "Sí. Podemos asumir el desarrollo completo o trabajar junto al equipo interno. El reparto de tareas, las revisiones y la documentación se acuerdan desde el principio.",
-      ],
-      [
-        "¿Hay que cambiar de ERP?",
-        "No. Trabajamos sobre los sistemas existentes y revisamos antes qué datos y conexiones permiten. Solo proponemos sustituir uno cuando integrarlo costaría más que reemplazarlo.",
-      ],
-      [
-        "¿Cómo se decide por dónde empezar?",
-        "Analizamos tareas reales con el equipo y comparamos el impacto de cada mejora con su esfuerzo y su riesgo. Antes de construir se acuerda cómo se medirá el resultado.",
-      ],
-      [
-        "¿Qué ocurre cuando la solución ya está en uso?",
-        "Acordamos el soporte, la medición y las mejoras siguientes. En procesos acotados y medibles, Tahona también puede asumir tareas operativas y la gestión de excepciones acordadas.",
-      ],
+      ["¿Qué hace Tahona exactamente?", "Diseñamos y construimos software e inteligencia artificial para empresas. Puede ser una herramienta para un departamento o el sistema con el que trabaja toda la compañía."],
+      ["¿Tenemos que cambiar de programas?", "Normalmente no. Primero vemos qué usa tu empresa y construimos a partir de ahí."],
+      ["¿Podemos empezar por algo pequeño?", "Sí, y suele ser lo mejor. Con un primer proyecto puedes comprobar si te compensa ir más allá."],
+      ["¿Qué puede hacer la IA sin que nadie la revise?", "Lo que tú decidas. Desde el principio se acuerda qué hace por su cuenta y cuándo tiene que pedir permiso."],
+      ["¿Qué pasa con nuestros datos?", "Antes de conectar nada acordamos contigo dónde se guardan, quién puede verlos y qué puede usar la IA."],
+      ["¿Quién se ocupa cuando ya está en marcha?", "Podemos seguir nosotros o dejarlo en manos de tu equipo técnico, con la documentación que necesite."],
     ],
-    closing: "Cómo empezar",
-    contact:
-      "En una primera reunión revisamos el problema, los sistemas que intervienen y si tiene sentido trabajar juntos",
-    footer: "Estrategia, producto y tecnología en un mismo equipo",
-    nav: ["Casos", "Capacidades", "Método", "Preguntas"],
+    closing: "Empezar pronto tiene sus ventajas",
   },
   en: {
-    hero: "AI for the Real Economy",
-    lead: "We design, develop and deploy software and AI for complex operations. One team handles strategy, product and engineering throughout each project, from initial planning to day-to-day use",
+    nav: ["Industries", "What we do", "About us", "FAQ"],
+    hero: "AI for the real economy",
+    lead: "We design and build the AI your company will work with",
     talk: "Let’s talk",
-    see: "View capabilities",
-    work: "Use cases",
-    cases: [
-      ["logistics", "Logistics"],
-      ["food", "Food industry"],
-      ["legal", "Legal"],
-      ["health", "Healthcare"],
-      ["engineering", "Engineering"],
-      ["naval", "Maritime"],
-      ["knowledge", "Internal knowledge"],
+    see: "See what we do",
+    sectorsTitle: "Industries",
+    previous: "Previous industries",
+    next: "Next industries",
+    sectors: [
+      ["logistics", "Logistics", "Better planning for routes, loads and warehouse work"],
+      ["legal", "Legal", "For law firms and legal teams that want to take on more matters with the same rigor"],
+      ["engineering", "Engineering", "Software that lives up to the projects you design and deliver"],
+      ["food", "Food industry", "Know what is happening in the plant at any moment"],
+      ["construction", "Construction", "A simpler way to run several sites at once"],
+      ["distribution", "Distribution", "Every customer has their own prices and their own way of ordering"],
+      ["health", "Healthcare", "Less paperwork for the teams who look after patients"],
     ],
-    phrase:
-      "Our teams combine strategy, software and artificial intelligence to change how businesses in the real economy operate",
-    explore: "Explore",
-    skills: [
-      [
-        "architecture",
-        "Strategy and architecture",
-        "We help business leaders set priorities, design the systems they need and plan how to put them in place",
-      ],
-      [
-        "ai",
-        "Artificial intelligence",
-        "We use AI for specific tasks so teams can focus on decisions that require human judgment",
-      ],
-      [
-        "software",
-        "Product and software",
-        "We design and build digital products and custom software that work with your ERP and other existing systems",
-      ],
-    ],
-    cycle: {
-      title: "Six connected capabilities",
-      intro:
-        "The same team helps you decide what to change, then designs, builds and implements the solution. We bring together the skills each project needs",
-      nodes: [
-        [
-          "Strategy",
-          "Priorities driven by business goals",
-          "We link each initiative to a business goal and estimate the costs and benefits before you invest in technology",
-        ],
-        [
-          "Architecture",
-          "Systems that work together",
-          "We connect your ERP, databases and new tools so people only need to enter information once",
-        ],
-        [
-          "Artificial intelligence",
-          "Measured accuracy and human review",
-          "We select a model for each task, test it on examples from your business and agree on which decisions need human review",
-        ],
-        [
-          "Product",
-          "Designed with the people who use it",
-          "We design workflows and interfaces with the people who use them and test each version on everyday tasks",
-        ],
-        [
-          "Software",
-          "Custom code and integrations",
-          "We build custom applications, integrate them with your systems and provide the documentation your team needs to maintain them",
-        ],
-        [
-          "Adoption",
-          "Hands-on support from day one",
-          "We train each team, answer questions in the first few weeks and refine the tool based on how people use it",
-        ],
-      ],
+    phrase: {
+      start: "What your people have learned over the years is worth more when it is shared by",
+      underlined: "the whole company",
+      rest: "We gather that experience and bring it into the software your team already shares, so it is there when someone needs it and stays with you even when people move on",
     },
-    how: "How we work",
+    pillarsTitle: "What we do",
+    pillars: [
+      ["development", "Tahona Development", "We design and launch software and AI made to fit your company"],
+      ["os", "Tahona Business OS", "So all your teams work from the same information, even if they use different tools"],
+      ["agents", "Tahona Agents", "They take care of everyday tasks and ask for permission whenever you decide they should"],
+    ],
+    system: {
+      title: "Everything your company knows, working together",
+      copy: "What sits in emails, in spreadsheets and in people’s heads. We connect it so the work reaches your team ready to go",
+      alt: "A spreadsheet, a WhatsApp chat, an email, ERP orders, a PDF and a voice note connect to Tahona, which returns a finished quote, a planned route, a confirmed order, a purchasing forecast and an alert",
+      sheet: "Prices_FINAL_v3.xlsx",
+      chat: ["Office", "Which one was the latest version?"],
+      mail: "Re: Re: Re: Urgent order",
+      orders: ["Sales orders", "Open", "Shipped"],
+      pdf: "Signed contract",
+      team: ["Warehouse", "Is the Zaragoza order out today?"],
+      visit: ["Plant visit", "Thursday, 9:30"],
+      drive: "Plans and specs",
+      crm: "Customer details",
+      quote: "Quote ready",
+      route: "Route planned",
+      checks: ["Order confirmed", "Stock reserved", "Invoice issued"],
+      purchases: "Purchasing forecast",
+      alert: "A supplier has raised its prices",
+    },
+    stepsTitle: "How we work with you",
     steps: [
-      [
-        "diagnosis",
-        "Assessment",
-        "We review the process with the people who run it and rank potential improvements by impact and effort",
-      ],
-      [
-        "strategy",
-        "Strategy",
-        "Business leaders set the priorities. Together we agree on the scope, the system architecture and how to measure success",
-      ],
-      [
-        "build",
-        "Development",
-        "We work in short cycles, testing each release against real scenarios and exceptions before it goes live",
-      ],
-      [
-        "adoption",
-        "Adoption",
-        "We support the team as they start using the tool and review the results against the agreed metric to decide what comes next",
-      ],
+      ["team", "A team inside your company", "We sit down with the people who do the work, build the software with them and stay until they use it every day"],
+      ["start", "Where it makes sense to start", "We help management choose what goes first, what can wait and what is best left as it is"],
     ],
-    before: "Frequently asked questions",
+    faqTitle: "Frequently asked questions",
     faq: [
-      [
-        "Does every project need AI?",
-        "No. Sometimes connecting two systems or simplifying a process is enough. We use AI when we can measure the improvement it makes to a specific task.",
-      ],
-      [
-        "Do we need to commit to a full project?",
-        "No. You can ask us to assess your processes and prepare a roadmap, build a specific tool or improve a system you already use.",
-      ],
-      [
-        "Can you work with our technical team?",
-        "Yes. We can handle all development or work alongside your in-house team. We agree on responsibilities, reviews and documentation from the start.",
-      ],
-      [
-        "Do we need to replace our ERP?",
-        "No. We start by checking what data and integrations your existing systems support. We only recommend replacing a system if that would cost less than integrating it.",
-      ],
-      [
-        "How do we decide where to start?",
-        "We review everyday tasks with your team and weigh the potential impact of each improvement against the effort and risk involved. We agree on how to measure success before development begins.",
-      ],
-      [
-        "What happens after launch?",
-        "We agree on ongoing support, how to track results and what to improve next. For clearly defined processes with measurable outcomes, Tahona can also handle specific tasks and exceptions agreed in advance.",
-      ],
+      ["What exactly does Tahona do?", "We design and build software and artificial intelligence for companies. It can be a tool for one department or the system the whole company works with."],
+      ["Do we have to change our software?", "Usually not. We look at what your company uses first and build from there."],
+      ["Can we start small?", "Yes, and it is usually the best way. A first project lets you see whether it is worth going further."],
+      ["What can the AI do without anyone checking it?", "Whatever you decide. From the start we agree what it does on its own and when it has to ask for permission."],
+      ["What happens to our data?", "Before connecting anything, we agree with you where it is stored, who can see it and what the AI can use."],
+      ["Who looks after it once it is running?", "We can carry on ourselves or hand it over to your technical team, with whatever documentation they need."],
     ],
-    closing: "Getting started",
-    contact:
-      "At our first meeting, we discuss the problem, the systems involved and whether it makes sense to work together",
-    footer: "Strategy, product and technology in one team",
-    nav: ["Use cases", "Capabilities", "Approach", "FAQ"],
+    closing: "Starting early has its advantages",
   },
 } as const;

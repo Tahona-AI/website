@@ -1,10 +1,12 @@
 ---
 interface Props {
   image: string;
-  step?: boolean;
+  width: number;
+  height: number;
+  small: number;
+  sizes: string;
 }
-const { image, step = false } = Astro.props;
-const width = step ? 664 : 896;
+const { image, width, height, small, sizes } = Astro.props;
 const src = "/landing/" + image;
 ---
 
@@ -13,12 +15,8 @@ const src = "/landing/" + image;
   decoding="async"
   alt=""
   width={width}
-  height="1120"
+  height={height}
   src={src + ".webp"}
-  srcset={src + "-540.webp 540w, " + src + ".webp " + width + "w"}
-  sizes={
-    step
-      ? "(max-width: 600px) 96vw, (max-width: 1050px) 47vw, (max-width: 1728px) 24vw, 402px"
-      : "(max-width: 600px) 96vw, (max-width: 900px) 46vw, (max-width: 1728px) 32vw, 544px"
-  }
+  srcset={`${src}-${small}.webp ${small}w, ${src}.webp ${width}w`}
+  sizes={sizes}
 />

@@ -352,9 +352,9 @@ export const SITE_CONTENT = {
     metadata: {
       home: {
         name: "Inicio",
-        title: "Tahona - IA para la Economía Real",
+        title: "Tahona - IA para la economía real",
         description:
-          "Tahona diseña, desarrolla e implanta software e inteligencia artificial para operaciones complejas, desde la primera decisión hasta el uso diario",
+          "Tahona diseña y construye software e inteligencia artificial para empresas de logística, legal, ingeniería, alimentación, construcción, distribución y salud",
       },
       services: {
         name: "Servicios",
@@ -1308,9 +1308,9 @@ export const SITE_CONTENT = {
     metadata: {
       home: {
         name: "Home",
-        title: "Tahona - AI for the Real Economy",
+        title: "Tahona - AI for the real economy",
         description:
-          "Tahona designs, develops and deploys software and AI for complex operations, from initial planning through to day-to-day use",
+          "Tahona designs and builds software and AI for companies in logistics, legal, engineering, food, construction, distribution and healthcare",
       },
       services: {
         name: "Services",
@@ -1667,7 +1667,7 @@ export const SITE_CONTENT = {
       contactLabel: "Contact us",
       copyright: "All rights reserved",
       description:
-        "AI for the Real Economy",
+        "AI for the real economy",
     },
     structuredData: {
       organizationDescription:

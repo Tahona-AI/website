@@ -68,8 +68,8 @@ function setup() {
   all("[aria-haspopup=dialog]:not([aria-controls])").forEach(
     (b) => (b.onclick = () => dialog.showModal()),
   );
-  const rail = find("#projects");
-  all(".work .intro button").forEach(
+  const rail = find("#rail");
+  all(".arrows button").forEach(
     (b, i) =>
       (b.onclick = () => {
         const distance =
@@ -90,13 +90,6 @@ function setup() {
       }),
   );
   const video = find<HTMLVideoElement>("video");
-  function reflect(button: HTMLElement, paused: boolean) {
-    button.toggleAttribute("data-paused", paused);
-    button.setAttribute(
-      "aria-label",
-      (paused ? button.dataset.play : button.dataset.pause)!,
-    );
-  }
   const connection = (navigator as Navigator & {
     connection?: { saveData?: boolean };
   }).connection;
@@ -118,15 +111,17 @@ function setup() {
   });
   heroObserver.observe(video);
   document.addEventListener("visibilitychange", playback, { signal });
-  const phrase = find("[data-words]"),
+  const phrase = find(".phrase"),
     words = all(".word");
-  let pending = false;
+  let pending = false,
+    lit = 0;
   function reveal() {
     pending = false;
     const { top, height } = phrase.getBoundingClientRect();
-    const progress =
-      (innerHeight * 0.9 - top - height / 2) / (innerHeight * 0.6);
-    const lit = Math.round(progress * words.length);
+    // From the moment the sentence rises until it sits in the middle. Words
+    // that light up stay lit when the reader scrolls back.
+    const progress = (innerHeight * 0.95 - top - height / 2) / (innerHeight * 0.45);
+    lit = Math.max(lit, Math.round(progress * words.length));
     words.forEach((word, i) =>
       word.classList.toggle("dim", !reduced.matches && i >= lit),
     );
@@ -142,109 +137,43 @@ function setup() {
     { passive: true, signal },
   );
   window.addEventListener("resize", reveal, { signal });
-  const path = find<SVGPathElement>("#orbit"),
-    dot = find("#dot"),
-    detail = find(".detail"),
-    live = find(".phases");
-  const phases = all(".phase"),
-    nodes = all(".diagram g");
-  const [prev, pause, next] = all(".detail button");
-  // Where each node sits along the capsule, measured on the path itself so the
-  // marker always stops on its circle.
-  const total = path.getTotalLength();
-  const centres = nodes.map((node) => {
-    const circle = node.querySelector("circle")!;
-    return [Number(circle.getAttribute("cx")), Number(circle.getAttribute("cy"))];
-  });
-  const stops = centres.map(() => 0),
-    gaps = centres.map(() => Infinity);
-  for (let length = 0; length < total; length += 0.5) {
-    const point = path.getPointAtLength(length);
-    centres.forEach(([x, y], i) => {
-      const distance = Math.hypot(point.x - x, point.y - y);
-      if (distance < gaps[i]) {
-        gaps[i] = distance;
-        stops[i] = length;
-      }
-    });
-  }
-  stops.push(total);
-  const dwell = 7000,
-    travel = 800;
-  let index = 0,
-    elapsed = 0,
-    frame = 0,
-    last = 0,
-    visible = false,
-    paused = false;
-  function place(distance: number) {
-    const point = path.getPointAtLength(distance);
-    dot.setAttribute("cx", String(point.x));
-    dot.setAttribute("cy", String(point.y));
-  }
-  function select(i: number) {
-    index = (i + phases.length) % phases.length;
-    elapsed = 0;
-    place(stops[index]);
-    phases.forEach((phase, j) => {
-      phase.classList.toggle("current", j === index);
-      if (j === index) phase.removeAttribute("aria-hidden");
-      else phase.setAttribute("aria-hidden", "true");
-      nodes[j].classList.toggle("current", j === index);
-    });
-    detail.style.setProperty("--progress", "1");
-  }
-  function advance(now: number) {
-    elapsed += Math.min(now - last, 100);
-    last = now;
-    if (elapsed >= dwell + travel) select(index + 1);
-    else if (elapsed >= dwell) {
-      // Ease in and out between nodes, like anything that moves on screen.
-      const t = (elapsed - dwell) / travel;
-      const eased = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
-      place(stops[index] + (stops[index + 1] - stops[index]) * eased);
-    }
-    detail.style.setProperty(
-      "--progress",
-      String(Math.max(0, 1 - elapsed / dwell)),
-    );
-    frame = requestAnimationFrame(advance);
-  }
-  function schedule() {
-    cancelAnimationFrame(frame);
-    reflect(pause, paused);
-    // Announce phase changes only when the visitor drives them.
-    live.setAttribute("aria-live", paused || reduced.matches ? "polite" : "off");
-    last = performance.now();
-    if (visible && !paused && !reduced.matches)
-      frame = requestAnimationFrame(advance);
-  }
-  const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    schedule();
-  });
-  observer.observe(find(".cycle"));
-  // Choosing a capability stops the rotation so it stays on screen.
-  function choose(i: number) {
-    select(i);
-    paused = true;
-    schedule();
-  }
-  prev.onclick = () => choose(index - 1);
-  next.onclick = () => choose(index + 1);
-  pause.onclick = () => {
-    paused = !paused;
-    if (!paused) select(index);
-    schedule();
-  };
-  all(".skill a").forEach(
-    (a) => (a.onclick = () => choose(Number(a.dataset.index))),
+  const system = find(".sistema");
+  system.toggleAttribute("data-wait", true);
+  const systemObserver = new IntersectionObserver(
+    ([entry]) => system.toggleAttribute("data-wait", !entry.isIntersecting),
+    { threshold: 0.25 },
   );
+  systemObserver.observe(find(".escena"));
+  // The two panels take turns every five seconds; the pointer
+  // decides while it rests on one of them.
+  const panels = all(".paso");
+  let turn = 0,
+    timer = 0;
+  function widen(i: number) {
+    turn = i;
+    panels.forEach((panel, j) => panel.classList.toggle("wide", j === i));
+  }
+  function rotate(on: boolean) {
+    clearInterval(timer);
+    if (on && !reduced.matches)
+      timer = window.setInterval(() => widen((turn + 1) % panels.length), 5000);
+  }
+  panels.forEach((panel, i) => {
+    panel.onpointerenter = (event) => {
+      if (event.pointerType !== "mouse") return;
+      rotate(false);
+      widen(i);
+    };
+    panel.onpointerleave = () => rotate(true);
+  });
+  const panelObserver = new IntersectionObserver(([entry]) =>
+    rotate(entry.isIntersecting),
+  );
+  panelObserver.observe(find(".paneles"));
+  widen(0);
   function preference() {
     if (!reduced.matches && !connection?.saveData && !video.currentSrc) video.load();
     playback();
-    select(index);
-    schedule();
     reveal();
   }
   preference();
@@ -253,9 +182,10 @@ function setup() {
     "astro:before-swap",
     () => {
       controller.abort();
-      observer.disconnect();
+      systemObserver.disconnect();
+      panelObserver.disconnect();
       heroObserver.disconnect();
-      cancelAnimationFrame(frame);
+      clearInterval(timer);
     },
     { once: true },
   );
