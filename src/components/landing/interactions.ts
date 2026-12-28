@@ -148,14 +148,15 @@ function setup() {
   // decides while it rests on one of them.
   const panels = all(".paso");
   let turn = 0,
-    timer = 0;
+    timer = 0,
+    panelsVisible = false;
   function widen(i: number) {
     turn = i;
     panels.forEach((panel, j) => panel.classList.toggle("wide", j === i));
   }
   function rotate(on: boolean) {
     clearInterval(timer);
-    if (on && !reduced.matches)
+    if (on && panelsVisible && !reduced.matches)
       timer = window.setInterval(() => widen((turn + 1) % panels.length), 5000);
   }
   panels.forEach((panel, i) => {
@@ -166,14 +167,16 @@ function setup() {
     };
     panel.onpointerleave = () => rotate(true);
   });
-  const panelObserver = new IntersectionObserver(([entry]) =>
-    rotate(entry.isIntersecting),
-  );
+  const panelObserver = new IntersectionObserver(([entry]) => {
+    panelsVisible = entry.isIntersecting;
+    rotate(true);
+  });
   panelObserver.observe(find(".paneles"));
   widen(0);
   function preference() {
     if (!reduced.matches && !connection?.saveData && !video.currentSrc) video.load();
     playback();
+    rotate(true);
     reveal();
   }
   preference();

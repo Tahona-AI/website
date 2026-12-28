@@ -26,6 +26,7 @@
   --heading: 40px;
   --copy: 15px;
   --card: 32px;
+  --change: .22s;
   --ease: cubic-bezier(.23, 1, .32, 1);
   background: var(--paper);
   color: var(--ink);
@@ -437,7 +438,13 @@
 @media (max-width: 900px) {
   .landing .base .tag { letter-spacing: -.03em; }
 }
+@media (max-width: 600px) {
+  /* The underlined words never break, so the sentence follows the screen. */
+  .landing .phrase p:first-child { font-size: min(40px, 10.2vw); }
+  .landing:lang(en) .phrase p:first-child { font-size: min(40px, 9.2vw); }
+}
 @media (max-width: 370px) {
+  .landing .escena { zoom: .8; }
   .landing .action[data-size="large"] { padding: 0 18px; font-size: 16px; }
   .landing .action[data-size="large"][data-tone="glass"] { padding: 0 12px; }
 }
