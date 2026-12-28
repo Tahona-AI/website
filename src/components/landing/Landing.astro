@@ -1,0 +1,192 @@
+---
+import { getContent } from "@/i18n/content";
+import Connections from "./Connections.astro";
+import System from "./System.astro";
+import TileImage from "./TileImage.astro";
+import { Contact } from "@/components/sections/Contact";
+import { landing } from "./content";
+import "./landing.css";
+interface Props {
+  locale: "es" | "en";
+}
+const { locale } = Astro.props;
+const en = locale === "en";
+const t = landing[locale];
+const content = getContent(locale);
+const sections = ["sectores", "que-hacemos", "nosotros", "faq"];
+// The footer lists what we do first.
+const footerLinks = [1, 0, 2, 3];
+const words = (text: string) => text.split(" ");
+const cardSizes = "(max-width: 600px) 85vw, (max-width: 900px) 420px, 33vw";
+---
+
+<div class="landing" id="inicio">
+  <header class="bar">
+    <a href="#inicio">
+      <img class="brand" width="96" height="18" src="/landing/logo.svg" alt="Tahona" />
+    </a>
+    <nav class="links" id="navigation">
+      {t.nav.map((label, i) => <a href={"#" + sections[i]}>{label}</a>)}
+    </nav>
+    <div class="acts">
+      <a
+        href={en ? "/" : "/en/"}
+        lang={en ? "es" : "en"}
+        hreflang={en ? "es" : "en"}
+        aria-label={en ? "ES - Español" : "EN - English"}
+        data-astro-reload
+      >
+        {en ? "ES" : "EN"}
+      </a>
+      <button class="action" data-tone="dark" aria-haspopup="dialog">{t.talk}</button>
+      <button
+        class="burger"
+        aria-controls="navigation"
+        aria-expanded="false"
+        aria-label={content.navigation.menuTitle}
+      >
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+          <path stroke="currentColor" d="M2 5h18M2 11h18M2 17h18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="opening" id="hero">
+      <video
+        muted
+        autoplay
+        loop
+        playsinline
+        poster="/landing/economia-hd.webp"
+        aria-hidden="true"
+        preload="none"
+      >
+        <source
+          src="/landing/economia-hd-mobile.mp4"
+          media="(max-width: 600px) and (prefers-reduced-motion: no-preference)"
+          type="video/mp4"
+        />
+        <source
+          src="/landing/economia-hd.mp4"
+          media="(prefers-reduced-motion: no-preference)"
+          type="video/mp4"
+        />
+      </video>
+      <h1>{t.hero}</h1>
+      <div class="lead">
+        <p>{t.lead}</p>
+        <div class="acts">
+          <a class="action" data-tone="glass" data-size="large" href="#que-hacemos">{t.see}</a>
+          <button class="action" data-size="large" aria-haspopup="dialog">{t.talk}</button>
+        </div>
+      </div>
+    </section>
+    <section class="work" id="sectores">
+      <!-- Inner pages and old links still point at these names. -->
+      {["industrias", "casos", "trabajo"].map((id) => <span id={id}></span>)}
+      <div class="intro">
+        <h2>{t.sectorsTitle}</h2>
+        <div class="arrows">
+          <button aria-label={t.previous} aria-controls="rail">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8L7 12" /></svg>
+          </button>
+          <button aria-label={t.next} aria-controls="rail">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="cards" id="rail" tabindex="0" role="group" aria-label={t.sectorsTitle}>
+        {t.sectors.map(([image, title, copy]) => (
+          <article class="sector">
+            <TileImage image={"sector-" + image} width={1000} height={1250} small={540} sizes={cardSizes} />
+            <h3>{title}</h3>
+            <p>{copy}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="phrase" id="empresa">
+      <p>
+        {words(t.phrase.start).map((word) => <><span class="word">{word}</span>{" "}</>)}
+        <em>
+          {words(t.phrase.underlined).map((word) => <><span class="word">{word}</span>{" "}</>)}
+          <svg viewBox="0 0 400 18" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path pathLength="100" d="M4 12C70 5 128 4 196 7C262 10 322 11 396 5" />
+          </svg>
+        </em>
+      </p>
+      <p>{words(t.phrase.rest).map((word) => <><span class="word">{word}</span>{" "}</>)}</p>
+    </section>
+    <section class="pilares" id="que-hacemos">
+      <h2 class="sr-only">{t.pillarsTitle}</h2>
+      {["soluciones", "capacidades", "servicios-grid", "ia-aplicada"].map((id) => <span class="old" id={id}></span>)}
+      {t.pillars.map(([image, title, copy]) => (
+        <article class="pilar">
+          <TileImage image={"pillar-" + image} width={896} height={1120} small={540} sizes="(max-width: 900px) 96vw, 33vw" />
+          <h3>{title}</h3>
+          <p>{copy}</p>
+        </article>
+      ))}
+    </section>
+    <div class="oil">
+      <System {locale} />
+      <section class="pasos" id="nosotros">
+        {["metodo", "proceso", "colaboracion"].map((id) => <span id={id}></span>)}
+        <h2>{t.stepsTitle}</h2>
+        <div class="paneles">
+          {t.steps.map(([image, title, copy]) => (
+            <article class="paso">
+              <TileImage image={"step-" + image} width={1536} height={1024} small={800} sizes="(max-width: 900px) 690px, 900px" />
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <Connections {locale} />
+    </div>
+    <section class="faq" id="faq">
+      <h2>{t.faqTitle}</h2>
+      <div>
+        {t.faq.map(([question, answer]) => (
+          <details class="duda">
+            <summary><span>{question}</span><i aria-hidden="true"></i></summary>
+            <div><p>{answer}</p></div>
+          </details>
+        ))}
+      </div>
+    </section>
+    <section class="closing" id="contacto">
+      <picture>
+        <source media="(max-width: 600px)" srcset="/landing/closing-mobile.webp" width="816" height="720" />
+        <img loading="lazy" src="/landing/closing.webp" width="1440" height="720" alt="" />
+      </picture>
+      <h2>{t.closing}</h2>
+      <button class="action" data-size="large" aria-haspopup="dialog">{t.talk}</button>
+    </section>
+  </main>
+  <footer class="base">
+    <div class="row">
+      <p class="tag">{t.hero}</p>
+      <nav aria-label="Tahona">
+        {footerLinks.map((i) => <a href={"#" + sections[i]}>{t.nav[i]}</a>)}
+      </nav>
+      <div class="col">
+        <a href="mailto:hola@tahona.ai">hola@tahona.ai</a>
+        <a href="tel:+34684006043">+34 684 006 043</a>
+      </div>
+    </div>
+    <img class="logo" loading="lazy" width="1045" height="200" src="/landing/logo.svg" alt="" />
+    <div class="rights">© {new Date().getFullYear()} Tahona</div>
+  </footer>
+</div>
+<dialog id="contact-form" aria-label={t.talk}>
+  <form method="dialog">
+    <button aria-label={content.contact.closeLabel}>×</button>
+  </form>
+  <Contact locale={locale} compact client:load />
+</dialog>
+<script>
+  import "./interactions";
+</script>

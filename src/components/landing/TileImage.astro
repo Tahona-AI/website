@@ -1,0 +1,22 @@
+---
+interface Props {
+  image: string;
+  width: number;
+  height: number;
+  small: number;
+  sizes: string;
+}
+const { image, width, height, small, sizes } = Astro.props;
+const src = "/landing/" + image;
+---
+
+<img
+  loading="lazy"
+  decoding="async"
+  alt=""
+  width={width}
+  height={height}
+  src={src + ".webp"}
+  srcset={`${src}-${small}.webp ${small}w, ${src}.webp ${width}w`}
+  sizes={sizes}
+/>

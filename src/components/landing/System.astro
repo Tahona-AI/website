@@ -1,0 +1,85 @@
+---
+import Check from "./Check.astro";
+import { landing } from "./content";
+interface Props {
+  locale: "es" | "en";
+}
+const t = landing[Astro.props.locale].system;
+// Threads from each scattered piece to Tahona and on to the results, with the
+// second at which the light travels along them.
+const wide = [
+  ["M222 98C420 100 580 108 652 284", "0s"],
+  ["M494 46C610 50 664 150 684 264", ".3s"],
+  ["M236 238C340 292 480 284 640 312", ".6s"],
+  ["M528 188C590 192 604 280 646 300", ".9s"],
+  ["M152 402C300 408 460 420 642 336", "1.2s"],
+  ["M442 348C520 350 570 322 640 322", "1.5s"],
+  ["M284 534C470 536 580 430 660 356", "1.8s"],
+  ["M458 448C550 446 590 380 648 344", "2.1s"],
+  ["M498 524C590 520 620 440 676 380", "2.4s"],
+  ["M520 590C620 584 676 480 692 384", "2.7s"],
+  ["M760 310C824 306 800 136 868 136", "4.6s"],
+  ["M760 320H868", "5.1s"],
+  ["M760 330C824 334 800 518 868 518", "5.6s"],
+];
+const narrow = [
+  ["M16 90C-18 240 -6 480 119 508", "0s"],
+  ["M330 90C362 240 350 480 223 508", ".5s"],
+  ["M100 430C100 470 112 490 124 498", "1s"],
+  ["M262 430C262 470 240 490 218 498", "1.5s"],
+  ["M171 416V468", "2s"],
+  ["M171 572V612", "4.4s"],
+];
+const voice = [6, 12, 20, 14, 24, 10, 18, 26, 12, 8, 20, 16, 24, 10, 14, 6, 18, 12, 8];
+const cells = Array.from({ length: 16 });
+---
+
+<section class="sistema" id="sistema">
+  <div class="cabeza">
+    <h2>{t.title}</h2>
+    <p>{t.copy}</p>
+  </div>
+  <div class="escena" role="img" aria-label={t.alt}>
+    <svg class="hilos ancho" viewBox="0 0 1344 640" preserveAspectRatio="none" fill="none">
+      {wide.map(([d, delay]) => (
+        <>
+          <path class="hilo" d={d} />
+          <path class="luz" pathLength="100" style={"--d:" + delay} d={d} />
+        </>
+      ))}
+    </svg><svg class="hilos estrecho" viewBox="0 0 342 1110" preserveAspectRatio="none" fill="none">
+      {narrow.map(([d, delay]) => (
+        <>
+          <path class="hilo" d={d} />
+          <path class="luz" pathLength="100" style={"--d:" + delay} d={d} />
+        </>
+      ))}
+    </svg>
+    <div class="pieza hoja" style="--d:0s"><b><img src="/landing/icons/excel.svg" alt="" loading="lazy" height="15" width="15" />{t.sheet}</b>
+    <div class="celdas">{cells.map(() => <i />)}</div></div>
+    <div class="pieza chat" style="--d:.3s"><b><img src="/landing/icons/whatsapp.svg" alt="" loading="lazy" height="15" width="15" />{t.chat[0]}</b><p>{t.chat[1]}</p></div>
+    <div class="pieza correo" style="--d:.6s"><b><img src="/landing/icons/gmail.svg" alt="" loading="lazy" height="15" width="15" />{t.mail}</b><i /><i /><i /></div>
+    <div class="pieza erp" style="--d:.9s"><b><img src="/landing/icons/dynamics.svg" alt="" loading="lazy" height="15" width="15" />{t.orders[0]}</b>
+    <div class="filas"><span><i /><i /><em>{t.orders[1]}</em></span><span><i /><i /><em>{t.orders[1]}</em></span><span><i /><i /><em class="gris">{t.orders[2]}</em></span></div></div>
+    <div class="pieza pdf" style="--d:1.2s"><img src="/landing/icons/pdf.svg" alt="" loading="lazy" height="15" width="15" /><b>{t.pdf}</b><i /><i /><i /><i /></div>
+    <div class="pieza equipo" style="--d:1.5s"><b><img src="/landing/icons/teams.svg" alt="" loading="lazy" height="15" width="15" />{t.team[0]}</b><p>{t.team[1]}</p></div>
+    <div class="pieza cita" style="--d:1.8s"><b><img src="/landing/icons/calendar.svg" alt="" loading="lazy" height="15" width="15" />{t.visit[0]}</b><p>{t.visit[1]}</p></div>
+    <div class="pieza ficha drive" style="--d:2.4s"><b><img src="/landing/icons/drive.svg" alt="" loading="lazy" height="15" width="15" />{t.drive}</b></div>
+    <div class="pieza ficha hub" style="--d:2.7s"><b><img src="/landing/icons/hubspot.svg" alt="" loading="lazy" height="15" width="15" />{t.crm}</b></div>
+    <div class="pieza voz" style="--d:2.1s"><svg viewBox="0 0 24 24"><path d="M8 5.5V18.5L18.5 12Z" /></svg><div>{voice.map((height) => <i style={"height:" + height + "px"} />)}</div></div>
+    <div class="nucleo"><svg viewBox="0 0 197 200"><path style="--d:1.6s" d="M0 26.031C0.914238 23.7474 1.44156 21.2089 2.46067 18.8734C10.236 1.05463 34.2735 -5.81743 49.4348 7.01486C52.8919 9.94099 55.9252 13.16 59.1371 16.3487L75.676 32.8757L89.209 46.2107C93.3665 50.253 97.5956 54.2049 101.337 58.6482C97.7679 70.4649 91.5021 79.7397 80.3602 85.3474C66.9963 92.0732 49.3569 91.9743 37.4933 82.2266C31.974 77.6916 27.4448 72.5955 22.5587 67.4297C15.7501 60.5076 7.67692 54.2957 2.59944 45.8424C1.76284 44.4497 0.347631 39.8993 0 39.3628V26.031Z" /><path style="--d:2.2s" d="M163.661 0.432583C163.847 0.419779 164.033 0.408985 164.219 0.400202C172.484 0.0202902 180.563 2.93153 186.686 8.49628C191.491 12.8713 196.507 20.1931 196.603 26.7768C196.675 31.7116 197.29 38.9664 195.271 43.3481C191.185 52.2177 182.844 59.2216 176.181 65.9426L163.396 79.0812C156.201 86.4133 147.886 95.0447 140.983 102.593C140.729 102.824 140.193 103.323 139.881 103.307C135.94 103.098 128.756 99.3437 125.835 97.2887C116.38 90.6381 111.281 80.9635 109.233 69.8735C107.541 60.7145 109.298 48.9933 114.626 41.266C118.779 35.2445 125.733 29.1797 130.848 23.8204C136.79 17.5947 142.943 9.82819 150.068 5.02698C154.019 2.36494 159.065 1.27948 163.661 0.432583Z" /><path style="--d:2.8s" d="M95.3281 142.423C98.322 131.159 103.584 122.663 114.034 116.649C127.322 109.002 144.512 107.958 157.535 116.906C159.794 118.459 162.218 121.039 164.203 122.984L174.364 133.022C181.134 139.653 188.821 145.595 193.902 153.601C197.665 159.527 196.431 165.137 196.64 171.754C196.79 183.625 185.304 196.48 173.812 198.657C172.717 198.865 169.119 199.622 168.407 199.999H162.736L162.603 199.945C161.674 199.582 159.829 199.238 158.772 198.986C156.12 198.349 154.155 197.645 151.777 196.359C145.294 192.851 140.863 187.695 135.842 182.474L126.584 172.969C119.764 165.992 112.842 159.115 105.82 152.341C103.657 150.223 97.431 143.799 95.3281 142.423Z" /><path style="--d:3.4s" d="M57.1423 97.2539C60.144 98.2116 62.6958 98.7553 65.6208 100.139C83.7281 108.706 92.4646 129.192 87.0837 148.3C83.4765 161.109 72.6006 169.428 63.7658 178.617C56.0492 186.631 49.179 196.511 37.6579 199.079C37.1125 199.2 35.0038 199.769 34.594 200H27.5283C26.6135 199.481 21.2287 198.609 19.228 197.738C11.6406 194.434 5.88077 188.999 2.47677 181.422C1.49086 179.227 0.840025 176.088 0.0554281 174.323L0 174.2V160.245L0.0543163 160.13C1.6333 156.738 2.18677 154.158 4.75848 150.962C11.9397 142.039 20.5173 134.454 28.4413 126.241L48.0677 106.004C50.1748 103.858 54.8542 98.6397 57.1423 97.2539Z" /></svg></div>
+    <div class="salida">
+    <div class="caja" style="--d:5.2s">
+    <div class="folio"><i style="--d:5.4s" /><i style="--d:5.7s" /><i style="--d:6s" /><i style="--d:6.3s" /><i style="--d:6.6s" /></div><strong>{t.quote}<Check at="6.9s" /></strong></div>
+    <div class="caja" style="--d:5.4s">
+    <svg class="ruta" viewBox="0 0 190 100" fill="none"><path class="calle" d="M0 26H190M0 74H190M38 0V100M96 0V100M152 0V100M0 100L70 0M120 100L190 20" /><path class="tramo" pathLength="100" style="--d:5.8s" d="M16 86L38 54V26H96V74H152L172 42" /><circle cx="16" cy="86" r="5" /><circle cx="38" cy="26" r="5" /><circle cx="96" cy="74" r="5" /><circle cx="172" cy="42" r="5" /></svg><strong>{t.route}<Check at="7.4s" /></strong></div>
+    <ul class="caja lista" style="--d:5.8s">
+    <li>{t.checks[0]}<Check at="6s" /></li>
+    <li>{t.checks[1]}<Check at="6.5s" /></li>
+    <li>{t.checks[2]}<Check at="7s" /></li></ul>
+    <div class="caja" style="--d:6.3s">
+    <div class="barras"><i style="height:38%;--d:6.5s" /><i style="height:52%;--d:6.62s" /><i style="height:44%;--d:6.74s" /><i style="height:66%;--d:6.86s" /><i style="height:58%;--d:6.98s" /><i style="height:82%;--d:7.1s" /><i style="height:96%;--d:7.22s" /></div><strong>{t.purchases}</strong></div>
+    <div class="caja aviso" style="--d:6.8s">
+    <svg class="precio" viewBox="0 0 190 84" preserveAspectRatio="none" fill="none"><path d="M0 66H52V56H98V60H132V18H176" pathLength="100" style="--d:6.9s" /></svg><u /><strong>{t.alert}</strong></div></div>
+  </div>
+</section>

@@ -1,0 +1,11 @@
+---
+interface Props {
+  /** Second of the cycle at which the check appears. */
+  at: string;
+}
+---
+
+<svg class="ok" style={"--d:" + Astro.props.at} viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="11" />
+  <path d="M7.2 12.3L10.6 15.6L16.8 9" />
+</svg>

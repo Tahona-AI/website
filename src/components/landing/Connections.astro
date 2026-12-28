@@ -1,0 +1,49 @@
+---
+interface Props {
+  locale: "es" | "en";
+}
+const en = Astro.props.locale === "en";
+// Coordinates use the same equirectangular projection as world-dots.svg.
+const spain = { name: en ? "Spain" : "España", x: 585, y: 166, pins: ["es-1", "es-2", "es-3"] };
+const routes = [
+  { name: en ? "New York" : "Nueva York", x: 303.8, y: 164.8, via: "444.4 94.8", strong: true, duration: "10s", begin: "-1.8s", pins: ["ny-1", "ny-2"] },
+  { name: en ? "Shanghai" : "Shanghái", x: 1085.8, y: 202.8, via: "835.4 96", strong: true, duration: "14s", begin: "-8.2s", pins: ["sh-1"] },
+  { name: en ? "Mexico" : "México", x: 203.4, y: 250, via: "394.2 96", strong: false, duration: "12s", begin: "-4.7s", pins: ["mx-1"] },
+  { name: en ? "Panama" : "Panamá", x: 281.8, y: 291.6, via: "433.4 96", strong: false, duration: "11s", begin: "-8.9s", pins: ["pa-1"] },
+];
+const at = ({ x, y }: { x: number; y: number }) =>
+  `left:${(x / 12.4).toFixed(2)}%;top:${(y / 5.4).toFixed(2)}%`;
+---
+
+<section class="atlas" id="mapa" aria-labelledby="atlas-heading">
+  <h2 id="atlas-heading">{en ? "International connections" : "Conexiones internacionales"}</h2>
+  <div class="chart" role="img" aria-label={en
+    ? "Routes from Spain to New York, Shanghai, Mexico and Panama"
+    : "Rutas desde España a Nueva York, Shanghái, México y Panamá"}>
+    <img class="dots" src="/landing/world-dots.svg" width="1240" height="540" loading="lazy" alt="" />
+    <svg viewBox="0 0 1240 540" fill="none" stroke="#fff">
+      {routes.map(({ x, y, via, strong, duration, begin }) => {
+        const d = `M585 166Q${via} ${x} ${y}`;
+        return (
+          <g>
+            <path d={d} stroke-width="1.2" stroke-opacity={strong ? ".45" : ".28"} />
+            <circle class="traveller" r="3" fill="#fff" stroke="none">
+              <animateMotion path={d} dur={duration} begin={begin} repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0;0.8;0.8;0" keyTimes="0;0.1;0.9;1" dur={duration} begin={begin} repeatCount="indefinite" />
+            </circle>
+            <circle cx={x} cy={y} r="5" fill="#101512" />
+          </g>
+        );
+      })}
+      <circle cx={spain.x} cy={spain.y} r="8" fill="#fff" />
+    </svg>
+    {[spain, ...routes].map((place, i) => (
+      <>
+        <span class="pins" style={at(place)}>
+          {place.pins.map((pin) => <img src={`/landing/pin-${pin}.webp`} width="32" height="32" loading="lazy" alt="" />)}
+        </span>
+        <span class:list={["place", { origin: i === 0 }]} style={at(place)}>{place.name}</span>
+      </>
+    ))}
+  </div>
+</section>
